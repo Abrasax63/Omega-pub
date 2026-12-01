@@ -1,0 +1,9 @@
+SELFTEST PASS 304
+Xet Storage is enabled for this repo, but the 'hf_xet' package is not installed. Falling back to regular HTTP download. For better performance, install the package with: `pip install huggingface_hub[hf_xet]` or `pip install hf_xet`
+Sliding Window Attention is enabled but not implemented for `sdpa`; unexpected results may be encountered.
+sgd_random {'A': 0.0, 'B': 0.0, 'R1': 0.0, 'R2': 0.0}
+sgd_target {'A': 0.0, 'B': 0.0, 'R1': 0.0, 'R2': 0.0}
+geo_random {'A': 0.0, 'B': 0.0, 'R1': 0.0, 'R2': 0.0}
+geo_target {'A': 0.0, 'B': 0.0, 'R1': 0.0, 'R2': 0.0}
+adam_random {'A': 0.0, 'B': 0.0, 'R1': 0.0, 'R2': 0.0}
+norm_target {'A': 0.0, 'B': 0.0, 'R1': 0.0, 'R2': 0.0}

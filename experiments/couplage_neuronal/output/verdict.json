@@ -1,0 +1,39 @@
+{
+  "status": "SCREEN_ONLY",
+  "gate": false,
+  "base": {
+    "A": 0.0,
+    "B": 0.0,
+    "R1": 0.0,
+    "R2": 0.0
+  },
+  "geo_target": {
+    "A": 0.0,
+    "B": 0.0,
+    "R1": 0.0,
+    "R2": 0.0
+  },
+  "sgd_random": {
+    "A": 0.0,
+    "B": 0.0,
+    "R1": 0.0,
+    "R2": 0.0
+  },
+  "adam_random": {
+    "A": 0.0,
+    "B": 0.0,
+    "R1": 0.0,
+    "R2": 0.0
+  },
+  "elapsed_seconds": 452.823470622,
+  "limitations": [
+    "one seed",
+    "not historical exclusion",
+    "one-token generation only",
+    "optimizer rates uncalibrated",
+    "no independent curator",
+    "no layer-placement ablation yet",
+    "peak RSS cumulative process maximum",
+    "no exact FLOPs"
+  ]
+}
