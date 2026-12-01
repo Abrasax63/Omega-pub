@@ -36,8 +36,8 @@
   },
   {
     "path": "analyze_factorial.py",
-    "bytes": 4788,
-    "sha256": "639df46ca9d88650aaaef6e82dd3d511fdd89b4cc1f85fd893448c86b7c400b3"
+    "bytes": 4808,
+    "sha256": "6b80916b0a4a7a56cc887fe22931bde532089447ecb870639628d20834729e04"
   },
   {
     "path": "audit_local_sources.py",
@@ -131,8 +131,8 @@
   },
   {
     "path": "competence_longitudinal.csv",
-    "bytes": 114535,
-    "sha256": "8bb3b64e467fcf5ff49fbee82a7f9e005f0bc13b59d1ffebf23a1b05a8cdb3a2"
+    "bytes": 113638,
+    "sha256": "7d8c9b238adf81759a36c576af67909522fa02432d60d60a7ddf5199d05bfcb9"
   },
   {
     "path": "diagnose_jacobian.py",

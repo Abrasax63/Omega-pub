@@ -43,5 +43,5 @@ result['status']='EMPIRIQUE_LOCAL_GATE_PASSED' if all(x['primary_gate'] for x in
 result['costs']={'initializations':16,'paired_trajectories':112,'transitions':896,'adaptation_updates':sum(r['updates'] for r in rows),'example_gradients':sum(r['example_gradients'] for r in rows),'shared_pretraining_updates':4800,'shared_pretraining_example_gradients':307200,'repair_solves':sum(r['repair_solves'] for r in rows),'anchor_candidate_input_presentations':sum(r['anchor_candidate_inputs'] for r in rows),'persistent_inference_parameter_bytes':1284*4,'flops':None,'energy':None,'carbon':None,'assistant_tokens':None,'inference_tokens':0,'timing_limit':'Loop timings include audits; no isolated performance benchmark.'}
 (P/'factorial_summary.json').write_text(json.dumps(result,indent=2,allow_nan=False))
 with (P/'competence_longitudinal.csv').open('w') as f:
-    w=csv.DictWriter(f,fieldnames=list(ledger[0]));w.writeheader();w.writerows(ledger)
+    w=csv.DictWriter(f,fieldnames=list(ledger[0]),lineterminator="\n");w.writeheader();w.writerows(ledger)
 print(json.dumps(result,indent=2))
