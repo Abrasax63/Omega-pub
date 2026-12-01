@@ -1,0 +1,9 @@
+# COMPASS-ARCHIVE-01 — préinscription d'analyse rétrospective
+
+Verrou distinct : l'axe de reconstruction spécifique à chaque item dans MQ-RECOVERY-02 peut-il être remplacé par un décodeur ajusté sur d'autres groupes d'objets ? Données archivées déjà consommées ; nouvelle analyse exploratoire, pas nouveau passage Qwen ni confirmation indépendante du pilote historique.
+
+Quatre plis leave-one-object-group-out ; calibration uniquement activations propres de trois groupes et labels du générateur indépendant. Couches 12,15,18,21,24 ; ridge linéaire en forme duale, lambda=.01*trace(K)/n, seuil zéro, entrées centrées sur calibration. Pas de choix d'hyperparamètre après test. Témoin labels permutés déterministe. Comparer ajustement par couche et direction figée de couche12, même dimension896. Toute référence spécifique au cas testé et toute réponse Qwen exclues de la calibration.
+
+Mesures : exactitude propre et sous chaque intervention, accord avec le choix binaire Qwen, rappel/précision du risque (réponse incorrecte vs vérité), variation de score ; distinguer portée du décodeur et causalité. Critère exploratoire : >=90% de lecture propre dans chaque style et chaque couche pour décodeur recalibré, et direction figée ne perdant pas plus de5 points face au recalibré dans chaque couche. Échec = réfutation de ce décodeur simple comme boussole stable sur ce protocole, pas d'impossibilité générale. Aucun correcteur ni mécanisme d'apprentissage du noyau ; poids Qwen gelés.
+
+Symétrie : permutation signée compensée du décodeur préserve les scores à1e-10 près ; ne pas assimiler cette équivariance calculable à une stabilité après apprentissage ou entre modèles. Compter entraînement des sondes, matrices et temps ; pas de claim coûts globaux/FLOPs exacts. Sources MQ-RECOVERY-02 artefact15515925918, commit24b52e2f9afaed9763e5ffec1955fb59caae5942, archives SHA vérifiées. Arrêt après ce dépistage sans réglage de la sonde.
