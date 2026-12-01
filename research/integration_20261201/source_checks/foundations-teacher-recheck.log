@@ -1,0 +1,13 @@
+test_all_three_node_graphs (test_teacher.CorpusGateTests.test_all_three_node_graphs) ... ok
+test_graph_key_ignores_triple (test_teacher.CorpusGateTests.test_graph_key_ignores_triple) ... ok
+test_invalid_packet (test_teacher.CorpusGateTests.test_invalid_packet) ... ok
+test_quotas (test_teacher.CorpusGateTests.test_quotas) ... ok
+test_renamed_proposal (test_teacher.CorpusGateTests.test_renamed_proposal) ... ok
+test_split_overlap_with_new_triple (test_teacher.CorpusGateTests.test_split_overlap_with_new_triple) ... ok
+test_exhaustive (test_teacher.TeacherTests.test_exhaustive) ... ok
+test_invalid (test_teacher.TeacherTests.test_invalid) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.535s
+
+OK

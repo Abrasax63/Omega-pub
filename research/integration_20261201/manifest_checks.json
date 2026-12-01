@@ -1,0 +1,164 @@
+[
+  {
+    "path": "sources/Omega_REORG09b_experiences/MANIFEST_SHA256.txt",
+    "returncode": 0,
+    "output": "README.md: OK\nomega_reorg09b.py: OK\nomega_reorg09b_stress.py: OK\nprotocol.md: OK\nreport.json: OK\nrun.txt: OK\nstress_protocol.md: OK\nstress_report.json: OK\nstress_run.txt: OK\n",
+    "stderr": ""
+  },
+  {
+    "path": "sources/Omega_COUPLAGE_LOCAL_07/MANIFEST_SHA256.txt",
+    "returncode": 0,
+    "output": "README.md: OK\nrun.py: OK\nreference06.py: OK\nbuild.py: OK\nprotocol.txt: OK\nprecommit.sha256: OK\nresults.json: OK\nlog.txt: OK\n",
+    "stderr": ""
+  },
+  {
+    "path": "sources/Omega_COUPLAGE_LOCAL_02/MANIFEST_SHA256.txt",
+    "returncode": 0,
+    "output": "README.md: OK\nrun.py: OK\nprotocole.txt: OK\nprecommit.sha256: OK\nresults.json: OK\nlog.txt: OK\nstress.py: OK\nstress_protocol.txt: OK\nstress_precommit.sha256: OK\nstress_results.json: OK\nstress_log.txt: OK\naudit.json: OK\n",
+    "stderr": ""
+  },
+  {
+    "path": "sources/Omega_REORG10_LAYERS/MANIFEST_SHA256.txt",
+    "returncode": 0,
+    "output": "protocol.md: OK\nrun.py: OK\nreport.json: OK\nrun.log: OK\ngauge_control.py: OK\ngauge_control.json: OK\nREADME.md: OK\n",
+    "stderr": ""
+  },
+  {
+    "path": "sources/Omega_COUPLAGE_LOCAL_08/MANIFEST_SHA256.txt",
+    "returncode": 0,
+    "output": "README.md: OK\nprotocol.txt: OK\nrun.py: OK\nreference07.py: OK\nbuild.py: OK\nprecommit.sha256: OK\nlog.txt: OK\nresults.json: OK\n",
+    "stderr": ""
+  },
+  {
+    "path": "sources/Omega_COUPLAGE_LOCAL_01/MANIFEST_SHA256.txt",
+    "returncode": 0,
+    "output": "README.md: OK\nresults.json: OK\nrun.py: OK\nprotocole.txt: OK\nprecommit.sha256: OK\n",
+    "stderr": ""
+  },
+  {
+    "path": "sources/Omega_COUPLAGE_LOCAL_04/MANIFEST_SHA256.txt",
+    "returncode": 0,
+    "output": "README.md: OK\nprotocol.txt: OK\nrun.py: OK\nrun_precommit.py: OK\nprecommit.sha256: OK\nserialization_fix.sha256: OK\nfirst_run.log: OK\nlog.txt: OK\nresults.json: OK\naudit.json: OK\n",
+    "stderr": ""
+  },
+  {
+    "path": "sources/Omega_COUPLAGE_LOCAL_03/MANIFEST_SHA256.txt",
+    "returncode": 0,
+    "output": "README.md: OK\nprotocol.txt: OK\nrun.py: OK\nprecommit.sha256: OK\nresults.json: OK\nlog.txt: OK\nreplication_protocol.txt: OK\nreplicate.py: OK\nreplication_precommit.sha256: OK\nreplication.json: OK\nreplication_log.txt: OK\naudit.json: OK\n",
+    "stderr": ""
+  },
+  {
+    "path": "sources/Omega_REORG09a_experiences/MANIFEST_SHA256.txt",
+    "returncode": 0,
+    "output": "omega_reorganisation09.py: OK\nomega_reorganisation09_stress.py: OK\nomega_reorganisation09_stress_independent.py: OK\nomega_reorganisation09_report.json: OK\nomega_reorganisation09_stress_independent_report.json: OK\nomega_reorganisation09_stress_report.json: OK\nrun_summary.json: OK\nstress_independent_summary.json: OK\nstress_summary.json: OK\nREADME.md: OK\nprotocol.md: OK\nstress_independent_protocol.md: OK\nstress_protocol.md: OK\n",
+    "stderr": ""
+  },
+  {
+    "path": "sources/Omega_REORG12_PLASTICITY/MANIFEST_SHA256.txt",
+    "returncode": 0,
+    "output": "protocol.md: OK\nrun.py: OK\nresume.py: OK\naudit.py: OK\naudit.json: OK\nrun.log: OK\nreport.json: OK\nREADME.md: OK\n",
+    "stderr": ""
+  },
+  {
+    "path": "sources/Omega_COUPLAGE_LOCAL_06/MANIFEST_SHA256.txt",
+    "returncode": 0,
+    "output": "README.md: OK\nrun.py: OK\nreference05.py: OK\nbuild.py: OK\nprotocol.txt: OK\nprecommit.sha256: OK\nresults.json: OK\nlog.txt: OK\n",
+    "stderr": ""
+  },
+  {
+    "path": "sources/Omega_REORG09c_experiences/MANIFEST_SHA256.txt",
+    "returncode": 0,
+    "output": "omega_reorg09c.py: OK\nomega_reorg09c_probes.py: OK\nREADME.md: OK\nprobe_protocol.md: OK\nprotocol.md: OK\nprobe_report.json: OK\nreport_19201_19209.json: OK\nreport_19209_19217.json: OK\nreport_19217_19225.json: OK\nreport_19225_19233.json: OK\nreport_19233_19241.json: OK\nreport_19241_19249.json: OK\nreport_19249_19257.json: OK\nreport_19257_19265.json: OK\nprobe_run.txt: OK\nrun.txt: OK\nrun_19201.txt: OK\nrun_19209.txt: OK\nrun_19217.txt: OK\nrun_19225.txt: OK\nrun_19233.txt: OK\nrun_19241.txt: OK\nrun_19249.txt: OK\nrun_19257.txt: OK\n",
+    "stderr": ""
+  },
+  {
+    "path": "sources/Omega_COUPLAGE_LOCAL_05/MANIFEST_SHA256.txt",
+    "returncode": 0,
+    "output": "README.md: OK\nrun.py: OK\nprotocol.txt: OK\nprecommit.sha256: OK\nrun_initial.py: OK\nprotocol_initial.txt: OK\ninitial_failure.log: OK\ninitial_precommit.sha256: OK\nrun_second.py: OK\nprotocol_second.txt: OK\nsecond_failure.log: OK\nsecond_precommit.sha256: OK\nresults.json: OK\nlog.txt: OK\n",
+    "stderr": ""
+  },
+  {
+    "path": "sources/Omega_REORG11_RELATIONS/MANIFEST_SHA256.txt",
+    "returncode": 0,
+    "output": "protocol.md: OK\nrun.py: OK\nreport.json: OK\nrun.log: OK\nstress_protocol.md: OK\nstress.py: OK\nstress_report.json: OK\nstress.log: OK\nREADME.md: OK\n",
+    "stderr": ""
+  },
+  {
+    "path": "sources/Omega_COUPLAGE_LOCAL_09/MANIFEST_SHA256.txt",
+    "returncode": 0,
+    "output": "README.md: OK\nprotocol.txt: OK\nrun.py: OK\naudit.py: OK\naudit.json: OK\nresults.json: OK\nlog.txt: OK\nprecommit.sha256: OK\n",
+    "stderr": ""
+  },
+  {
+    "path": "sources/Omega_REORG15_TRAJECTORY/reorg15_trajectory/MANIFEST_SHA256.txt",
+    "returncode": 0,
+    "output": "protocol.md: OK\nreadout_protocol.md: OK\nreference.py: OK\nstress.py: OK\nmake.py: OK\nrun.py: OK\nreadout.py: OK\nreport.json: OK\nreadout_report.json: OK\naudit.py: OK\naudit.json: OK\nrun.log: OK\nreadout.log: OK\nREADME.md: OK\n",
+    "stderr": ""
+  },
+  {
+    "path": "sources/Omega_REORG18_COMPACT/reorg18_compact/MANIFEST_SHA256.txt",
+    "returncode": 0,
+    "output": "README.md: OK\nprotocol.md: OK\nfollowup_protocol.md: OK\nrun.py: OK\nfollowup.py: OK\nreference.py: OK\nbuild_reports.py: OK\naudit.py: OK\naudit.json: OK\nreport.json: OK\nfollowup_report.json: OK\npart_2601.json: OK\npart_2609.json: OK\nfollowup_2701.json: OK\nprecommit.sha256: OK\nfollowup_precommit.sha256: OK\nrun1.log: OK\nrun2.log: OK\nfollowup.log: OK\n",
+    "stderr": ""
+  },
+  {
+    "path": "sources/Omega_REORG13_PROPAGATION/reorg13_propagation/MANIFEST_SHA256.txt",
+    "returncode": 0,
+    "output": "protocol.md: OK\nstress_protocol.md: OK\nreference.py: OK\nrun.py: OK\nstress.py: OK\naudit.py: OK\naudit.json: OK\nreport.json: OK\nstress_report.json: OK\nREADME.md: OK\n",
+    "stderr": ""
+  },
+  {
+    "path": "sources/Omega_REORG19_MEMORY/reorg19/MANIFEST_SHA256.txt",
+    "returncode": 0,
+    "output": "protocol.md: OK\nrun.py: OK\nprior.py: OK\nreference.py: OK\naudit.py: OK\nbootstrap.py: OK\nreport.json: OK\nbootstrap.json: OK\npart_2901.json: OK\npart_2905.json: OK\npart_2909.json: OK\nrun1.log: OK\nrun2.log: OK\nrun3.log: OK\nversions.txt: OK\nprecommit.sha256: OK\nREADME.md: OK\n",
+    "stderr": ""
+  },
+  {
+    "path": "sources/Omega_REORG14_ADAPTIVE/reorg14_adaptive/MANIFEST_SHA256.txt",
+    "returncode": 0,
+    "output": "protocol.md: OK\nfollowup_protocol.md: OK\nreference.py: OK\nstress.py: OK\nmake.py: OK\nrun.py: OK\nfollowup.py: OK\naudit.py: OK\naudit.json: OK\nreport.json: OK\nfollowup_report.json: OK\nrun.log: OK\nfollowup.log: OK\nREADME.md: OK\n",
+    "stderr": ""
+  },
+  {
+    "path": "sources/Omega_COUPLAGE_LOCAL_11/omega_couplage11/MANIFEST_SHA256.txt",
+    "returncode": 0,
+    "output": "README.md: OK\naudit.json: OK\naudit.py: OK\ninitial_precommit.sha256: OK\nlog_1.txt: OK\nlog_2.txt: OK\nlog_3.txt: OK\nprecommit.sha256: OK\nprotocol.txt: OK\nresults_11101_11105.json: OK\nresults_11105_11109.json: OK\nresults_11109_11113.json: OK\nrun.py: OK\nrun_original.py: OK\ntimeout.log: OK\n",
+    "stderr": ""
+  },
+  {
+    "path": "sources/Omega_REORG16_INTERFACES/reorg16_interfaces/MANIFEST_SHA256.txt",
+    "returncode": 0,
+    "output": "protocol.md: OK\nfollowup_protocol.md: OK\nreference.py: OK\nrun.py: OK\nfollowup.py: OK\nreport.json: OK\nfollowup_report.json: OK\naudit.py: OK\naudit.json: OK\nrun1.log: OK\nrun2.log: OK\nrun3.log: OK\nfollowup1.log: OK\nfollowup2.log: OK\nREADME.md: OK\n",
+    "stderr": ""
+  },
+  {
+    "path": "sources/Omega_COUPLAGE_LOCAL_10/omega_couplage10/MANIFEST_SHA256.txt",
+    "returncode": 0,
+    "output": "README.md: OK\nrun.py: OK\nprotocol.txt: OK\nprecommit.sha256: OK\naudit.py: OK\naudit.json: OK\nresults.json: OK\nlog.txt: OK\n",
+    "stderr": ""
+  },
+  {
+    "path": "sources/Omega_COUPLAGE_LOCAL_12/omega_couplage12/MANIFEST_SHA256.txt",
+    "returncode": 0,
+    "output": "README.md: OK\nrun.py: OK\nmake.py: OK\nreference_local11.py: OK\nprotocol.txt: OK\nprecommit.sha256: OK\naudit.py: OK\naudit.json: OK\nresults_12101_12105.json: OK\nresults_12105_12109.json: OK\nresults_12109_12113.json: OK\nlog1.txt: OK\nlog2.txt: OK\nlog3.txt: OK\n",
+    "stderr": ""
+  },
+  {
+    "path": "sources/Omega_REORG20_ALIGNMENT/reorg20/MANIFEST_SHA256.txt",
+    "returncode": 0,
+    "output": "README.md: OK\nprotocol.md: OK\nrun.py: OK\nprior.py: OK\nreference.py: OK\naudit.py: OK\nreport.json: OK\npart_3101.json: OK\npart_3105.json: OK\npart_3109.json: OK\nrun1.log: OK\nrun2.log: OK\nrun3.log: OK\nversions.txt: OK\nprecommit.sha256: OK\n",
+    "stderr": ""
+  },
+  {
+    "path": "sources/Omega_REORG21_TRANSPORT/reorg21/MANIFEST_SHA256.txt",
+    "returncode": 0,
+    "output": "README.md: OK\nprotocol.md: OK\nstress_protocol.md: OK\nrun.py: OK\nstress.py: OK\naudit.py: OK\nstress_audit.py: OK\nreference.py: OK\nreport.json: OK\nstress_report.json: OK\nsummary.json: OK\nstress_summary.json: OK\nrun.log: OK\nstress.log: OK\nprecommit.sha256: OK\nstress_precommit.sha256: OK\n",
+    "stderr": ""
+  },
+  {
+    "path": "sources/Omega_REORG17_CAUSAL/reorg17_causal/MANIFEST_SHA256.txt",
+    "returncode": 0,
+    "output": "protocol.md: OK\nfollowup_protocol.md: OK\nreference.py: OK\nrun.py: OK\nfollowup.py: OK\nreport.json: OK\nfollowup_report.json: OK\nprecommit.sha256: OK\nfollowup_precommit.sha256: OK\naudit.py: OK\naudit.json: OK\nrun.log: OK\nfollowup.log: OK\nREADME.md: OK\n",
+    "stderr": ""
+  }
+]

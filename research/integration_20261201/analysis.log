@@ -1,0 +1,284 @@
+{
+  "regimes": {
+    "0": {
+      "means": {
+        "repair": {
+          "final_mean_mse": 0.09860757239059442,
+          "acquisition": 0.09915421865298413,
+          "forgetting": 0.05879935313714668,
+          "loop_seconds": 0.1467245172499787,
+          "geometry_bytes": 0,
+          "trace_bytes": 2048
+        },
+        "geometry": {
+          "final_mean_mse": 0.1008042232392149,
+          "acquisition": 0.0972680721024517,
+          "forgetting": 0.06119117035996169,
+          "loop_seconds": 0.13923871049999548,
+          "geometry_bytes": 5324,
+          "trace_bytes": 0
+        },
+        "compute_geometry": {
+          "final_mean_mse": 0.1008042232392149,
+          "acquisition": 0.0972680721024517,
+          "forgetting": 0.06119117035996169,
+          "loop_seconds": 0.1475091674999618,
+          "geometry_bytes": 5324,
+          "trace_bytes": 2048
+        },
+        "shuffled_combined": {
+          "final_mean_mse": 0.11752808686449295,
+          "acquisition": 0.10162744062836282,
+          "forgetting": 0.0778502942994237,
+          "loop_seconds": 0.1520477873749968,
+          "geometry_bytes": 5324,
+          "trace_bytes": 2048
+        },
+        "combined": {
+          "final_mean_mse": 0.09528720215894282,
+          "acquisition": 0.09152194013586268,
+          "forgetting": 0.05088408719166182,
+          "loop_seconds": 0.1486765200000093,
+          "geometry_bytes": 5324,
+          "trace_bytes": 2048
+        },
+        "rotated_combined": {
+          "final_mean_mse": 0.09859412044493689,
+          "acquisition": 0.0953223563847132,
+          "forgetting": 0.05663966527208686,
+          "loop_seconds": 0.15230261650000898,
+          "geometry_bytes": 5324,
+          "trace_bytes": 2048
+        },
+        "sgd": {
+          "final_mean_mse": 0.1069510710787856,
+          "acquisition": 0.10784313504700549,
+          "forgetting": 0.07319113303674385,
+          "loop_seconds": 0.13933435449999365,
+          "geometry_bytes": 0,
+          "trace_bytes": 0
+        }
+      },
+      "combined_vs": {
+        "sgd": {
+          "reduction_percent": 10.905799074467037,
+          "wins": 8,
+          "paired_delta_ci95_descriptive": [
+            -0.014587033316234335,
+            -0.008987787257259091
+          ]
+        },
+        "geometry": {
+          "reduction_percent": 5.473005894981043,
+          "wins": 8,
+          "paired_delta_ci95_descriptive": [
+            -0.0074837654052923135,
+            -0.00361447486664272
+          ]
+        },
+        "repair": {
+          "reduction_percent": 3.367256845650035,
+          "wins": 8,
+          "paired_delta_ci95_descriptive": [
+            -0.005482007801118826,
+            -0.0014169328031130145
+          ]
+        },
+        "rotated_combined": {
+          "reduction_percent": 3.354072505612471,
+          "wins": 7,
+          "paired_delta_ci95_descriptive": [
+            -0.005690191561977066,
+            -0.0013941853979809453
+          ]
+        },
+        "shuffled_combined": {
+          "reduction_percent": 18.923889002969428,
+          "wins": 8,
+          "paired_delta_ci95_descriptive": [
+            -0.02807563551080724,
+            -0.016896080535500214
+          ]
+        }
+      },
+      "acquisition_ratio": 0.8486580077254903,
+      "interaction_mean": -0.0028264776079191135,
+      "interaction_ci95_descriptive": [
+        -0.004056446147539345,
+        -0.0016466220232865154
+      ],
+      "primary_gate": false,
+      "causal_repair_effect": {
+        "repair": {
+          "mean_old_mse_change_from_repair": -0.009398773480019633,
+          "mean_current_mse_change_from_repair": 0.007871539157349616,
+          "current_worsens_events": 64,
+          "events": 64
+        },
+        "combined": {
+          "mean_old_mse_change_from_repair": -0.006606375855300852,
+          "mean_current_mse_change_from_repair": 0.00612695183372125,
+          "current_worsens_events": 64,
+          "events": 64
+        },
+        "shuffled_combined": {
+          "mean_old_mse_change_from_repair": 0.002246933174873924,
+          "mean_current_mse_change_from_repair": 0.0011074273497797549,
+          "current_worsens_events": 39,
+          "events": 64
+        }
+      }
+    },
+    "1": {
+      "means": {
+        "repair": {
+          "final_mean_mse": 0.08082462212122564,
+          "acquisition": 0.047692269494291395,
+          "forgetting": 0.03741512182386941,
+          "loop_seconds": 0.14891841549999185,
+          "geometry_bytes": 0,
+          "trace_bytes": 2048
+        },
+        "geometry": {
+          "final_mean_mse": 0.08087538010699467,
+          "acquisition": 0.05325629858998582,
+          "forgetting": 0.04095321229760884,
+          "loop_seconds": 0.14259806949999643,
+          "geometry_bytes": 5324,
+          "trace_bytes": 0
+        },
+        "compute_geometry": {
+          "final_mean_mse": 0.08087538010699467,
+          "acquisition": 0.05325629858998582,
+          "forgetting": 0.04095321229760884,
+          "loop_seconds": 0.14495941962501036,
+          "geometry_bytes": 5324,
+          "trace_bytes": 2048
+        },
+        "shuffled_combined": {
+          "final_mean_mse": 0.09304912143852562,
+          "acquisition": 0.05687554465839639,
+          "forgetting": 0.05327283229780733,
+          "loop_seconds": 0.14528017800002146,
+          "geometry_bytes": 5324,
+          "trace_bytes": 2048
+        },
+        "combined": {
+          "final_mean_mse": 0.0785871414700523,
+          "acquisition": 0.04322544805472717,
+          "forgetting": 0.03221863720318652,
+          "loop_seconds": 0.15060484449998057,
+          "geometry_bytes": 5324,
+          "trace_bytes": 2048
+        },
+        "rotated_combined": {
+          "final_mean_mse": 0.07992117594565369,
+          "acquisition": 0.044657039223238826,
+          "forgetting": 0.03460795958744711,
+          "loop_seconds": 0.1459765386249927,
+          "geometry_bytes": 5324,
+          "trace_bytes": 2048
+        },
+        "sgd": {
+          "final_mean_mse": 0.08347986240146889,
+          "acquisition": 0.058433975907973945,
+          "forgetting": 0.046676709560415475,
+          "loop_seconds": 0.14279811212500704,
+          "geometry_bytes": 0,
+          "trace_bytes": 0
+        }
+      },
+      "combined_vs": {
+        "sgd": {
+          "reduction_percent": 5.860959506481523,
+          "wins": 8,
+          "paired_delta_ci95_descriptive": [
+            -0.007165802409872413,
+            -0.0027632019611903338
+          ]
+        },
+        "geometry": {
+          "reduction_percent": 2.8293389581787842,
+          "wins": 8,
+          "paired_delta_ci95_descriptive": [
+            -0.003452924377698863,
+            -0.0011452549499356094
+          ]
+        },
+        "repair": {
+          "reduction_percent": 2.768315635076435,
+          "wins": 8,
+          "paired_delta_ci95_descriptive": [
+            -0.003451742594026856,
+            -0.0011012932647847442
+          ]
+        },
+        "rotated_combined": {
+          "reduction_percent": 1.6691877463221205,
+          "wins": 7,
+          "paired_delta_ci95_descriptive": [
+            -0.0018990298154272286,
+            -0.0007563912594276967
+          ]
+        },
+        "shuffled_combined": {
+          "reduction_percent": 15.542306842765685,
+          "wins": 8,
+          "paired_delta_ci95_descriptive": [
+            -0.020051824148847822,
+            -0.009657599292242795
+          ]
+        }
+      },
+      "acquisition_ratio": 0.7397314213703639,
+      "interaction_mean": -0.000367001643300887,
+      "interaction_ci95_descriptive": [
+        -0.000666216834280131,
+        -7.751657782743367e-05
+      ],
+      "primary_gate": false,
+      "causal_repair_effect": {
+        "repair": {
+          "mean_old_mse_change_from_repair": -0.006648627560259359,
+          "mean_current_mse_change_from_repair": 0.009731666912557557,
+          "current_worsens_events": 64,
+          "events": 64
+        },
+        "combined": {
+          "mean_old_mse_change_from_repair": -0.005471615096134233,
+          "mean_current_mse_change_from_repair": 0.00939323942293413,
+          "current_worsens_events": 64,
+          "events": 64
+        },
+        "shuffled_combined": {
+          "mean_old_mse_change_from_repair": 0.002617307677307205,
+          "mean_current_mse_change_from_repair": 0.0010900137422140688,
+          "current_worsens_events": 41,
+          "events": 64
+        }
+      }
+    }
+  },
+  "checkpoint_equal_compute_control": true,
+  "elapsed_seconds": 20.964682596999978,
+  "peak_rss_kib": 316612,
+  "status": "REFUTE_ON_REGISTERED_PROTOCOL_NO_PROMOTION",
+  "costs": {
+    "initializations": 16,
+    "paired_trajectories": 112,
+    "transitions": 896,
+    "adaptation_updates": 28672,
+    "example_gradients": 1835008,
+    "shared_pretraining_updates": 4800,
+    "shared_pretraining_example_gradients": 307200,
+    "repair_solves": 768,
+    "anchor_candidate_input_presentations": 291840,
+    "persistent_inference_parameter_bytes": 5136,
+    "flops": null,
+    "energy": null,
+    "carbon": null,
+    "assistant_tokens": null,
+    "inference_tokens": 0,
+    "timing_limit": "Loop timings include audits; no isolated performance benchmark."
+  }
+}

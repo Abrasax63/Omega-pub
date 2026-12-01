@@ -1,0 +1,4 @@
+__pycache__/
+checkpoints/
+factorial_results.json
+factorial_partial.json

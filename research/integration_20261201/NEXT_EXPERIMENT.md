@@ -1,0 +1,15 @@
+# Prochaine expérience discriminante — PRÉPARÉE, NON EXÉCUTÉE
+
+Question unique : le conflit de plasticité persiste-t-il lorsque les nouvelles tâches sont garanties compatibles avec une même fonction neuronale à capacité identique ? Le générateur INTEGRATION01 modifie la cible selon des distributions d'entrée qui se chevauchent ; il ne permet pas d'attribuer tous les échecs au seul optimiseur.
+
+Piste principale : construire un enseignant réalisable par exactement l'architecture du noyau. Il doit produire une fonction globale unique sans masque oracle ; les phases changent uniquement le support d'observation et l'opération élémentaire évaluée. Contrôle positif : poids enseignants, erreur numériquement nulle sur tous les domaines. Contrôle négatif séparé : mêmes entrées à étiquettes contradictoires, pour vérifier la détection d'impossibilité. Réserver une seconde famille où une composition nouvelle est explicitement testée ; ne pas compter un changement de distribution comme une nouvelle opération.
+
+Avant adaptation : restaurer chaque checkpoint, vérifier ses anciennes sorties et la maîtrise des opérations élémentaires. Si la tâche élémentaire n'est pas acquise, suspendre toute conclusion sur sa conservation ou recomposition. Réconcilier le registre d'exclusions ; gel de corpus et critères avant nouvelle cohorte. Aucun lot issu de ce dossier ne sera un holdout neuf.
+
+Comparer noyau seul, covariance cumulative seule, réparation compacte seule, couplage, contrôle tourné et contrôle de coût. Ne pas ajouter la projection Jacobienne refusée comme mécanisme promu. Normes de pas calculées sur chaque trajectoire propre, avec un témoin scalaire réellement autonome : éliminer la dépendance au schéma SGD de référence avant de parler de gestion intrinsèque. Inférence finale sans banque ni oracle. Anciennes fonctions, nouvelles fonctions et composition inédites notées séparément.
+
+Figer les seuils sur un pilote de référence distinct avant les vrais tests : gain courant minimal par opération ; plafond de régression ancienne ; effet couplé face au meilleur isolé ; coût total incluant ancres, sélection et réparation. Arrêter si les contrôles positifs/négatifs échouent ou si l'acquisition élémentaire n'est pas mesurable. Pas de montée en budget pour contourner un gate échoué.
+
+Piste alternative : rechercher une transformation de coordonnées réalisable dans les poids et son inverse, avec capacité inchangée, plutôt qu'un simple transport de vecteurs d'activation. Piste exploratoire : transférer la lecture interne d'une opération entre groupes et entre contextes ; une sonde externe sert de diagnostic, pas de compétence ajoutée. Appliquer ensuite le mécanisme gagnant à un micro-transformeur complet, puis seulement tester un Qwen complet. Le succès MLP ne préjuge pas de ces transports.
+
+Pré-requis non remplis ici : nouvelle cohorte gelée et contrôlée indépendamment, choix/validation du générateur compatible, points de référence sur un micro-transformeur complet, mesure de coût total appariée, réplication par un second exécutant. Aucun entraînement ni run de ce protocole n'est revendiqué.

@@ -1,0 +1,21 @@
+test_teacher (unittest.loader._FailedTest.test_teacher) ... ERROR
+
+======================================================================
+ERROR: test_teacher (unittest.loader._FailedTest.test_teacher)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_teacher
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "/workspace/scratch/e1f4eea76b5c/foundations_snapshot/research/learning_hub/foundations01/test_teacher.py", line 5, in <module>
+    import omega_hybrid_exact_sensor as sensor
+ModuleNotFoundError: No module named 'omega_hybrid_exact_sensor'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

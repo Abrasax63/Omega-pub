@@ -1,0 +1,178 @@
+{
+  "0_sgd": {
+    "8": {
+      "affine": 0.27663609209095624,
+      "orthogonal": 0.5281241038520913,
+      "compatible": 0,
+      "compatible_early": 0,
+      "n": 24,
+      "early_n": 16
+    },
+    "16": {
+      "affine": 0.03631978657592878,
+      "orthogonal": 0.062416617866404324,
+      "compatible": 0,
+      "compatible_early": 0,
+      "n": 24,
+      "early_n": 16
+    },
+    "32": {
+      "affine": 0.010406475540824703,
+      "orthogonal": 0.028227184107911325,
+      "compatible": 10,
+      "compatible_early": 10,
+      "n": 24,
+      "early_n": 16
+    },
+    "64": {
+      "affine": 0.006132079756264452,
+      "orthogonal": 0.025981770663505637,
+      "compatible": 16,
+      "compatible_early": 15,
+      "n": 24,
+      "early_n": 16
+    },
+    "128": {
+      "affine": 0.004863293036376247,
+      "orthogonal": 0.025745689499627012,
+      "compatible": 18,
+      "compatible_early": 16,
+      "n": 24,
+      "early_n": 16
+    },
+    "gain_retained32": 0.7345523769648061,
+    "gate": false
+  },
+  "0_fixed": {
+    "8": {
+      "affine": 0.2625036005203199,
+      "orthogonal": 0.49993253630410606,
+      "compatible": 0,
+      "compatible_early": 0,
+      "n": 24,
+      "early_n": 16
+    },
+    "16": {
+      "affine": 0.02840905326891047,
+      "orthogonal": 0.05207573522633321,
+      "compatible": 0,
+      "compatible_early": 0,
+      "n": 24,
+      "early_n": 16
+    },
+    "32": {
+      "affine": 0.007027911351940905,
+      "orthogonal": 0.021561375675090633,
+      "compatible": 14,
+      "compatible_early": 13,
+      "n": 24,
+      "early_n": 16
+    },
+    "64": {
+      "affine": 0.004678293669938021,
+      "orthogonal": 0.019949253330578797,
+      "compatible": 19,
+      "compatible_early": 16,
+      "n": 24,
+      "early_n": 16
+    },
+    "128": {
+      "affine": 0.0038708287076651394,
+      "orthogonal": 0.019732490397943957,
+      "compatible": 19,
+      "compatible_early": 16,
+      "n": 24,
+      "early_n": 16
+    },
+    "gain_retained32": 0.8009614184237294,
+    "gate": false
+  },
+  "1_sgd": {
+    "8": {
+      "affine": 0.09898796925321451,
+      "orthogonal": 0.1845230580072943,
+      "compatible": 0,
+      "compatible_early": 0,
+      "n": 24,
+      "early_n": 16
+    },
+    "16": {
+      "affine": 0.007847778765689728,
+      "orthogonal": 0.020707040326381754,
+      "compatible": 19,
+      "compatible_early": 16,
+      "n": 24,
+      "early_n": 16
+    },
+    "32": {
+      "affine": 0.0022968285905980916,
+      "orthogonal": 0.012535188667517105,
+      "compatible": 24,
+      "compatible_early": 16,
+      "n": 24,
+      "early_n": 16
+    },
+    "64": {
+      "affine": 0.001437371557098861,
+      "orthogonal": 0.011797704407113202,
+      "compatible": 24,
+      "compatible_early": 16,
+      "n": 24,
+      "early_n": 16
+    },
+    "128": {
+      "affine": 0.0011620555601681503,
+      "orthogonal": 0.011418755159292386,
+      "compatible": 24,
+      "compatible_early": 16,
+      "n": 24,
+      "early_n": 16
+    },
+    "gain_retained32": 0.8893627507110734,
+    "gate": false
+  },
+  "1_fixed": {
+    "8": {
+      "affine": 0.10101089619982832,
+      "orthogonal": 0.18541707415970887,
+      "compatible": 0,
+      "compatible_early": 0,
+      "n": 24,
+      "early_n": 16
+    },
+    "16": {
+      "affine": 0.0074443511276612835,
+      "orthogonal": 0.019835182328828905,
+      "compatible": 20,
+      "compatible_early": 16,
+      "n": 24,
+      "early_n": 16
+    },
+    "32": {
+      "affine": 0.0021161028156616367,
+      "orthogonal": 0.01133077921682784,
+      "compatible": 24,
+      "compatible_early": 16,
+      "n": 24,
+      "early_n": 16
+    },
+    "64": {
+      "affine": 0.00133222833392527,
+      "orthogonal": 0.0107391135093816,
+      "compatible": 24,
+      "compatible_early": 16,
+      "n": 24,
+      "early_n": 16
+    },
+    "128": {
+      "affine": 0.0010983949258780124,
+      "orthogonal": 0.01036767907220529,
+      "compatible": 24,
+      "compatible_early": 16,
+      "n": 24,
+      "early_n": 16
+    },
+    "gain_retained32": 0.8902064200732409,
+    "gate": false
+  }
+}

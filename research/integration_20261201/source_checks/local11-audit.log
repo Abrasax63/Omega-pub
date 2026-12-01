@@ -1,0 +1,140 @@
+0 {
+  "active_vs_static_immediate": {
+    "reduction": 0.2620045874176191,
+    "wins": 7,
+    "ci": [
+      -0.8436733858993617,
+      1.3798895898887265
+    ]
+  },
+  "active_vs_static_final": {
+    "reduction": -0.0026725924974213555,
+    "wins": 4,
+    "ci": [
+      -1.2746526339972741,
+      1.3888328116819875
+    ]
+  },
+  "active_vs_single_final": {
+    "reduction": -1.8290387243139916,
+    "wins": 2,
+    "ci": [
+      -2.8829378934739562,
+      -0.8627506455321541
+    ]
+  },
+  "active_vs_full_immediate_ratio": 1.2573404453706156,
+  "active_vs_full_final_ratio": 1.3006792450837332,
+  "active_vs_static_time_ratio": 0.9775311639851108,
+  "single_vs_random_protected": {
+    "reduction": 3.4999084089480825,
+    "wins": 7,
+    "ci": [
+      0.18533606651833767,
+      6.5168231700012305
+    ]
+  },
+  "single_protection_effect": {
+    "reduction": 20.39935028275205,
+    "wins": 12,
+    "ci": [
+      18.273876051000393,
+      22.03394063055807
+    ]
+  },
+  "combined_vs_random_unprotected": {
+    "reduction": 24.120633191944307,
+    "wins": 12,
+    "ci": [
+      19.712362257184516,
+      29.391915843351757
+    ]
+  },
+  "active_interaction": {
+    "mean": 0.0010645354077929482,
+    "ci": [
+      -0.0029027348162517777,
+      0.0054345482250764176
+    ]
+  },
+  "single_selection_interaction_final": {
+    "mean": -0.009319883150358995,
+    "ci": [
+      -0.03500035728793591,
+      0.01067411837090427
+    ]
+  },
+  "single_vs_active_time_ratio": 1.3821571080949298,
+  "active_gate": false,
+  "efficiency_gate": false
+}
+0.6 {
+  "active_vs_static_immediate": {
+    "reduction": 0.7543624910662183,
+    "wins": 7,
+    "ci": [
+      0.07486970193090886,
+      1.4067172108638961
+    ]
+  },
+  "active_vs_static_final": {
+    "reduction": 0.2609781514944842,
+    "wins": 5,
+    "ci": [
+      -0.6357099708844688,
+      1.1741576316910078
+    ]
+  },
+  "active_vs_single_final": {
+    "reduction": -4.652407805807135,
+    "wins": 0,
+    "ci": [
+      -5.552705125533453,
+      -3.8152742984408414
+    ]
+  },
+  "active_vs_full_immediate_ratio": 1.339746659878532,
+  "active_vs_full_final_ratio": 1.3983528164170238,
+  "active_vs_static_time_ratio": 1.089392222489557,
+  "single_vs_random_protected": {
+    "reduction": 10.627238382373594,
+    "wins": 12,
+    "ci": [
+      7.954339326451252,
+      13.235993246190425
+    ]
+  },
+  "single_protection_effect": {
+    "reduction": 23.95601872943972,
+    "wins": 12,
+    "ci": [
+      21.875045429323766,
+      25.70094840557265
+    ]
+  },
+  "combined_vs_random_unprotected": {
+    "reduction": 37.28414849561772,
+    "wins": 12,
+    "ci": [
+      33.162775989270486,
+      41.65569625558879
+    ]
+  },
+  "active_interaction": {
+    "mean": 0.002451609642732703,
+    "ci": [
+      -0.001279318297193173,
+      0.0061585973327358485
+    ]
+  },
+  "single_selection_interaction_final": {
+    "mean": -0.06593089969828725,
+    "ci": [
+      -0.10695809014917661,
+      -0.030594161191644768
+    ]
+  },
+  "single_vs_active_time_ratio": 1.5435672329762697,
+  "active_gate": false,
+  "efficiency_gate": false
+}

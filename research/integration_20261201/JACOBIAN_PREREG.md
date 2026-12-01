@@ -1,0 +1,13 @@
+# INTEGRATION-02 — causal diagnostic, no new training
+
+Written after INTEGRATION-01, before these interventions. Its cohort is consumed, so this is an explanatory diagnostic, not independent confirmation.
+
+Observation motivating the test: combined repair worsened the current task in all 128 events. Hypothesis: the proposed internal-layer repair direction can be projected into an approximate functional nullspace for the current domain, preserving some old-task recovery without merely shrinking the correction.
+
+Use the 16 saved `geometry` final models and identical `compute_geometry` trace banks. Banks include task 8 traces at their final geometry state; this differs from the pre-repair bank at earlier transitions. No continuation of training, no label access for direction construction. The ridge correction uses the bank and 128 current unlabeled inputs as in INTEGRATION-01. Construct the current output Jacobian with respect to the 600 layer-2 affine parameters on the FIRST 16 current unlabeled inputs. Project the proposed correction orthogonally to the row space, keeping singular directions >1e-6 times largest singular value. No threshold tuning. The projection preserves a first-order approximation on these anchors; it need not preserve actual nonlinear outputs or unseen samples.
+
+Interventions: unchanged weights; full ridge repair; Jacobian projected repair; scalar shrinkage of full repair with the projected norm; random direction with that norm. No extra inference mechanism. Compute every arm from the same frozen starting weights. Apply once, evaluate all nine task audits; do not train. Report old-task mean MSE change, current-task MSE change, retained old-task benefit, correction norm, Jacobian rank, anchor and held-out functional drift, and wall time.
+
+Conventional diagnostic gate per regime: full repair must reduce mean old loss and increase mean current loss, else baseline indeterminate. Projected repair must retain >=90% of full old-loss reduction, reduce current harm >=50%, and beat scalar control on old-task reduction on >=7/8 seeds without higher mean current harm. Failure is retained; no further tuning on these checkpoints. Thresholds may be unattainable because the bank and multiple tasks can conflict. No cost-reduction, semantic learning or generalization claim from this assay.
+
+Budget: sixteen saved models, four one-time weight perturbations per model, sixteen Jacobians of shape 64×600; fixed model size 1284 parameters. Record derivative work separately from SGD, no paid API or generated tokens. No new cohort or independent replication. This tests a proposed causal mechanism and the norm-only alternative; it does not certify the full programme.
