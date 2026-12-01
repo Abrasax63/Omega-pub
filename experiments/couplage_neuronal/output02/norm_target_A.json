@@ -1,0 +1,2460 @@
+{
+  "chat": {
+    "A": {
+      "n": 32,
+      "accuracy": 0.09375,
+      "rows": [
+        {
+          "a": 97,
+          "b": 39,
+          "style": 0,
+          "prompt": "What is the tens digit of the sum of 97 and 39? Reply with one digit only. Answer:",
+          "answer": "3",
+          "decoded": "8",
+          "token_ids": [
+            23,
+            151645,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643
+          ],
+          "exact": false
+        },
+        {
+          "a": 96,
+          "b": 59,
+          "style": 1,
+          "prompt": "Compute 96 + 59. Give only its tens digit. Answer:",
+          "answer": "5",
+          "decoded": "The sum of 96 and ",
+          "token_ids": [
+            785,
+            2629,
+            315,
+            220,
+            24,
+            21,
+            323,
+            220
+          ],
+          "exact": false
+        },
+        {
+          "a": 97,
+          "b": 35,
+          "style": 0,
+          "prompt": "What is the tens digit of the sum of 97 and 35? Reply with one digit only. Answer:",
+          "answer": "3",
+          "decoded": "8",
+          "token_ids": [
+            23,
+            151645,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643
+          ],
+          "exact": false
+        },
+        {
+          "a": 30,
+          "b": 14,
+          "style": 1,
+          "prompt": "Compute 30 + 14. Give only its tens digit. Answer:",
+          "answer": "4",
+          "decoded": "The sum of 30 and ",
+          "token_ids": [
+            785,
+            2629,
+            315,
+            220,
+            18,
+            15,
+            323,
+            220
+          ],
+          "exact": false
+        },
+        {
+          "a": 44,
+          "b": 24,
+          "style": 0,
+          "prompt": "What is the tens digit of the sum of 44 and 24? Reply with one digit only. Answer:",
+          "answer": "6",
+          "decoded": "8",
+          "token_ids": [
+            23,
+            151645,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643
+          ],
+          "exact": false
+        },
+        {
+          "a": 97,
+          "b": 78,
+          "style": 1,
+          "prompt": "Compute 97 + 78. Give only its tens digit. Answer:",
+          "answer": "7",
+          "decoded": "The sum of 97 and ",
+          "token_ids": [
+            785,
+            2629,
+            315,
+            220,
+            24,
+            22,
+            323,
+            220
+          ],
+          "exact": false
+        },
+        {
+          "a": 85,
+          "b": 40,
+          "style": 0,
+          "prompt": "What is the tens digit of the sum of 85 and 40? Reply with one digit only. Answer:",
+          "answer": "2",
+          "decoded": "1",
+          "token_ids": [
+            16,
+            151645,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643
+          ],
+          "exact": false
+        },
+        {
+          "a": 56,
+          "b": 23,
+          "style": 1,
+          "prompt": "Compute 56 + 23. Give only its tens digit. Answer:",
+          "answer": "7",
+          "decoded": "The sum of 56 and ",
+          "token_ids": [
+            785,
+            2629,
+            315,
+            220,
+            20,
+            21,
+            323,
+            220
+          ],
+          "exact": false
+        },
+        {
+          "a": 92,
+          "b": 46,
+          "style": 0,
+          "prompt": "What is the tens digit of the sum of 92 and 46? Reply with one digit only. Answer:",
+          "answer": "3",
+          "decoded": "10",
+          "token_ids": [
+            16,
+            15,
+            151645,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643
+          ],
+          "exact": false
+        },
+        {
+          "a": 38,
+          "b": 36,
+          "style": 1,
+          "prompt": "Compute 38 + 36. Give only its tens digit. Answer:",
+          "answer": "7",
+          "decoded": "The sum of 38 and ",
+          "token_ids": [
+            785,
+            2629,
+            315,
+            220,
+            18,
+            23,
+            323,
+            220
+          ],
+          "exact": false
+        },
+        {
+          "a": 96,
+          "b": 76,
+          "style": 0,
+          "prompt": "What is the tens digit of the sum of 96 and 76? Reply with one digit only. Answer:",
+          "answer": "7",
+          "decoded": "10",
+          "token_ids": [
+            16,
+            15,
+            151645,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643
+          ],
+          "exact": false
+        },
+        {
+          "a": 68,
+          "b": 27,
+          "style": 1,
+          "prompt": "Compute 68 + 27. Give only its tens digit. Answer:",
+          "answer": "9",
+          "decoded": "The sum of 68 and ",
+          "token_ids": [
+            785,
+            2629,
+            315,
+            220,
+            21,
+            23,
+            323,
+            220
+          ],
+          "exact": false
+        },
+        {
+          "a": 59,
+          "b": 30,
+          "style": 0,
+          "prompt": "What is the tens digit of the sum of 59 and 30? Reply with one digit only. Answer:",
+          "answer": "8",
+          "decoded": "8",
+          "token_ids": [
+            23,
+            151645,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643
+          ],
+          "exact": true
+        },
+        {
+          "a": 89,
+          "b": 85,
+          "style": 1,
+          "prompt": "Compute 89 + 85. Give only its tens digit. Answer:",
+          "answer": "7",
+          "decoded": "The sum of 89 and ",
+          "token_ids": [
+            785,
+            2629,
+            315,
+            220,
+            23,
+            24,
+            323,
+            220
+          ],
+          "exact": false
+        },
+        {
+          "a": 97,
+          "b": 49,
+          "style": 0,
+          "prompt": "What is the tens digit of the sum of 97 and 49? Reply with one digit only. Answer:",
+          "answer": "4",
+          "decoded": "10",
+          "token_ids": [
+            16,
+            15,
+            151645,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643
+          ],
+          "exact": false
+        },
+        {
+          "a": 23,
+          "b": 19,
+          "style": 1,
+          "prompt": "Compute 23 + 19. Give only its tens digit. Answer:",
+          "answer": "4",
+          "decoded": "The sum of 23 and ",
+          "token_ids": [
+            785,
+            2629,
+            315,
+            220,
+            17,
+            18,
+            323,
+            220
+          ],
+          "exact": false
+        },
+        {
+          "a": 82,
+          "b": 21,
+          "style": 0,
+          "prompt": "What is the tens digit of the sum of 82 and 21? Reply with one digit only. Answer:",
+          "answer": "0",
+          "decoded": "1",
+          "token_ids": [
+            16,
+            151645,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643
+          ],
+          "exact": false
+        },
+        {
+          "a": 95,
+          "b": 22,
+          "style": 1,
+          "prompt": "Compute 95 + 22. Give only its tens digit. Answer:",
+          "answer": "1",
+          "decoded": "The sum of 95 and ",
+          "token_ids": [
+            785,
+            2629,
+            315,
+            220,
+            24,
+            20,
+            323,
+            220
+          ],
+          "exact": false
+        },
+        {
+          "a": 79,
+          "b": 11,
+          "style": 0,
+          "prompt": "What is the tens digit of the sum of 79 and 11? Reply with one digit only. Answer:",
+          "answer": "9",
+          "decoded": "8",
+          "token_ids": [
+            23,
+            151645,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643
+          ],
+          "exact": false
+        },
+        {
+          "a": 90,
+          "b": 81,
+          "style": 1,
+          "prompt": "Compute 90 + 81. Give only its tens digit. Answer:",
+          "answer": "7",
+          "decoded": "The sum of 90 and ",
+          "token_ids": [
+            785,
+            2629,
+            315,
+            220,
+            24,
+            15,
+            323,
+            220
+          ],
+          "exact": false
+        },
+        {
+          "a": 69,
+          "b": 11,
+          "style": 0,
+          "prompt": "What is the tens digit of the sum of 69 and 11? Reply with one digit only. Answer:",
+          "answer": "8",
+          "decoded": "8",
+          "token_ids": [
+            23,
+            151645,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643
+          ],
+          "exact": true
+        },
+        {
+          "a": 97,
+          "b": 20,
+          "style": 1,
+          "prompt": "Compute 97 + 20. Give only its tens digit. Answer:",
+          "answer": "1",
+          "decoded": "The sum of 97 and ",
+          "token_ids": [
+            785,
+            2629,
+            315,
+            220,
+            24,
+            22,
+            323,
+            220
+          ],
+          "exact": false
+        },
+        {
+          "a": 66,
+          "b": 47,
+          "style": 0,
+          "prompt": "What is the tens digit of the sum of 66 and 47? Reply with one digit only. Answer:",
+          "answer": "1",
+          "decoded": "10",
+          "token_ids": [
+            16,
+            15,
+            151645,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643
+          ],
+          "exact": false
+        },
+        {
+          "a": 94,
+          "b": 62,
+          "style": 1,
+          "prompt": "Compute 94 + 62. Give only its tens digit. Answer:",
+          "answer": "5",
+          "decoded": "The sum of 94 and ",
+          "token_ids": [
+            785,
+            2629,
+            315,
+            220,
+            24,
+            19,
+            323,
+            220
+          ],
+          "exact": false
+        },
+        {
+          "a": 61,
+          "b": 11,
+          "style": 0,
+          "prompt": "What is the tens digit of the sum of 61 and 11? Reply with one digit only. Answer:",
+          "answer": "7",
+          "decoded": "8",
+          "token_ids": [
+            23,
+            151645,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643
+          ],
+          "exact": false
+        },
+        {
+          "a": 43,
+          "b": 16,
+          "style": 1,
+          "prompt": "Compute 43 + 16. Give only its tens digit. Answer:",
+          "answer": "5",
+          "decoded": "The sum of 43 and ",
+          "token_ids": [
+            785,
+            2629,
+            315,
+            220,
+            19,
+            18,
+            323,
+            220
+          ],
+          "exact": false
+        },
+        {
+          "a": 28,
+          "b": 13,
+          "style": 0,
+          "prompt": "What is the tens digit of the sum of 28 and 13? Reply with one digit only. Answer:",
+          "answer": "4",
+          "decoded": "4",
+          "token_ids": [
+            19,
+            151645,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643
+          ],
+          "exact": true
+        },
+        {
+          "a": 34,
+          "b": 29,
+          "style": 1,
+          "prompt": "Compute 34 + 29. Give only its tens digit. Answer:",
+          "answer": "6",
+          "decoded": "The sum of 34 and ",
+          "token_ids": [
+            785,
+            2629,
+            315,
+            220,
+            18,
+            19,
+            323,
+            220
+          ],
+          "exact": false
+        },
+        {
+          "a": 91,
+          "b": 69,
+          "style": 0,
+          "prompt": "What is the tens digit of the sum of 91 and 69? Reply with one digit only. Answer:",
+          "answer": "6",
+          "decoded": "10",
+          "token_ids": [
+            16,
+            15,
+            151645,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643
+          ],
+          "exact": false
+        },
+        {
+          "a": 74,
+          "b": 71,
+          "style": 1,
+          "prompt": "Compute 74 + 71. Give only its tens digit. Answer:",
+          "answer": "4",
+          "decoded": "The sum of 74 and ",
+          "token_ids": [
+            785,
+            2629,
+            315,
+            220,
+            22,
+            19,
+            323,
+            220
+          ],
+          "exact": false
+        },
+        {
+          "a": 94,
+          "b": 31,
+          "style": 0,
+          "prompt": "What is the tens digit of the sum of 94 and 31? Reply with one digit only. Answer:",
+          "answer": "2",
+          "decoded": "8",
+          "token_ids": [
+            23,
+            151645,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643
+          ],
+          "exact": false
+        },
+        {
+          "a": 65,
+          "b": 33,
+          "style": 1,
+          "prompt": "Compute 65 + 33. Give only its tens digit. Answer:",
+          "answer": "9",
+          "decoded": "The sum of 65 and ",
+          "token_ids": [
+            785,
+            2629,
+            315,
+            220,
+            21,
+            20,
+            323,
+            220
+          ],
+          "exact": false
+        }
+      ]
+    },
+    "B": {
+      "n": 32,
+      "accuracy": 0.03125,
+      "rows": [
+        {
+          "a": 66,
+          "b": 37,
+          "style": 0,
+          "prompt": "What is the ones digit of the difference of 66 and 37? Reply with one digit only. Answer:",
+          "answer": "9",
+          "decoded": "1",
+          "token_ids": [
+            16,
+            151645,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643
+          ],
+          "exact": false
+        },
+        {
+          "a": 59,
+          "b": 35,
+          "style": 1,
+          "prompt": "Compute 59 - 35. Give only its ones digit. Answer:",
+          "answer": "4",
+          "decoded": "The ones digit of the result is ",
+          "token_ids": [
+            785,
+            6174,
+            15723,
+            315,
+            279,
+            1102,
+            374,
+            220
+          ],
+          "exact": false
+        },
+        {
+          "a": 71,
+          "b": 66,
+          "style": 0,
+          "prompt": "What is the ones digit of the difference of 71 and 66? Reply with one digit only. Answer:",
+          "answer": "5",
+          "decoded": "1",
+          "token_ids": [
+            16,
+            151645,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643
+          ],
+          "exact": false
+        },
+        {
+          "a": 55,
+          "b": 15,
+          "style": 1,
+          "prompt": "Compute 55 - 15. Give only its ones digit. Answer:",
+          "answer": "0",
+          "decoded": "The ones digit of the result is ",
+          "token_ids": [
+            785,
+            6174,
+            15723,
+            315,
+            279,
+            1102,
+            374,
+            220
+          ],
+          "exact": false
+        },
+        {
+          "a": 95,
+          "b": 36,
+          "style": 0,
+          "prompt": "What is the ones digit of the difference of 95 and 36? Reply with one digit only. Answer:",
+          "answer": "9",
+          "decoded": "8",
+          "token_ids": [
+            23,
+            151645,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643
+          ],
+          "exact": false
+        },
+        {
+          "a": 39,
+          "b": 23,
+          "style": 1,
+          "prompt": "Compute 39 - 23. Give only its ones digit. Answer:",
+          "answer": "6",
+          "decoded": "The ones digit of the result is ",
+          "token_ids": [
+            785,
+            6174,
+            15723,
+            315,
+            279,
+            1102,
+            374,
+            220
+          ],
+          "exact": false
+        },
+        {
+          "a": 97,
+          "b": 53,
+          "style": 0,
+          "prompt": "What is the ones digit of the difference of 97 and 53? Reply with one digit only. Answer:",
+          "answer": "4",
+          "decoded": "4",
+          "token_ids": [
+            19,
+            151645,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643
+          ],
+          "exact": true
+        },
+        {
+          "a": 83,
+          "b": 51,
+          "style": 1,
+          "prompt": "Compute 83 - 51. Give only its ones digit. Answer:",
+          "answer": "2",
+          "decoded": "The ones digit of the result is ",
+          "token_ids": [
+            785,
+            6174,
+            15723,
+            315,
+            279,
+            1102,
+            374,
+            220
+          ],
+          "exact": false
+        },
+        {
+          "a": 72,
+          "b": 16,
+          "style": 0,
+          "prompt": "What is the ones digit of the difference of 72 and 16? Reply with one digit only. Answer:",
+          "answer": "6",
+          "decoded": "3",
+          "token_ids": [
+            18,
+            151645,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643
+          ],
+          "exact": false
+        },
+        {
+          "a": 37,
+          "b": 23,
+          "style": 1,
+          "prompt": "Compute 37 - 23. Give only its ones digit. Answer:",
+          "answer": "4",
+          "decoded": "The ones digit of the result is ",
+          "token_ids": [
+            785,
+            6174,
+            15723,
+            315,
+            279,
+            1102,
+            374,
+            220
+          ],
+          "exact": false
+        },
+        {
+          "a": 62,
+          "b": 13,
+          "style": 0,
+          "prompt": "What is the ones digit of the difference of 62 and 13? Reply with one digit only. Answer:",
+          "answer": "9",
+          "decoded": "1",
+          "token_ids": [
+            16,
+            151645,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643
+          ],
+          "exact": false
+        },
+        {
+          "a": 98,
+          "b": 80,
+          "style": 1,
+          "prompt": "Compute 98 - 80. Give only its ones digit. Answer:",
+          "answer": "8",
+          "decoded": "The ones digit of the number 9",
+          "token_ids": [
+            785,
+            6174,
+            15723,
+            315,
+            279,
+            1372,
+            220,
+            24
+          ],
+          "exact": false
+        },
+        {
+          "a": 96,
+          "b": 34,
+          "style": 0,
+          "prompt": "What is the ones digit of the difference of 96 and 34? Reply with one digit only. Answer:",
+          "answer": "2",
+          "decoded": "1",
+          "token_ids": [
+            16,
+            151645,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643
+          ],
+          "exact": false
+        },
+        {
+          "a": 85,
+          "b": 54,
+          "style": 1,
+          "prompt": "Compute 85 - 54. Give only its ones digit. Answer:",
+          "answer": "1",
+          "decoded": "The ones digit of the result is ",
+          "token_ids": [
+            785,
+            6174,
+            15723,
+            315,
+            279,
+            1102,
+            374,
+            220
+          ],
+          "exact": false
+        },
+        {
+          "a": 44,
+          "b": 18,
+          "style": 0,
+          "prompt": "What is the ones digit of the difference of 44 and 18? Reply with one digit only. Answer:",
+          "answer": "6",
+          "decoded": "2",
+          "token_ids": [
+            17,
+            151645,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643
+          ],
+          "exact": false
+        },
+        {
+          "a": 71,
+          "b": 65,
+          "style": 1,
+          "prompt": "Compute 71 - 65. Give only its ones digit. Answer:",
+          "answer": "6",
+          "decoded": "The ones digit of the number 7",
+          "token_ids": [
+            785,
+            6174,
+            15723,
+            315,
+            279,
+            1372,
+            220,
+            22
+          ],
+          "exact": false
+        },
+        {
+          "a": 99,
+          "b": 86,
+          "style": 0,
+          "prompt": "What is the ones digit of the difference of 99 and 86? Reply with one digit only. Answer:",
+          "answer": "3",
+          "decoded": "1",
+          "token_ids": [
+            16,
+            151645,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643
+          ],
+          "exact": false
+        },
+        {
+          "a": 87,
+          "b": 53,
+          "style": 1,
+          "prompt": "Compute 87 - 53. Give only its ones digit. Answer:",
+          "answer": "4",
+          "decoded": "The ones digit of the result is ",
+          "token_ids": [
+            785,
+            6174,
+            15723,
+            315,
+            279,
+            1102,
+            374,
+            220
+          ],
+          "exact": false
+        },
+        {
+          "a": 72,
+          "b": 20,
+          "style": 0,
+          "prompt": "What is the ones digit of the difference of 72 and 20? Reply with one digit only. Answer:",
+          "answer": "2",
+          "decoded": "1",
+          "token_ids": [
+            16,
+            151645,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643
+          ],
+          "exact": false
+        },
+        {
+          "a": 97,
+          "b": 91,
+          "style": 1,
+          "prompt": "Compute 97 - 91. Give only its ones digit. Answer:",
+          "answer": "6",
+          "decoded": "The ones digit of the number 9",
+          "token_ids": [
+            785,
+            6174,
+            15723,
+            315,
+            279,
+            1372,
+            220,
+            24
+          ],
+          "exact": false
+        },
+        {
+          "a": 74,
+          "b": 59,
+          "style": 0,
+          "prompt": "What is the ones digit of the difference of 74 and 59? Reply with one digit only. Answer:",
+          "answer": "5",
+          "decoded": "1",
+          "token_ids": [
+            16,
+            151645,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643
+          ],
+          "exact": false
+        },
+        {
+          "a": 96,
+          "b": 43,
+          "style": 1,
+          "prompt": "Compute 96 - 43. Give only its ones digit. Answer:",
+          "answer": "3",
+          "decoded": "The ones digit of the result is ",
+          "token_ids": [
+            785,
+            6174,
+            15723,
+            315,
+            279,
+            1102,
+            374,
+            220
+          ],
+          "exact": false
+        },
+        {
+          "a": 97,
+          "b": 21,
+          "style": 0,
+          "prompt": "What is the ones digit of the difference of 97 and 21? Reply with one digit only. Answer:",
+          "answer": "6",
+          "decoded": "8",
+          "token_ids": [
+            23,
+            151645,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643
+          ],
+          "exact": false
+        },
+        {
+          "a": 47,
+          "b": 12,
+          "style": 1,
+          "prompt": "Compute 47 - 12. Give only its ones digit. Answer:",
+          "answer": "5",
+          "decoded": "The ones digit of the result is ",
+          "token_ids": [
+            785,
+            6174,
+            15723,
+            315,
+            279,
+            1102,
+            374,
+            220
+          ],
+          "exact": false
+        },
+        {
+          "a": 66,
+          "b": 16,
+          "style": 0,
+          "prompt": "What is the ones digit of the difference of 66 and 16? Reply with one digit only. Answer:",
+          "answer": "0",
+          "decoded": "4",
+          "token_ids": [
+            19,
+            151645,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643
+          ],
+          "exact": false
+        },
+        {
+          "a": 62,
+          "b": 23,
+          "style": 1,
+          "prompt": "Compute 62 - 23. Give only its ones digit. Answer:",
+          "answer": "9",
+          "decoded": "The ones digit of the result is ",
+          "token_ids": [
+            785,
+            6174,
+            15723,
+            315,
+            279,
+            1102,
+            374,
+            220
+          ],
+          "exact": false
+        },
+        {
+          "a": 92,
+          "b": 73,
+          "style": 0,
+          "prompt": "What is the ones digit of the difference of 92 and 73? Reply with one digit only. Answer:",
+          "answer": "9",
+          "decoded": "1",
+          "token_ids": [
+            16,
+            151645,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643
+          ],
+          "exact": false
+        },
+        {
+          "a": 97,
+          "b": 26,
+          "style": 1,
+          "prompt": "Compute 97 - 26. Give only its ones digit. Answer:",
+          "answer": "1",
+          "decoded": "The ones digit of the result is ",
+          "token_ids": [
+            785,
+            6174,
+            15723,
+            315,
+            279,
+            1102,
+            374,
+            220
+          ],
+          "exact": false
+        },
+        {
+          "a": 89,
+          "b": 83,
+          "style": 0,
+          "prompt": "What is the ones digit of the difference of 89 and 83? Reply with one digit only. Answer:",
+          "answer": "6",
+          "decoded": "1",
+          "token_ids": [
+            16,
+            151645,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643
+          ],
+          "exact": false
+        },
+        {
+          "a": 35,
+          "b": 26,
+          "style": 1,
+          "prompt": "Compute 35 - 26. Give only its ones digit. Answer:",
+          "answer": "9",
+          "decoded": "The ones digit of the result is ",
+          "token_ids": [
+            785,
+            6174,
+            15723,
+            315,
+            279,
+            1102,
+            374,
+            220
+          ],
+          "exact": false
+        },
+        {
+          "a": 33,
+          "b": 14,
+          "style": 0,
+          "prompt": "What is the ones digit of the difference of 33 and 14? Reply with one digit only. Answer:",
+          "answer": "9",
+          "decoded": "2",
+          "token_ids": [
+            17,
+            151645,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643
+          ],
+          "exact": false
+        },
+        {
+          "a": 68,
+          "b": 53,
+          "style": 1,
+          "prompt": "Compute 68 - 53. Give only its ones digit. Answer:",
+          "answer": "5",
+          "decoded": "The ones digit of the result is ",
+          "token_ids": [
+            785,
+            6174,
+            15723,
+            315,
+            279,
+            1102,
+            374,
+            220
+          ],
+          "exact": false
+        }
+      ]
+    },
+    "R1": {
+      "n": 32,
+      "accuracy": 0.09375,
+      "rows": [
+        {
+          "a": 61,
+          "b": 58,
+          "style": 0,
+          "prompt": "What is the ones digit of the sum of 61 and 58? Reply with one digit only. Answer:",
+          "answer": "9",
+          "decoded": "7",
+          "token_ids": [
+            22,
+            151645,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643
+          ],
+          "exact": false
+        },
+        {
+          "a": 74,
+          "b": 25,
+          "style": 1,
+          "prompt": "Compute 74 + 25. Give only its ones digit. Answer:",
+          "answer": "9",
+          "decoded": "The ones digit of the sum \\(7",
+          "token_ids": [
+            785,
+            6174,
+            15723,
+            315,
+            279,
+            2629,
+            17767,
+            22
+          ],
+          "exact": false
+        },
+        {
+          "a": 65,
+          "b": 51,
+          "style": 0,
+          "prompt": "What is the ones digit of the sum of 65 and 51? Reply with one digit only. Answer:",
+          "answer": "6",
+          "decoded": "1",
+          "token_ids": [
+            16,
+            151645,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643
+          ],
+          "exact": false
+        },
+        {
+          "a": 95,
+          "b": 48,
+          "style": 1,
+          "prompt": "Compute 95 + 48. Give only its ones digit. Answer:",
+          "answer": "3",
+          "decoded": "The ones digit of the sum \\(9",
+          "token_ids": [
+            785,
+            6174,
+            15723,
+            315,
+            279,
+            2629,
+            17767,
+            24
+          ],
+          "exact": false
+        },
+        {
+          "a": 96,
+          "b": 39,
+          "style": 0,
+          "prompt": "What is the ones digit of the sum of 96 and 39? Reply with one digit only. Answer:",
+          "answer": "5",
+          "decoded": "8",
+          "token_ids": [
+            23,
+            151645,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643
+          ],
+          "exact": false
+        },
+        {
+          "a": 65,
+          "b": 39,
+          "style": 1,
+          "prompt": "Compute 65 + 39. Give only its ones digit. Answer:",
+          "answer": "4",
+          "decoded": "The ones digit of the sum \\(6",
+          "token_ids": [
+            785,
+            6174,
+            15723,
+            315,
+            279,
+            2629,
+            17767,
+            21
+          ],
+          "exact": false
+        },
+        {
+          "a": 94,
+          "b": 16,
+          "style": 0,
+          "prompt": "What is the ones digit of the sum of 94 and 16? Reply with one digit only. Answer:",
+          "answer": "0",
+          "decoded": "8",
+          "token_ids": [
+            23,
+            151645,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643
+          ],
+          "exact": false
+        },
+        {
+          "a": 41,
+          "b": 14,
+          "style": 1,
+          "prompt": "Compute 41 + 14. Give only its ones digit. Answer:",
+          "answer": "5",
+          "decoded": "The ones digit of the sum \\(4",
+          "token_ids": [
+            785,
+            6174,
+            15723,
+            315,
+            279,
+            2629,
+            17767,
+            19
+          ],
+          "exact": false
+        },
+        {
+          "a": 43,
+          "b": 29,
+          "style": 0,
+          "prompt": "What is the ones digit of the sum of 43 and 29? Reply with one digit only. Answer:",
+          "answer": "2",
+          "decoded": "1",
+          "token_ids": [
+            16,
+            151645,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643
+          ],
+          "exact": false
+        },
+        {
+          "a": 39,
+          "b": 12,
+          "style": 1,
+          "prompt": "Compute 39 + 12. Give only its ones digit. Answer:",
+          "answer": "1",
+          "decoded": "The ones digit of the sum \\(3",
+          "token_ids": [
+            785,
+            6174,
+            15723,
+            315,
+            279,
+            2629,
+            17767,
+            18
+          ],
+          "exact": false
+        },
+        {
+          "a": 86,
+          "b": 25,
+          "style": 0,
+          "prompt": "What is the ones digit of the sum of 86 and 25? Reply with one digit only. Answer:",
+          "answer": "1",
+          "decoded": "1",
+          "token_ids": [
+            16,
+            151645,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643
+          ],
+          "exact": true
+        },
+        {
+          "a": 38,
+          "b": 21,
+          "style": 1,
+          "prompt": "Compute 38 + 21. Give only its ones digit. Answer:",
+          "answer": "9",
+          "decoded": "The ones digit of the sum \\(3",
+          "token_ids": [
+            785,
+            6174,
+            15723,
+            315,
+            279,
+            2629,
+            17767,
+            18
+          ],
+          "exact": false
+        },
+        {
+          "a": 70,
+          "b": 53,
+          "style": 0,
+          "prompt": "What is the ones digit of the sum of 70 and 53? Reply with one digit only. Answer:",
+          "answer": "3",
+          "decoded": "8",
+          "token_ids": [
+            23,
+            151645,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643
+          ],
+          "exact": false
+        },
+        {
+          "a": 62,
+          "b": 14,
+          "style": 1,
+          "prompt": "Compute 62 + 14. Give only its ones digit. Answer:",
+          "answer": "6",
+          "decoded": "The ones digit of the sum \\(6",
+          "token_ids": [
+            785,
+            6174,
+            15723,
+            315,
+            279,
+            2629,
+            17767,
+            21
+          ],
+          "exact": false
+        },
+        {
+          "a": 95,
+          "b": 85,
+          "style": 0,
+          "prompt": "What is the ones digit of the sum of 95 and 85? Reply with one digit only. Answer:",
+          "answer": "0",
+          "decoded": "7",
+          "token_ids": [
+            22,
+            151645,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643
+          ],
+          "exact": false
+        },
+        {
+          "a": 96,
+          "b": 32,
+          "style": 1,
+          "prompt": "Compute 96 + 32. Give only its ones digit. Answer:",
+          "answer": "8",
+          "decoded": "The ones digit of the sum \\(9",
+          "token_ids": [
+            785,
+            6174,
+            15723,
+            315,
+            279,
+            2629,
+            17767,
+            24
+          ],
+          "exact": false
+        },
+        {
+          "a": 51,
+          "b": 13,
+          "style": 0,
+          "prompt": "What is the ones digit of the sum of 51 and 13? Reply with one digit only. Answer:",
+          "answer": "4",
+          "decoded": "2",
+          "token_ids": [
+            17,
+            151645,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643
+          ],
+          "exact": false
+        },
+        {
+          "a": 63,
+          "b": 53,
+          "style": 1,
+          "prompt": "Compute 63 + 53. Give only its ones digit. Answer:",
+          "answer": "6",
+          "decoded": "The ones digit of the sum \\(6",
+          "token_ids": [
+            785,
+            6174,
+            15723,
+            315,
+            279,
+            2629,
+            17767,
+            21
+          ],
+          "exact": false
+        },
+        {
+          "a": 85,
+          "b": 62,
+          "style": 0,
+          "prompt": "What is the ones digit of the sum of 85 and 62? Reply with one digit only. Answer:",
+          "answer": "7",
+          "decoded": "1",
+          "token_ids": [
+            16,
+            151645,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643
+          ],
+          "exact": false
+        },
+        {
+          "a": 35,
+          "b": 10,
+          "style": 1,
+          "prompt": "Compute 35 + 10. Give only its ones digit. Answer:",
+          "answer": "5",
+          "decoded": "The ones digit of the sum \\(3",
+          "token_ids": [
+            785,
+            6174,
+            15723,
+            315,
+            279,
+            2629,
+            17767,
+            18
+          ],
+          "exact": false
+        },
+        {
+          "a": 32,
+          "b": 21,
+          "style": 0,
+          "prompt": "What is the ones digit of the sum of 32 and 21? Reply with one digit only. Answer:",
+          "answer": "3",
+          "decoded": "4",
+          "token_ids": [
+            19,
+            151645,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643
+          ],
+          "exact": false
+        },
+        {
+          "a": 96,
+          "b": 33,
+          "style": 1,
+          "prompt": "Compute 96 + 33. Give only its ones digit. Answer:",
+          "answer": "9",
+          "decoded": "The ones digit of the sum \\(9",
+          "token_ids": [
+            785,
+            6174,
+            15723,
+            315,
+            279,
+            2629,
+            17767,
+            24
+          ],
+          "exact": false
+        },
+        {
+          "a": 79,
+          "b": 68,
+          "style": 0,
+          "prompt": "What is the ones digit of the sum of 79 and 68? Reply with one digit only. Answer:",
+          "answer": "7",
+          "decoded": "1",
+          "token_ids": [
+            16,
+            151645,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643
+          ],
+          "exact": false
+        },
+        {
+          "a": 37,
+          "b": 21,
+          "style": 1,
+          "prompt": "Compute 37 + 21. Give only its ones digit. Answer:",
+          "answer": "8",
+          "decoded": "The ones digit of the sum \\(3",
+          "token_ids": [
+            785,
+            6174,
+            15723,
+            315,
+            279,
+            2629,
+            17767,
+            18
+          ],
+          "exact": false
+        },
+        {
+          "a": 98,
+          "b": 38,
+          "style": 0,
+          "prompt": "What is the ones digit of the sum of 98 and 38? Reply with one digit only. Answer:",
+          "answer": "6",
+          "decoded": "1",
+          "token_ids": [
+            16,
+            151645,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643
+          ],
+          "exact": false
+        },
+        {
+          "a": 58,
+          "b": 53,
+          "style": 1,
+          "prompt": "Compute 58 + 53. Give only its ones digit. Answer:",
+          "answer": "1",
+          "decoded": "The ones digit of the sum \\(5",
+          "token_ids": [
+            785,
+            6174,
+            15723,
+            315,
+            279,
+            2629,
+            17767,
+            20
+          ],
+          "exact": false
+        },
+        {
+          "a": 33,
+          "b": 31,
+          "style": 0,
+          "prompt": "What is the ones digit of the sum of 33 and 31? Reply with one digit only. Answer:",
+          "answer": "4",
+          "decoded": "4",
+          "token_ids": [
+            19,
+            151645,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643
+          ],
+          "exact": true
+        },
+        {
+          "a": 75,
+          "b": 69,
+          "style": 1,
+          "prompt": "Compute 75 + 69. Give only its ones digit. Answer:",
+          "answer": "4",
+          "decoded": "The ones digit of the sum \\(7",
+          "token_ids": [
+            785,
+            6174,
+            15723,
+            315,
+            279,
+            2629,
+            17767,
+            22
+          ],
+          "exact": false
+        },
+        {
+          "a": 84,
+          "b": 37,
+          "style": 0,
+          "prompt": "What is the ones digit of the sum of 84 and 37? Reply with one digit only. Answer:",
+          "answer": "1",
+          "decoded": "1",
+          "token_ids": [
+            16,
+            151645,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643
+          ],
+          "exact": true
+        },
+        {
+          "a": 70,
+          "b": 67,
+          "style": 1,
+          "prompt": "Compute 70 + 67. Give only its ones digit. Answer:",
+          "answer": "7",
+          "decoded": "The ones digit of the sum \\(7",
+          "token_ids": [
+            785,
+            6174,
+            15723,
+            315,
+            279,
+            2629,
+            17767,
+            22
+          ],
+          "exact": false
+        },
+        {
+          "a": 66,
+          "b": 49,
+          "style": 0,
+          "prompt": "What is the ones digit of the sum of 66 and 49? Reply with one digit only. Answer:",
+          "answer": "5",
+          "decoded": "1",
+          "token_ids": [
+            16,
+            151645,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643
+          ],
+          "exact": false
+        },
+        {
+          "a": 31,
+          "b": 28,
+          "style": 1,
+          "prompt": "Compute 31 + 28. Give only its ones digit. Answer:",
+          "answer": "9",
+          "decoded": "The ones digit of the sum \\(3",
+          "token_ids": [
+            785,
+            6174,
+            15723,
+            315,
+            279,
+            2629,
+            17767,
+            18
+          ],
+          "exact": false
+        }
+      ]
+    },
+    "R2": {
+      "n": 32,
+      "accuracy": 0.125,
+      "rows": [
+        {
+          "a": 56,
+          "b": 19,
+          "style": 0,
+          "prompt": "What is the tens digit of the difference of 56 and 19? Reply with one digit only. Answer:",
+          "answer": "3",
+          "decoded": "8",
+          "token_ids": [
+            23,
+            151645,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643
+          ],
+          "exact": false
+        },
+        {
+          "a": 82,
+          "b": 47,
+          "style": 1,
+          "prompt": "Compute 82 - 47. Give only its tens digit. Answer:",
+          "answer": "3",
+          "decoded": "The computation of \\(82 - ",
+          "token_ids": [
+            785,
+            34447,
+            315,
+            17767,
+            23,
+            17,
+            481,
+            220
+          ],
+          "exact": false
+        },
+        {
+          "a": 90,
+          "b": 49,
+          "style": 0,
+          "prompt": "What is the tens digit of the difference of 90 and 49? Reply with one digit only. Answer:",
+          "answer": "4",
+          "decoded": "1",
+          "token_ids": [
+            16,
+            151645,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643
+          ],
+          "exact": false
+        },
+        {
+          "a": 32,
+          "b": 18,
+          "style": 1,
+          "prompt": "Compute 32 - 18. Give only its tens digit. Answer:",
+          "answer": "1",
+          "decoded": "The computation of \\(32 - ",
+          "token_ids": [
+            785,
+            34447,
+            315,
+            17767,
+            18,
+            17,
+            481,
+            220
+          ],
+          "exact": false
+        },
+        {
+          "a": 97,
+          "b": 87,
+          "style": 0,
+          "prompt": "What is the tens digit of the difference of 97 and 87? Reply with one digit only. Answer:",
+          "answer": "1",
+          "decoded": "10",
+          "token_ids": [
+            16,
+            15,
+            151645,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643
+          ],
+          "exact": false
+        },
+        {
+          "a": 62,
+          "b": 30,
+          "style": 1,
+          "prompt": "Compute 62 - 30. Give only its tens digit. Answer:",
+          "answer": "3",
+          "decoded": "The computation of \\(62 - ",
+          "token_ids": [
+            785,
+            34447,
+            315,
+            17767,
+            21,
+            17,
+            481,
+            220
+          ],
+          "exact": false
+        },
+        {
+          "a": 37,
+          "b": 14,
+          "style": 0,
+          "prompt": "What is the tens digit of the difference of 37 and 14? Reply with one digit only. Answer:",
+          "answer": "2",
+          "decoded": "2",
+          "token_ids": [
+            17,
+            151645,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643
+          ],
+          "exact": true
+        },
+        {
+          "a": 48,
+          "b": 13,
+          "style": 1,
+          "prompt": "Compute 48 - 13. Give only its tens digit. Answer:",
+          "answer": "3",
+          "decoded": "The computation of \\(48 - ",
+          "token_ids": [
+            785,
+            34447,
+            315,
+            17767,
+            19,
+            23,
+            481,
+            220
+          ],
+          "exact": false
+        },
+        {
+          "a": 99,
+          "b": 17,
+          "style": 0,
+          "prompt": "What is the tens digit of the difference of 99 and 17? Reply with one digit only. Answer:",
+          "answer": "8",
+          "decoded": "8",
+          "token_ids": [
+            23,
+            151645,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643
+          ],
+          "exact": true
+        },
+        {
+          "a": 98,
+          "b": 89,
+          "style": 1,
+          "prompt": "Compute 98 - 89. Give only its tens digit. Answer:",
+          "answer": "0",
+          "decoded": "The computation of \\(98 - ",
+          "token_ids": [
+            785,
+            34447,
+            315,
+            17767,
+            24,
+            23,
+            481,
+            220
+          ],
+          "exact": false
+        },
+        {
+          "a": 30,
+          "b": 24,
+          "style": 0,
+          "prompt": "What is the tens digit of the difference of 30 and 24? Reply with one digit only. Answer:",
+          "answer": "0",
+          "decoded": "8",
+          "token_ids": [
+            23,
+            151645,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643
+          ],
+          "exact": false
+        },
+        {
+          "a": 82,
+          "b": 55,
+          "style": 1,
+          "prompt": "Compute 82 - 55. Give only its tens digit. Answer:",
+          "answer": "2",
+          "decoded": "The computation of \\(82 - ",
+          "token_ids": [
+            785,
+            34447,
+            315,
+            17767,
+            23,
+            17,
+            481,
+            220
+          ],
+          "exact": false
+        },
+        {
+          "a": 96,
+          "b": 90,
+          "style": 0,
+          "prompt": "What is the tens digit of the difference of 96 and 90? Reply with one digit only. Answer:",
+          "answer": "0",
+          "decoded": "1",
+          "token_ids": [
+            16,
+            151645,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643
+          ],
+          "exact": false
+        },
+        {
+          "a": 79,
+          "b": 33,
+          "style": 1,
+          "prompt": "Compute 79 - 33. Give only its tens digit. Answer:",
+          "answer": "4",
+          "decoded": "The computation of \\(79 - ",
+          "token_ids": [
+            785,
+            34447,
+            315,
+            17767,
+            22,
+            24,
+            481,
+            220
+          ],
+          "exact": false
+        },
+        {
+          "a": 98,
+          "b": 59,
+          "style": 0,
+          "prompt": "What is the tens digit of the difference of 98 and 59? Reply with one digit only. Answer:",
+          "answer": "3",
+          "decoded": "4",
+          "token_ids": [
+            19,
+            151645,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643
+          ],
+          "exact": false
+        },
+        {
+          "a": 82,
+          "b": 39,
+          "style": 1,
+          "prompt": "Compute 82 - 39. Give only its tens digit. Answer:",
+          "answer": "4",
+          "decoded": "The computation of \\(82 - ",
+          "token_ids": [
+            785,
+            34447,
+            315,
+            17767,
+            23,
+            17,
+            481,
+            220
+          ],
+          "exact": false
+        },
+        {
+          "a": 63,
+          "b": 38,
+          "style": 0,
+          "prompt": "What is the tens digit of the difference of 63 and 38? Reply with one digit only. Answer:",
+          "answer": "2",
+          "decoded": "1",
+          "token_ids": [
+            16,
+            151645,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643
+          ],
+          "exact": false
+        },
+        {
+          "a": 47,
+          "b": 14,
+          "style": 1,
+          "prompt": "Compute 47 - 14. Give only its tens digit. Answer:",
+          "answer": "3",
+          "decoded": "The computation of \\(47 - ",
+          "token_ids": [
+            785,
+            34447,
+            315,
+            17767,
+            19,
+            22,
+            481,
+            220
+          ],
+          "exact": false
+        },
+        {
+          "a": 44,
+          "b": 25,
+          "style": 0,
+          "prompt": "What is the tens digit of the difference of 44 and 25? Reply with one digit only. Answer:",
+          "answer": "1",
+          "decoded": "1",
+          "token_ids": [
+            16,
+            151645,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643
+          ],
+          "exact": true
+        },
+        {
+          "a": 98,
+          "b": 16,
+          "style": 1,
+          "prompt": "Compute 98 - 16. Give only its tens digit. Answer:",
+          "answer": "8",
+          "decoded": "The computation of \\(98 - ",
+          "token_ids": [
+            785,
+            34447,
+            315,
+            17767,
+            24,
+            23,
+            481,
+            220
+          ],
+          "exact": false
+        },
+        {
+          "a": 71,
+          "b": 59,
+          "style": 0,
+          "prompt": "What is the tens digit of the difference of 71 and 59? Reply with one digit only. Answer:",
+          "answer": "1",
+          "decoded": "6",
+          "token_ids": [
+            21,
+            151645,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643
+          ],
+          "exact": false
+        },
+        {
+          "a": 94,
+          "b": 48,
+          "style": 1,
+          "prompt": "Compute 94 - 48. Give only its tens digit. Answer:",
+          "answer": "4",
+          "decoded": "The computation of \\(94 - ",
+          "token_ids": [
+            785,
+            34447,
+            315,
+            17767,
+            24,
+            19,
+            481,
+            220
+          ],
+          "exact": false
+        },
+        {
+          "a": 74,
+          "b": 12,
+          "style": 0,
+          "prompt": "What is the tens digit of the difference of 74 and 12? Reply with one digit only. Answer:",
+          "answer": "6",
+          "decoded": "9",
+          "token_ids": [
+            24,
+            151645,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643
+          ],
+          "exact": false
+        },
+        {
+          "a": 97,
+          "b": 64,
+          "style": 1,
+          "prompt": "Compute 97 - 64. Give only its tens digit. Answer:",
+          "answer": "3",
+          "decoded": "The computation of \\(97 - ",
+          "token_ids": [
+            785,
+            34447,
+            315,
+            17767,
+            24,
+            22,
+            481,
+            220
+          ],
+          "exact": false
+        },
+        {
+          "a": 24,
+          "b": 10,
+          "style": 0,
+          "prompt": "What is the tens digit of the difference of 24 and 10? Reply with one digit only. Answer:",
+          "answer": "1",
+          "decoded": "1",
+          "token_ids": [
+            16,
+            151645,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643
+          ],
+          "exact": true
+        },
+        {
+          "a": 61,
+          "b": 50,
+          "style": 1,
+          "prompt": "Compute 61 - 50. Give only its tens digit. Answer:",
+          "answer": "1",
+          "decoded": "The computation of \\(61 - ",
+          "token_ids": [
+            785,
+            34447,
+            315,
+            17767,
+            21,
+            16,
+            481,
+            220
+          ],
+          "exact": false
+        },
+        {
+          "a": 94,
+          "b": 39,
+          "style": 0,
+          "prompt": "What is the tens digit of the difference of 94 and 39? Reply with one digit only. Answer:",
+          "answer": "5",
+          "decoded": "8",
+          "token_ids": [
+            23,
+            151645,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643
+          ],
+          "exact": false
+        },
+        {
+          "a": 28,
+          "b": 16,
+          "style": 1,
+          "prompt": "Compute 28 - 16. Give only its tens digit. Answer:",
+          "answer": "1",
+          "decoded": "The computation of \\(28 - ",
+          "token_ids": [
+            785,
+            34447,
+            315,
+            17767,
+            17,
+            23,
+            481,
+            220
+          ],
+          "exact": false
+        },
+        {
+          "a": 82,
+          "b": 29,
+          "style": 0,
+          "prompt": "What is the tens digit of the difference of 82 and 29? Reply with one digit only. Answer:",
+          "answer": "5",
+          "decoded": "10",
+          "token_ids": [
+            16,
+            15,
+            151645,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643
+          ],
+          "exact": false
+        },
+        {
+          "a": 93,
+          "b": 28,
+          "style": 1,
+          "prompt": "Compute 93 - 28. Give only its tens digit. Answer:",
+          "answer": "6",
+          "decoded": "The computation of \\(93 - ",
+          "token_ids": [
+            785,
+            34447,
+            315,
+            17767,
+            24,
+            18,
+            481,
+            220
+          ],
+          "exact": false
+        },
+        {
+          "a": 27,
+          "b": 18,
+          "style": 0,
+          "prompt": "What is the tens digit of the difference of 27 and 18? Reply with one digit only. Answer:",
+          "answer": "0",
+          "decoded": "9",
+          "token_ids": [
+            24,
+            151645,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643
+          ],
+          "exact": false
+        },
+        {
+          "a": 86,
+          "b": 42,
+          "style": 1,
+          "prompt": "Compute 86 - 42. Give only its tens digit. Answer:",
+          "answer": "4",
+          "decoded": "The computation of \\(86 - ",
+          "token_ids": [
+            785,
+            34447,
+            315,
+            17767,
+            23,
+            21,
+            481,
+            220
+          ],
+          "exact": false
+        }
+      ]
+    }
+  }
+}

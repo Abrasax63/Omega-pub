@@ -1,0 +1,21 @@
+Xet Storage is enabled for this repo, but the 'hf_xet' package is not installed. Falling back to regular HTTP download. For better performance, install the package with: `pip install huggingface_hub[hf_xet]` or `pip install hf_xet`
+Sliding Window Attention is enabled but not implemented for `sdpa`; unexpected results may be encountered.
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/transformers/generation/configuration_utils.py:631: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.7` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/transformers/generation/configuration_utils.py:636: UserWarning: `do_sample` is set to `False`. However, `top_p` is set to `0.8` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_p`.
+  warnings.warn(
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/transformers/generation/configuration_utils.py:653: UserWarning: `do_sample` is set to `False`. However, `top_k` is set to `20` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_k`.
+  warnings.warn(
+base {'raw': {'A': 0.0, 'B': 0.0, 'R1': 0.0, 'R2': 0.0}, 'chat': {'A': 0.0625, 'B': 0.03125, 'R1': 0.09375, 'R2': 0.0625}}
+sgd_random_A {'chat': {'A': 0.09375, 'B': 0.0625, 'R1': 0.09375, 'R2': 0.03125}}
+sgd_random_B {'raw': {'A': 0.0, 'B': 0.0, 'R1': 0.0, 'R2': 0.0}, 'chat': {'A': 0.09375, 'B': 0.03125, 'R1': 0.125, 'R2': 0.03125}}
+sgd_target_A {'chat': {'A': 0.09375, 'B': 0.0625, 'R1': 0.09375, 'R2': 0.03125}}
+sgd_target_B {'raw': {'A': 0.0, 'B': 0.0, 'R1': 0.0, 'R2': 0.0}, 'chat': {'A': 0.09375, 'B': 0.03125, 'R1': 0.125, 'R2': 0.03125}}
+geo_random_A {'chat': {'A': 0.03125, 'B': 0.03125, 'R1': 0.09375, 'R2': 0.125}}
+geo_random_B {'raw': {'A': 0.0, 'B': 0.0, 'R1': 0.0, 'R2': 0.0}, 'chat': {'A': 0.03125, 'B': 0.0, 'R1': 0.09375, 'R2': 0.15625}}
+geo_target_A {'chat': {'A': 0.03125, 'B': 0.03125, 'R1': 0.09375, 'R2': 0.125}}
+geo_target_B {'raw': {'A': 0.0, 'B': 0.0, 'R1': 0.0, 'R2': 0.0}, 'chat': {'A': 0.03125, 'B': 0.0, 'R1': 0.09375, 'R2': 0.15625}}
+adam_random_A {'chat': {'A': 0.0625, 'B': 0.03125, 'R1': 0.09375, 'R2': 0.0625}}
+adam_random_B {'raw': {'A': 0.0, 'B': 0.0, 'R1': 0.0, 'R2': 0.0}, 'chat': {'A': 0.0625, 'B': 0.03125, 'R1': 0.09375, 'R2': 0.0625}}
+norm_target_A {'chat': {'A': 0.09375, 'B': 0.03125, 'R1': 0.09375, 'R2': 0.125}}
+norm_target_B {'raw': {'A': 0.0, 'B': 0.0, 'R1': 0.0, 'R2': 0.0}, 'chat': {'A': 0.09375, 'B': 0.03125, 'R1': 0.0625, 'R2': 0.0625}}
