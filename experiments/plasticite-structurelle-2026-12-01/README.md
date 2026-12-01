@@ -1,0 +1,7 @@
+# OMEGA — PLASTICITÉ STRUCTURELLE — 2026-12-01
+
+The archive `omega_plasticite_2026-12-01.zip` contains exact executed Python scripts, full JSON reports, logs, SHA-256 pre-run script hashes, and a detailed French synthesis. Expected ZIP SHA-256: `5e832497798772dc78268d9fda7e71967670103be7bfc8758151bd1e7c5f986d`.
+
+228 paired synthetic MLP trajectories, 68,400 SGD updates, 102 or 582 parameters; no Qwen checkpoint, no paid API. All 18 targeted configurations fail their exploratory superiority screen (gain >=.02 NMSE, >=5/6 wins, new-task degradation <=.02 vs both controls). PLASTICITE-01 causal neuron recycling reduces immediate perturbation on selection probes but does not outperform replay. PLASTICITE-02 compensated merging and splitting likewise fail. PLASTICITE-03 positive ReLU rescaling preserves instantaneous function but changes SGD dynamics; random shuffled scales outperform targeted balancing in both regimes. This signal is exploratory, not a validated new competence. No strict FLOP parity, no independent OOD test, no comparison with AdamW yet. Replay uses labeled external training anchors. The branch is experimental only; do not merge.
+
+Reproduce: unzip archive, cd omega_plasticite, `sha256sum -c precommit.sha256`; `python plasticite01.py`, `python plasticite02.py`, `python plasticite03.py` (torch CPU 2.10.0). Read the embedded README for historical audit limits and next steps.
