@@ -1,0 +1,36 @@
+name: COUPLAGE-QWEN-02 free generation diagnostic
+on:
+  push:
+    branches:
+      - experiment/couplage-neuronal-qwen-2026-12-01
+    paths:
+      - .github/workflows/couplage-neuronal-qwen-02-once.yml
+permissions:
+  contents: write
+jobs:
+  diagnostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          python -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install transformers==4.51.3 safetensors==0.5.3 huggingface-hub==0.30.2
+      - run: |
+          set -o pipefail
+          mkdir -p experiments/couplage_neuronal/output02
+          timeout 34m python -u experiments/couplage_neuronal/reeval.py 2>&1 | tee experiments/couplage_neuronal/output02/runner.log
+      - name: Preserve diagnostic output
+        if: always()
+        run: |
+          test "$GITHUB_REF" = refs/heads/experiment/couplage-neuronal-qwen-2026-12-01
+          git config user.name omega-experiment
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f experiments/couplage_neuronal/output02
+          if ! git diff --cached --quiet; then
+            git commit -m "Archive QWEN-02 fresh-pair free generation diagnostic"
+            git push origin HEAD:refs/heads/experiment/couplage-neuronal-qwen-2026-12-01
+          fi
