@@ -10,6 +10,10 @@ L'objectif n'est pas de faire approuver des idées par principe. Il est de perme
 
 Ce dépôt est un projet de recherche ouvert porté par ses contributeurs. Sa présence sur GitHub ne signifie ni qu'il est affilié à une université ou à un laboratoire institutionnel, ni que ses travaux ont fait l'objet d'une évaluation scientifique par les pairs. Toute validation doit être documentée dossier par dossier.
 
+## Reprise des recherches Omega
+
+Consulter en premier [RESEARCH_STATE.md](RESEARCH_STATE.md), le point de reprise scientifique et les règles de sauvegarde.
+
 ## Architecture modulaire
 
 Le dépôt est organisé en modules scientifiques séparés, reliés par un socle commun de gouvernance documentaire.
