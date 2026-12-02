@@ -1,10 +1,12 @@
 # Index global des résultats
 
-**Version de l'index :** 0.3  
+**Version de l'index :** 0.4  
 **Dernière mise à jour :** 2026-12-02  
 **Rôle :** inventaire des résultats effectivement documentés dans Omega-pub.
 
 ## Navigation
+
+- [Reprise des travaux Work — ARE jusqu'à C62 et programmes associés](OMEGA_WORK_2026-12-02.md) — résultats, échecs, registre de non-répétition et empreintes de dix archives contrôlées.
 
 - [Guide de lecture](GUIDE_LECTURE.md) — parcours lecteur, vérificateur et contributeur.
 - [Registre transversal](REGISTRE_TRANSVERSAL.md) — recherche par identifiant, domaine, mots-clés, statut, preuve et dépendances.
@@ -62,10 +64,11 @@ Les trois rapports Qwen ont été lus directement dans le dépôt. Empreintes Gi
 
 Le [protocole QWEN-03](https://github.com/Abrasax63/Omega-pub/blob/experiment/couplage-neuronal-qwen-2026-12-01/experiments/couplage_neuronal/PROTOCOL03.md) impose en cas d'échec de cesser les répétitions sur ces checkpoints et de vérifier d'abord un contrôle positif élémentaire avec format natif, calibration séparée et perte supervisée sur les tokens assistant. Avant toute nouvelle expérience, confronter cette direction aux travaux ultérieurs disponibles ; ne pas supposer qu'elle reste inexplorée.
 
-Les archives Work récentes (ARE, REORG, CONSOLIDATION, BOUSSOLE, PLASTICITÉ, ÉMERGENCE) restent à rapprocher de sources publiables et de versions identifiables. Leur absence de cette première tranche ne signifie ni absence de résultats ni validation. Aucun score non vérifié de ces séries n'est importé ici.
+La [seconde tranche documentaire Work](OMEGA_WORK_2026-12-02.md) indexe désormais ARE jusqu'à C62, REORG-27D, PLASTICITÉ-05–08, COUPLAGE-05, ÉMERGENCE-02, BOUSSOLE-01/02 et LOCAL-14/15. Les originaux des archives, les autres cycles et les rapports CONSOLIDATION-DYNAMIC restent à transférer ou à vérifier ; aucune promotion de poids ni de code.
 
 ## Historique
 
 - 0.1 — Création de l'index ; aucun résultat scientifique n'était déclaré.
 - 0.2 — Ajout de deux fiches source BR-R90-01 et BR-R90-02, publiées à titre expérimental faute de transfert de leurs audits détaillés.
 - 0.3 — Ajout du registre de reprise Omega et des références expérimentales publiques, sans promotion scientifique ni fusion de code.
+- 0.4 — Consolidation documentaire des résultats Work récents jusqu'à ARE-C62 ; ajout du registre de non-répétition et des empreintes d'archives.
