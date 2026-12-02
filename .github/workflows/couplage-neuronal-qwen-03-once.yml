@@ -1,0 +1,40 @@
+name: COUPLAGE-QWEN-03 causal layer localization
+on:
+  push:
+    branches:
+      - experiment/couplage-neuronal-qwen-2026-12-01
+    paths:
+      - .github/workflows/couplage-neuronal-qwen-03-once.yml
+permissions:
+  contents: write
+jobs:
+  diagnostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          python -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install transformers==4.51.3 safetensors==0.5.3 huggingface-hub==0.30.2
+      - name: Evaluate archived weight interventions
+        run: |
+          set -o pipefail
+          mkdir -p experiments/couplage_neuronal/output03
+          python -m py_compile experiments/couplage_neuronal/localize03.py
+          timeout 28m python -u experiments/couplage_neuronal/localize03.py 2>&1 | tee experiments/couplage_neuronal/output03/runner.log
+      - name: Preserve diagnostic output
+        if: always()
+        run: |
+          test "$GITHUB_REF" = refs/heads/experiment/couplage-neuronal-qwen-2026-12-01
+          git config user.name omega-experiment
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if test -d experiments/couplage_neuronal/output03; then
+            git add -f experiments/couplage_neuronal/output03
+            if ! git diff --cached --quiet; then
+              git commit -m "Archive QWEN-03 causal localization outputs"
+              git push origin HEAD:refs/heads/experiment/couplage-neuronal-qwen-2026-12-01
+            fi
+          fi
