@@ -1,0 +1,17 @@
+Xet Storage is enabled for this repo, but the 'hf_xet' package is not installed. Falling back to regular HTTP download. For better performance, install the package with: `pip install huggingface_hub[hf_xet]` or `pip install hf_xet`
+Sliding Window Attention is enabled but not implemented for `sdpa`; unexpected results may be encountered.
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/transformers/generation/configuration_utils.py:631: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.7` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/transformers/generation/configuration_utils.py:636: UserWarning: `do_sample` is set to `False`. However, `top_p` is set to `0.8` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_p`.
+  warnings.warn(
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/transformers/generation/configuration_utils.py:653: UserWarning: `do_sample` is set to `False`. However, `top_k` is set to `20` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_k`.
+  warnings.warn(
+base {'copy': 8, 'add': 11, 'max': 2, 'A': 1, 'B': 3}
+geo11 {'copy': 8, 'add': 6, 'max': 2, 'A': 4, 'B': 3}
+geo23 {'copy': 8, 'add': 11, 'max': 2, 'A': 1, 'B': 3}
+geoBoth {'copy': 8, 'add': 6, 'max': 2, 'A': 4, 'B': 3}
+sgd11 {'copy': 8, 'add': 10, 'max': 6, 'A': 2, 'B': 4}
+sgd23 {'copy': 8, 'add': 11, 'max': 3, 'A': 1, 'B': 3}
+sgdBoth {'copy': 8, 'add': 10, 'max': 6, 'A': 1, 'B': 4}
+normBoth {'copy': 8, 'add': 11, 'max': 6, 'A': 1, 'B': 4}
+permBoth {'copy': 8, 'add': 11, 'max': 2, 'A': 1, 'B': 3}

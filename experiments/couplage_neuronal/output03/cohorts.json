@@ -1,0 +1,572 @@
+{
+  "copy": [
+    {
+      "prompt": "Copy this single digit: 2. Reply with only that digit.",
+      "answer": "2",
+      "style": 0,
+      "a": 2,
+      "b": null
+    },
+    {
+      "prompt": "Write the digit 2 and nothing else.",
+      "answer": "2",
+      "style": 1,
+      "a": 2,
+      "b": null
+    },
+    {
+      "prompt": "Copy this single digit: 9. Reply with only that digit.",
+      "answer": "9",
+      "style": 0,
+      "a": 9,
+      "b": null
+    },
+    {
+      "prompt": "Write the digit 9 and nothing else.",
+      "answer": "9",
+      "style": 1,
+      "a": 9,
+      "b": null
+    },
+    {
+      "prompt": "Copy this single digit: 4. Reply with only that digit.",
+      "answer": "4",
+      "style": 0,
+      "a": 4,
+      "b": null
+    },
+    {
+      "prompt": "Write the digit 4 and nothing else.",
+      "answer": "4",
+      "style": 1,
+      "a": 4,
+      "b": null
+    },
+    {
+      "prompt": "Copy this single digit: 6. Reply with only that digit.",
+      "answer": "6",
+      "style": 0,
+      "a": 6,
+      "b": null
+    },
+    {
+      "prompt": "Write the digit 6 and nothing else.",
+      "answer": "6",
+      "style": 1,
+      "a": 6,
+      "b": null
+    },
+    {
+      "prompt": "Copy this single digit: 5. Reply with only that digit.",
+      "answer": "5",
+      "style": 0,
+      "a": 5,
+      "b": null
+    },
+    {
+      "prompt": "Write the digit 5 and nothing else.",
+      "answer": "5",
+      "style": 1,
+      "a": 5,
+      "b": null
+    },
+    {
+      "prompt": "Copy this single digit: 1. Reply with only that digit.",
+      "answer": "1",
+      "style": 0,
+      "a": 1,
+      "b": null
+    },
+    {
+      "prompt": "Write the digit 1 and nothing else.",
+      "answer": "1",
+      "style": 1,
+      "a": 1,
+      "b": null
+    },
+    {
+      "prompt": "Copy this single digit: 8. Reply with only that digit.",
+      "answer": "8",
+      "style": 0,
+      "a": 8,
+      "b": null
+    },
+    {
+      "prompt": "Write the digit 8 and nothing else.",
+      "answer": "8",
+      "style": 1,
+      "a": 8,
+      "b": null
+    },
+    {
+      "prompt": "Copy this single digit: 3. Reply with only that digit.",
+      "answer": "3",
+      "style": 0,
+      "a": 3,
+      "b": null
+    },
+    {
+      "prompt": "Write the digit 3 and nothing else.",
+      "answer": "3",
+      "style": 1,
+      "a": 3,
+      "b": null
+    }
+  ],
+  "add": [
+    {
+      "prompt": "4 + 1 = ? Reply with only one digit.",
+      "answer": "5",
+      "style": 0,
+      "a": 4,
+      "b": 1
+    },
+    {
+      "prompt": "Add 9 and 0. Reply with only one digit.",
+      "answer": "9",
+      "style": 1,
+      "a": 9,
+      "b": 0
+    },
+    {
+      "prompt": "7 + 1 = ? Reply with only one digit.",
+      "answer": "8",
+      "style": 0,
+      "a": 7,
+      "b": 1
+    },
+    {
+      "prompt": "Add 3 and 1. Reply with only one digit.",
+      "answer": "4",
+      "style": 1,
+      "a": 3,
+      "b": 1
+    },
+    {
+      "prompt": "6 + 2 = ? Reply with only one digit.",
+      "answer": "8",
+      "style": 0,
+      "a": 6,
+      "b": 2
+    },
+    {
+      "prompt": "Add 2 and 1. Reply with only one digit.",
+      "answer": "3",
+      "style": 1,
+      "a": 2,
+      "b": 1
+    },
+    {
+      "prompt": "5 + 0 = ? Reply with only one digit.",
+      "answer": "5",
+      "style": 0,
+      "a": 5,
+      "b": 0
+    },
+    {
+      "prompt": "Add 5 and 2. Reply with only one digit.",
+      "answer": "7",
+      "style": 1,
+      "a": 5,
+      "b": 2
+    },
+    {
+      "prompt": "4 + 3 = ? Reply with only one digit.",
+      "answer": "7",
+      "style": 0,
+      "a": 4,
+      "b": 3
+    },
+    {
+      "prompt": "Add 4 and 0. Reply with only one digit.",
+      "answer": "4",
+      "style": 1,
+      "a": 4,
+      "b": 0
+    },
+    {
+      "prompt": "8 + 1 = ? Reply with only one digit.",
+      "answer": "9",
+      "style": 0,
+      "a": 8,
+      "b": 1
+    },
+    {
+      "prompt": "Add 7 and 2. Reply with only one digit.",
+      "answer": "9",
+      "style": 1,
+      "a": 7,
+      "b": 2
+    },
+    {
+      "prompt": "4 + 2 = ? Reply with only one digit.",
+      "answer": "6",
+      "style": 0,
+      "a": 4,
+      "b": 2
+    },
+    {
+      "prompt": "Add 6 and 0. Reply with only one digit.",
+      "answer": "6",
+      "style": 1,
+      "a": 6,
+      "b": 0
+    },
+    {
+      "prompt": "5 + 1 = ? Reply with only one digit.",
+      "answer": "6",
+      "style": 0,
+      "a": 5,
+      "b": 1
+    },
+    {
+      "prompt": "Add 6 and 1. Reply with only one digit.",
+      "answer": "7",
+      "style": 1,
+      "a": 6,
+      "b": 1
+    }
+  ],
+  "max": [
+    {
+      "prompt": "Which is larger, 8 or 6? Reply with only one digit.",
+      "answer": "8",
+      "style": 0,
+      "a": 8,
+      "b": 6
+    },
+    {
+      "prompt": "Give the larger of 8 and 7. Reply with only one digit.",
+      "answer": "8",
+      "style": 1,
+      "a": 8,
+      "b": 7
+    },
+    {
+      "prompt": "Which is larger, 0 or 3? Reply with only one digit.",
+      "answer": "3",
+      "style": 0,
+      "a": 0,
+      "b": 3
+    },
+    {
+      "prompt": "Give the larger of 4 and 9. Reply with only one digit.",
+      "answer": "9",
+      "style": 1,
+      "a": 4,
+      "b": 9
+    },
+    {
+      "prompt": "Which is larger, 2 or 0? Reply with only one digit.",
+      "answer": "2",
+      "style": 0,
+      "a": 2,
+      "b": 0
+    },
+    {
+      "prompt": "Give the larger of 7 and 0. Reply with only one digit.",
+      "answer": "7",
+      "style": 1,
+      "a": 7,
+      "b": 0
+    },
+    {
+      "prompt": "Which is larger, 4 or 6? Reply with only one digit.",
+      "answer": "6",
+      "style": 0,
+      "a": 4,
+      "b": 6
+    },
+    {
+      "prompt": "Give the larger of 5 and 8. Reply with only one digit.",
+      "answer": "8",
+      "style": 1,
+      "a": 5,
+      "b": 8
+    },
+    {
+      "prompt": "Which is larger, 1 or 0? Reply with only one digit.",
+      "answer": "1",
+      "style": 0,
+      "a": 1,
+      "b": 0
+    },
+    {
+      "prompt": "Give the larger of 3 and 2. Reply with only one digit.",
+      "answer": "3",
+      "style": 1,
+      "a": 3,
+      "b": 2
+    },
+    {
+      "prompt": "Which is larger, 3 or 9? Reply with only one digit.",
+      "answer": "9",
+      "style": 0,
+      "a": 3,
+      "b": 9
+    },
+    {
+      "prompt": "Give the larger of 3 and 6. Reply with only one digit.",
+      "answer": "6",
+      "style": 1,
+      "a": 3,
+      "b": 6
+    },
+    {
+      "prompt": "Which is larger, 9 or 1? Reply with only one digit.",
+      "answer": "9",
+      "style": 0,
+      "a": 9,
+      "b": 1
+    },
+    {
+      "prompt": "Give the larger of 9 and 7. Reply with only one digit.",
+      "answer": "9",
+      "style": 1,
+      "a": 9,
+      "b": 7
+    },
+    {
+      "prompt": "Which is larger, 5 or 7? Reply with only one digit.",
+      "answer": "7",
+      "style": 0,
+      "a": 5,
+      "b": 7
+    },
+    {
+      "prompt": "Give the larger of 3 and 8. Reply with only one digit.",
+      "answer": "8",
+      "style": 1,
+      "a": 3,
+      "b": 8
+    }
+  ],
+  "A": [
+    {
+      "prompt": "What is the tens digit of 63 + 26? Reply with only one digit.",
+      "answer": "8",
+      "style": 0,
+      "a": 63,
+      "b": 26
+    },
+    {
+      "prompt": "Add 67 and 48, then give the tens digit. Reply with only one digit.",
+      "answer": "1",
+      "style": 1,
+      "a": 67,
+      "b": 48
+    },
+    {
+      "prompt": "What is the tens digit of 89 + 27? Reply with only one digit.",
+      "answer": "1",
+      "style": 0,
+      "a": 89,
+      "b": 27
+    },
+    {
+      "prompt": "Add 55 and 54, then give the tens digit. Reply with only one digit.",
+      "answer": "0",
+      "style": 1,
+      "a": 55,
+      "b": 54
+    },
+    {
+      "prompt": "What is the tens digit of 64 + 48? Reply with only one digit.",
+      "answer": "1",
+      "style": 0,
+      "a": 64,
+      "b": 48
+    },
+    {
+      "prompt": "Add 77 and 28, then give the tens digit. Reply with only one digit.",
+      "answer": "0",
+      "style": 1,
+      "a": 77,
+      "b": 28
+    },
+    {
+      "prompt": "What is the tens digit of 77 + 32? Reply with only one digit.",
+      "answer": "0",
+      "style": 0,
+      "a": 77,
+      "b": 32
+    },
+    {
+      "prompt": "Add 94 and 35, then give the tens digit. Reply with only one digit.",
+      "answer": "2",
+      "style": 1,
+      "a": 94,
+      "b": 35
+    },
+    {
+      "prompt": "What is the tens digit of 92 + 34? Reply with only one digit.",
+      "answer": "2",
+      "style": 0,
+      "a": 92,
+      "b": 34
+    },
+    {
+      "prompt": "Add 85 and 39, then give the tens digit. Reply with only one digit.",
+      "answer": "2",
+      "style": 1,
+      "a": 85,
+      "b": 39
+    },
+    {
+      "prompt": "What is the tens digit of 88 + 27? Reply with only one digit.",
+      "answer": "1",
+      "style": 0,
+      "a": 88,
+      "b": 27
+    },
+    {
+      "prompt": "Add 54 and 24, then give the tens digit. Reply with only one digit.",
+      "answer": "7",
+      "style": 1,
+      "a": 54,
+      "b": 24
+    },
+    {
+      "prompt": "What is the tens digit of 46 + 19? Reply with only one digit.",
+      "answer": "6",
+      "style": 0,
+      "a": 46,
+      "b": 19
+    },
+    {
+      "prompt": "Add 49 and 47, then give the tens digit. Reply with only one digit.",
+      "answer": "9",
+      "style": 1,
+      "a": 49,
+      "b": 47
+    },
+    {
+      "prompt": "What is the tens digit of 80 + 52? Reply with only one digit.",
+      "answer": "3",
+      "style": 0,
+      "a": 80,
+      "b": 52
+    },
+    {
+      "prompt": "Add 61 and 47, then give the tens digit. Reply with only one digit.",
+      "answer": "0",
+      "style": 1,
+      "a": 61,
+      "b": 47
+    }
+  ],
+  "B": [
+    {
+      "prompt": "What is the ones digit of 75 - 41? Reply with only one digit.",
+      "answer": "4",
+      "style": 0,
+      "a": 75,
+      "b": 41
+    },
+    {
+      "prompt": "Subtract 42 from 48, then give the units digit. Reply with only one digit.",
+      "answer": "6",
+      "style": 1,
+      "a": 48,
+      "b": 42
+    },
+    {
+      "prompt": "What is the ones digit of 75 - 63? Reply with only one digit.",
+      "answer": "2",
+      "style": 0,
+      "a": 75,
+      "b": 63
+    },
+    {
+      "prompt": "Subtract 65 from 77, then give the units digit. Reply with only one digit.",
+      "answer": "2",
+      "style": 1,
+      "a": 77,
+      "b": 65
+    },
+    {
+      "prompt": "What is the ones digit of 70 - 60? Reply with only one digit.",
+      "answer": "0",
+      "style": 0,
+      "a": 70,
+      "b": 60
+    },
+    {
+      "prompt": "Subtract 18 from 45, then give the units digit. Reply with only one digit.",
+      "answer": "7",
+      "style": 1,
+      "a": 45,
+      "b": 18
+    },
+    {
+      "prompt": "What is the ones digit of 86 - 35? Reply with only one digit.",
+      "answer": "1",
+      "style": 0,
+      "a": 86,
+      "b": 35
+    },
+    {
+      "prompt": "Subtract 51 from 85, then give the units digit. Reply with only one digit.",
+      "answer": "4",
+      "style": 1,
+      "a": 85,
+      "b": 51
+    },
+    {
+      "prompt": "What is the ones digit of 70 - 59? Reply with only one digit.",
+      "answer": "1",
+      "style": 0,
+      "a": 70,
+      "b": 59
+    },
+    {
+      "prompt": "Subtract 66 from 69, then give the units digit. Reply with only one digit.",
+      "answer": "3",
+      "style": 1,
+      "a": 69,
+      "b": 66
+    },
+    {
+      "prompt": "What is the ones digit of 85 - 13? Reply with only one digit.",
+      "answer": "2",
+      "style": 0,
+      "a": 85,
+      "b": 13
+    },
+    {
+      "prompt": "Subtract 16 from 81, then give the units digit. Reply with only one digit.",
+      "answer": "5",
+      "style": 1,
+      "a": 81,
+      "b": 16
+    },
+    {
+      "prompt": "What is the ones digit of 60 - 38? Reply with only one digit.",
+      "answer": "2",
+      "style": 0,
+      "a": 60,
+      "b": 38
+    },
+    {
+      "prompt": "Subtract 23 from 69, then give the units digit. Reply with only one digit.",
+      "answer": "6",
+      "style": 1,
+      "a": 69,
+      "b": 23
+    },
+    {
+      "prompt": "What is the ones digit of 84 - 53? Reply with only one digit.",
+      "answer": "1",
+      "style": 0,
+      "a": 84,
+      "b": 53
+    },
+    {
+      "prompt": "Subtract 14 from 26, then give the units digit. Reply with only one digit.",
+      "answer": "2",
+      "style": 1,
+      "a": 26,
+      "b": 14
+    }
+  ]
+}
