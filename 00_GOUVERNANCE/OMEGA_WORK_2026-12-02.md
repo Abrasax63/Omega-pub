@@ -64,3 +64,17 @@ Les noms et SHA-256 correspondent aux archives originales retrouvées dans la bi
 ## Admission dans le socle technique
 
 Aucun code, checkpoint, workflow ou poids n'est fusionné par cette opération documentaire. L'intégration en develop exige sources exécutables, tests reproduits, dépendances explicites et audit des coûts. Une admission dans main requiert non-régression et statut scientifique documenté. Les travaux privés ne sont pas transférés sans autorisation. Lire aussi [index global](INDEX_GLOBAL.md), notamment les résultats Qwen publics négatifs. Toute nouvelle session doit d'abord contrôler les résultats plus récents et conserver les contre-exemples.
+
+
+## Transfert et contre-audit — 2 décembre 2026 (seconde tranche)
+
+Les trois archives originales PLASTICITÉ-01 à 08 sont maintenant présentes sur la [branche d'archives](https://github.com/Abrasax63/Omega-pub/tree/archive/work-2026-12-02/08_ARCHIVES/work/2026-12-02), au commit [a64c0b7](https://github.com/Abrasax63/Omega-pub/commit/a64c0b7e3520b8716470056a8ef1bb50dbb10fd4). Les objets Git, tailles et empreintes ont été comparés aux octets originaux puis relus depuis GitHub.
+
+| Archive | Octets | SHA-256 |
+|---|---:|---|
+| [PLASTICITÉ-01–03](https://github.com/Abrasax63/Omega-pub/blob/a64c0b7e3520b8716470056a8ef1bb50dbb10fd4/08_ARCHIVES/work/2026-12-02/omega_plasticite_2026-12-01.zip) | 179694 | 5e832497798772dc78268d9fda7e71967670103be7bfc8758151bd1e7c5f986d |
+| [PLASTICITÉ-04](https://github.com/Abrasax63/Omega-pub/blob/a64c0b7e3520b8716470056a8ef1bb50dbb10fd4/08_ARCHIVES/work/2026-12-02/omega_plasticite04_2026-12-01.zip) | 60517 | 5fe5975b1eb0a6b56840b1b004829d9ff0a53d029b96c46a7bd5cca6d93e8112 |
+| [PLASTICITÉ-05–08](https://github.com/Abrasax63/Omega-pub/blob/a64c0b7e3520b8716470056a8ef1bb50dbb10fd4/08_ARCHIVES/work/2026-12-02/omega_plasticite05_08_2026-12-02.zip) | 416709 | 34ce7eec60bfa56ec803c799bbd5e70f943ea18a3218ce0ba6f15210e7eebb56 |
+
+Contrôles locaux exécutés sur copies (sans entraînement) : CRC ZIP valides ; compilation Python des trois séries PLASTICITÉ et de C62 réussie ; empreintes des scripts préenregistrés contrôlées ; logs PLASTICITÉ-08 initial/final identiques ; recalcul NumPy sur 144 trajectoires enregistrées : 60 comparaisons et 12 verdicts, tous concordants, seul functional à 64 exemples franchit le seuil. Il s'agit d'un recalcul des mesures enregistrées, pas d'une réplication du modèle. C62 : exécution du script d'audit d'origine sur les checkpoints conservés, 544 mesures recalculées, écart absolu maximal 9.401049623526669e-7, 0 hors tolérance, 0 divergence de verdict. Ce dernier contrôle est une réexécution de l'audit existant et non une réplication indépendante de l'entraînement. Les huit autres ZIP du manifeste initial (ARE, REORG, COUPLAGE, ÉMERGENCE, BOUSSOLE, LOCAL) restent disponibles en bibliothèque mais ne sont pas encore transférés faute de canal de transfert binaire pour leurs fichiers ; ne pas prétendre qu'ils sont présents sur GitHub. Les rapports CONSOLIDATION-DYNAMIC restent à retrouver. Pas d'intégration de code neuronal ou de poids, pas de nouveau run d'entraînement.
+
