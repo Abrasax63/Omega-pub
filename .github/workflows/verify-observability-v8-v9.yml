@@ -1,0 +1,35 @@
+name: Observabilité temporelle V8/V9
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/verify-observability-v8-v9.yml'
+      - '02_MATHEMATIQUES/observabilite_temporelle/OBS-V8-FACT-INF.md'
+      - '02_MATHEMATIQUES/observabilite_temporelle/sources/audit_independant_v8_v9.py'
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/verify-observability-v8-v9.yml'
+      - '02_MATHEMATIQUES/observabilite_temporelle/OBS-V8-FACT-INF.md'
+      - '02_MATHEMATIQUES/observabilite_temporelle/sources/audit_independant_v8_v9.py'
+
+permissions:
+  contents: read
+
+jobs:
+  verify-v8-v9:
+    name: Vérifier les calculs V8/V9
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          persist-credentials: false
+      - name: Configurer Python 3.12
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Rejouer le contrôle V8/V9
+        run: python -I 02_MATHEMATIQUES/observabilite_temporelle/sources/audit_independant_v8_v9.py
