@@ -29,7 +29,7 @@ class Phase0Tests(unittest.TestCase):
  def test_rotation_angle_is_episode_specific(self):
   from omega_f1_phase0 import _sample_rotation_angle,_rng,SPLITS
   lo,hi,_=SPLITS['transfer']
-  angles=[_sample_rotation_angle(_rng(seed,'covariates')) for seed in range(lo,hi)]
+  angles=[_sample_rotation_angle(_rng(seed,'rotation')) for seed in range(lo,hi)]
   self.assertTrue(all(-0.37 <= a <= 0.37 for a in angles))
   self.assertGreater(max(angles)-min(angles),0.5)
   self.assertGreater(len(set(angles)),90)
