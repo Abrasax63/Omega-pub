@@ -1,6 +1,9 @@
 name: Omega bounded research cycle — phase 1
 
 on:
+  push:
+    branches:
+      - automation/omega-autonomous-runner-v1-20261215
   pull_request:
     paths:
       - ".github/workflows/omega-autonomous-research.yml"
@@ -123,7 +126,7 @@ jobs:
             --max-cycles 1
 
       - name: Persist ledger and results to the isolated state branch
-        if: success() && github.event_name != 'pull_request'
+        if: success() && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
         shell: bash
         run: |
           set -euo pipefail
