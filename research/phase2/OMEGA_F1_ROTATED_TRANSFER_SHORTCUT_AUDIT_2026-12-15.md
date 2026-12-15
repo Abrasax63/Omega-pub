@@ -60,3 +60,25 @@ Provenance : génération et caractéristiques ont été réimplémentées local
 - **NON EFFECTUÉ** : entraînement, mise à jour de poids, runner F1, évaluation d'apprentissage.
 
 Aucune découverte scientifique sur le noyau Omega n'est revendiquée.
+
+## Addendum — rerun du diagnostic covariables seules (21:30 UTC)
+
+Le tableau précédent à 16,1–17,0 % (profils) et 32,3–33,1 % (splits) n'est **pas reproduit** avec l'extracteur de caractéristiques explicitement décrit ici. Il est donc retiré comme résultat vérifié.
+
+Une nouvelle réimplémentation du générateur actuellement présent sur la branche a été exécutée localement à partir du code source récupéré, sans utiliser les cibles ni les poids latents. 300 épisodes ont été générés (100 par split). Les caractéristiques ont été calculées pour chaque coordonnée : moyenne, écart-type, quantiles 10/50/90 % et produit temporel lag-1 moyen. Classifieurs : ExtraTrees, RandomForest (100 arbres, min_samples_leaf=2, max_features=sqrt) et régression logistique standardisée. Validation croisée stratifiée répétée 5 plis × 3 répétitions.
+
+| Cible depuis covariables | ExtraTrees | RandomForest | Régression logistique | Baseline équilibrée |
+|---|---:|---:|---:|---:|
+| Profil (6 classes) | 18,88 % (ET 1,38) | 18,81 % (ET 3,83) | 18,23 % (ET 3,00) | 16,67 % |
+| Split (3 classes) | 37,00 % (ET 5,45) | 34,33 % (ET 5,89) | 38,33 % (ET 4,83) | 33,33 % |
+
+ET = écart-type des scores sur les 15 plis, pas intervalle de confiance populationnel.
+
+Test de permutation complémentaire sur ExtraTrees, 5 plis, 15 arbres, 100 permutations :
+- Profil : exactitude équilibrée observée 19,53 % ; quantiles 2,5/50/97,5 % du nul permuté = 13,80/16,53/20,05 % ; p unilatérale = 0,069.
+- Split : observée 33,67 % ; quantiles du nul = 27,30/33,33/40,00 % ; p = 0,495.
+
+Interprétation : le signal profil est faible et non concluant à ce budget de permutation ; le split n'est pas détecté par ce test. Les modèles et découpages donnent des estimations variables. Il serait incorrect d'affirmer que l'absence de raccourcis est démontrée. Un effet faible reste possible ; les 300 épisodes ne permettent pas une certification.
+
+**Provenance exacte :** le générateur et les formules ont été reconstitués à partir du contenu récupéré sur la branche et exécutés dans le noyau Python de travail ; le fichier source brut de GitHub n'a pas été cloné ni lancé comme module dans cet environnement. Le nouveau script `phase0/audit_phase0_covariates.py` est ajouté à la branche pour reproduction directe par un environnement ayant NumPy/scikit-learn. Le résultat ci-dessus est une réimplémentation locale, pas une exécution de ce nouveau script ni une CI GitHub.
+
