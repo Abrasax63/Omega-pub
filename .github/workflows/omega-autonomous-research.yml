@@ -144,6 +144,26 @@ jobs:
             git push origin HEAD:automation/omega-research-state-v1-20261215
           fi
 
+      - name: Persist blocked attempt separately (never mark it completed)
+        if: always() && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+        shell: bash
+        run: |
+          set -euo pipefail
+          diagnostic="$RUNNER_TEMP/omega-cycle/blocked.json"
+          if [[ ! -d _state/.git || ! -f "$diagnostic" ]]; then
+            echo "No persistable blocked attempt was produced."
+            exit 0
+          fi
+          mkdir -p _state/omega-state/blocked-attempts
+          attempt_file="omega-state/blocked-attempts/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT.json"
+          cp "$diagnostic" "_state/$attempt_file"
+          cd _state
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$attempt_file"
+          git commit -m "Archive blocked Omega attempt $GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          git push origin HEAD:automation/omega-research-state-v1-20261215
+
       - name: Archive run diagnostics
         if: always()
         uses: actions/upload-artifact@v4

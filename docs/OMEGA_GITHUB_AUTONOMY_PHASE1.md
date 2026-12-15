@@ -10,10 +10,11 @@ A daily GitHub Actions runner that executes **at most one already-preregistered 
 - Runtime cap: 20 minutes per run; one queue item per run.
 - Compute: GitHub-hosted CPU runner, Python 3.11.
 - No paid inference API, no LLM inference, no model-weight updates.
-- No changes to `main` by the workflow.
+- The workflow itself does not change `main`; it writes research state only to `automation/omega-research-state-v1-20261215`.
 - No PR merge, deletion, or scientific-claim certification.
-- Persistent ledger and result JSON are committed only to `automation/omega-research-state-v1-20261215`.
-- Failed/incomplete probes do not advance the completed ledger; missing or inconsistent state fails closed.
+- Successful completed probes are recorded in the hash-chained ledger with their result JSON.
+- Blocked attempts are archived separately under `omega-state/blocked-attempts/`; they do not advance the completed ledger and may be retried after the cause is corrected.
+- Missing or inconsistent state fails closed.
 
 ## What it does not yet do
 
@@ -23,7 +24,7 @@ A genuine open-ended research loop still requires a capable inference model, an 
 
 ## Activation
 
-The workflow is proposed in a draft PR targeting `main`. GitHub scheduled workflows only run from the default branch, so the daily schedule remains inactive until the PR is reviewed and merged by the repository owner. The isolated state branch is created separately and does not alter `main`.
+The workflow is merged into the repository's default branch and GitHub reports it as active. Its daily schedule is configured for 03:17 UTC. The first scheduled run and its persistent write must still be observed before claiming that the recurring execution path is validated end to end.
 
 ## Provenance
 
