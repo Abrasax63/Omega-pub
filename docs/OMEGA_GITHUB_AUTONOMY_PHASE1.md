@@ -27,10 +27,10 @@ The workflow is proposed in a draft PR targeting `main`. GitHub scheduled workfl
 
 ## Provenance
 
-The engine and source branches are pinned by branch names in the workflow:
-- `experiment/omega-fast-cycle-15min-2026-11-22`
-- `work/omega-provenance-lab`
-- `work/omega-math-brick-pilot-2026-11-14`
-- `experiment/omega-100-2026-11-18`
+The engine and source snapshots are pinned to immutable commit SHAs in the workflow:
+- fast-cycle engine: `0e1a908090fc97d491e92166d8813497844d0532`
+- provenance verifier: `fede758a11e8eff1b39199511d8661346b19d548`
+- V19 mathematical verifier: `2a4088eb02d3f18cb0efba8a6cf6ee283ee94e78`
+- Omega100 journal: `39efb844d72f56613d7a3a82f1a34cd64936a411`
 
 Before treating results as scientific findings, retain the original protocol, input hashes, result hashes, exact scope, and an independent decisive test. Passing a regression probe is not a new discovery.
