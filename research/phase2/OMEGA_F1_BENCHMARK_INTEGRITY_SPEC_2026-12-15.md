@@ -45,9 +45,18 @@ Baseline 50 %. L'angle fixe reproduit exactement les scores de l'audit initial. 
 
 Cette correction retire le confondant connu. Elle applique la rotation à tous les splits et exige donc un nouvel audit covariables seules source/dev/transfer. Les tests du dernier commit corrigé ne sont pas encore exécutés sur le code exact.
 
+## Audit covariables seules après correction — 3 splits
+
+Sur 300 épisodes synthétiques (100 par split), avec six profils après fusion des deux classes transfer, un diagnostic local utilisant moyenne, écart-type, quantiles 10/50/90 % et produits temporels adjacents a été conduit en validation croisée répétée 5×3. Exactitude équilibrée :
+
+- Profil, hasard uniforme 16,7 % : ExtraTrees 16,5 % (écart-type 1,8), RandomForest 17,0 % (2,4), régression logistique 16,1 % (3,1).
+- Split, hasard uniforme 33,3 % : ExtraTrees 33,0 % (5,3), RandomForest 33,1 % (6,4), régression logistique 32,3 % (5,4).
+
+Ces scores ne montrent pas de détectabilité supérieure au hasard avec les caractéristiques et modèles testés. Les écarts-types sont ceux des 15 plis/répétitions, pas des intervalles de confiance populationnels. Audit exploratoire sur reconstruction locale du générateur corrigé ; pas encore une exécution du fichier exact depuis GitHub ni une preuve générale d'absence de fuite.
+
 ## Limites non levées
 1. Le contrôle API n'est pas une isolation mémoire/processus contre un code malveillant.
-2. La séparabilité source/dev/transfer sur les seules covariables doit encore être auditée avec des détecteurs multiples et des intervalles de confiance.
+2. Le premier audit covariables seules source/dev/transfer est proche du hasard pour trois détecteurs, mais doit être confirmé sur le code exact et complété par d'autres représentations et intervalles de confiance.
 3. La rotation fixe a été remplacée sur la branche par une rotation aléatoire commune à tous les splits ; l'indépendance statistique effective reste à auditer sur le code exact.
 4. Le terme bilinéaire reste une seule famille synthétique ; il ne suffit pas à démontrer une généralisation compositionnelle large.
 5. Les seuils de succès, métriques, budgets complets et marges de non-infériorité restent à préenregistrer.
