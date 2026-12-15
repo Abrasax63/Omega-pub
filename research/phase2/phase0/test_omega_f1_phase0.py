@@ -26,6 +26,8 @@ class Phase0Tests(unittest.TestCase):
   assert_theta_unchanged({"w":[1,2]},{"w":[1,2]}); assert_omega_immutable({"w":[0.1]},{"w":[0.1]})
   with self.assertRaises(AssertionError): assert_omega_immutable({"w":[0.1]},{"w":[0.2]})
   with self.assertRaises(AssertionError): assert_theta_unchanged({"w":[1]},{"w":[2]})
+  before={"w":[1.0,2.0]}; snapshot=checkpoint_roundtrip(before); before["w"][0]=9.0
+  with self.assertRaises(AssertionError): assert_theta_unchanged(snapshot,before)
  def test_phi_bounds(self):
   assert_phi_bounded([-1,0,1])
   with self.assertRaises(AssertionError): assert_phi_bounded([1.01])

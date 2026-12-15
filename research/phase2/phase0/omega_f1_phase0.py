@@ -117,8 +117,9 @@ def run_phase0_audit():
     split=audit_split_definitions(); checks["INT-05"]=split["seed_disjoint"] and split["profile_disjoint"]
     ep=generate_episode("source",1000); current=ep.model_input(0)
     checks["INT-04"]=len(ep.features)==DEFAULT_STEPS and len(current)==FEATURE_DIM and isinstance(current,tuple)
-    omega={"w":[0.1,-0.2],"version":1}; assert_omega_immutable(dict(omega),omega); checks["INT-01"]=True
-    theta={"w":[0.2,0.4]}; before=dict(theta); phi=[0.0,0.5]
+    omega={"w":[0.1,-0.2],"version":1}; omega_before=json.loads(canonical_bytes(omega))
+    assert_omega_immutable(omega_before,omega); checks["INT-01"]=True
+    theta={"w":[0.2,0.4]}; before=json.loads(canonical_bytes(theta)); phi=[0.0,0.5]
     assert_phi_bounded(phi); phi[0]=0.25; assert_theta_unchanged(before,theta)
     checks["INT-02"]=checks["INT-03"]=True
     state={"theta":theta,"phi":phi,"omega":omega}; restored=checkpoint_roundtrip(state)
