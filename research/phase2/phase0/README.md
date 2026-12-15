@@ -1,12 +1,15 @@
-# Omega F1 — Phase 0 fixtures
+# Omega F1 — Phase 0 fixtures (v2)
 
-This package implements deterministic synthetic task generation and Phase 0 integrity checks only.
+Phase 0 implements evaluator/model interface fixtures and deterministic synthetic episode generation only.
 
 - Python standard library only.
-- No model, optimizer, training loop, parameter update, F1 controller, or transfer evaluation is implemented.
-- `Episode.model_input(index)` exposes only the current covariate vector; labels and task metadata remain evaluator-side. Do not pass the evaluator-side Episode object to the model.
-- Source, development, and transfer use disjoint seed intervals and disjoint named profile families.
-- Transfer profiles are held-out joint regimes; one includes a prediction-preserving orthogonal coordinate rotation.
+- No model, optimizer, training loop, F1 controller, parameter update, or transfer evaluation.
+- The learner-facing payload is a `ModelObservation(index, covariates)`; the evaluator retains the `Episode` and labels.
+- `EvaluatorSession` enforces the sequence: observation → submitted prediction → matching label reveal. This is an API boundary, not a security sandbox. A future runner must keep evaluator objects outside the learner process/object graph.
+- Random streams for task weights, covariates, and target noise are derived independently from the episode seed.
+- Covariate correlation and conditioning are drawn from overlapping ranges across splits; named profile identity is not directly provided to the learner.
+- `source_gradual_drift` interpolates continuously across the episode; `dev_abrupt_drift` changes once at the midpoint.
+- Transfer profiles introduce a target-side cross-feature interaction. The rotated variant is a separate representation transform; the exactly function-preserving joint rotation remains only a unit-test control.
 
 Run:
 
@@ -15,4 +18,4 @@ python -m unittest -v test_omega_f1_phase0.py
 python omega_f1_phase0.py
 ```
 
-Phase 0 leaves INT-06, INT-07, INT-09 and INT-10 untestable until an F1 runner and evaluator exist. They are not reported as passed.
+The tests establish software/API properties only. They do not prove that F1 can acquire a learning rule, transfer it, retain prior skills, or improve Omega. INT-06, INT-07, INT-09 and INT-10 remain untestable until a runner and evaluator integration exist.
