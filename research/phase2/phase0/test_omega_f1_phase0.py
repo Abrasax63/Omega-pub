@@ -1,7 +1,7 @@
 import unittest
 from omega_f1_phase0 import (PROFILES,SPLITS,audit_split_definitions,assert_omega_immutable,
  assert_phi_bounded,assert_theta_unchanged,checkpoint_roundtrip,fingerprint,
- generate_episode,permute_placebo,run_phase0_audit)
+ generate_episode,permute_placebo,rotate_first_pair,run_phase0_audit)
 
 class Phase0Tests(unittest.TestCase):
  def test_disjoint_seed_and_profile_splits(self):
@@ -15,6 +15,9 @@ class Phase0Tests(unittest.TestCase):
  def test_model_view_exposes_covariates_only(self):
   ep=generate_episode("transfer",9000); view=ep.model_view()
   self.assertEqual(len(view),len(ep.targets)); self.assertFalse(hasattr(view,"targets")); self.assertFalse(hasattr(view,"metadata")); self.assertEqual(len(view[0]),4)
+ def test_orthogonal_rotation_preserves_prediction(self):
+  x=(0.2,-0.7,0.4,1.1); w=(-0.3,0.8,0.2,-0.5); xr,wr=rotate_first_pair(x,w)
+  self.assertAlmostEqual(sum(a*b for a,b in zip(x,w)),sum(a*b for a,b in zip(xr,wr)),places=12)
  def test_seed_bounds_and_steps(self):
   with self.assertRaises(ValueError): generate_episode("source",9000)
   with self.assertRaises(ValueError): generate_episode("transfer",9000,steps=4)

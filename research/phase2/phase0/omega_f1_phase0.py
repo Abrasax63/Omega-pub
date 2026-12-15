@@ -14,7 +14,6 @@ PROFILES = {
     "transfer_composed_shift": (0.14, 0.35, 0.70, 3.0),
     "transfer_rotated_composed_shift": (0.08, 0.30, 0.60, 2.5),
 }
-# (inclusive seed start, exclusive seed end, profile family names)
 SPLITS = {
     "source": (1000, 1100, ("source_clean", "source_noisy", "source_slow_drift")),
     "development": (2000, 2100, ("dev_correlated_noisy", "dev_abrupt_drift")),
@@ -44,6 +43,14 @@ class Episode:
         return self.targets[index]
 
 
+def rotate_first_pair(x: Sequence[float], w: Sequence[float]):
+    """Apply the same orthogonal 2-D rotation to x and w; preserve w·x."""
+    c = math.sqrt(0.5)
+    xr = (c*x[0]-c*x[1], c*x[0]+c*x[1], x[2], x[3])
+    wr = (c*w[0]-c*w[1], c*w[0]+c*w[1], w[2], w[3])
+    return xr, wr
+
+
 def generate_episode(split: str, seed: int, steps: int = DEFAULT_STEPS) -> Episode:
     if split not in SPLITS:
         raise ValueError(f"unknown split: {split}")
@@ -65,6 +72,8 @@ def generate_episode(split: str, seed: int, steps: int = DEFAULT_STEPS) -> Episo
                math.sin(2*math.pi*t/steps), prev)
         x = (raw[0], raw[1]/condition, raw[2], raw[3]/math.sqrt(condition))
         w = w0 if t < steps//2 else w1
+        if profile == "transfer_rotated_composed_shift":
+            x, w = rotate_first_pair(x, w)
         y = sum(a*b for a,b in zip(w,x)) + rng.gauss(0.0,noise)
         features.append(tuple(map(float,x))); targets.append(float(y))
     family = "transfer_joint" if split == "transfer" else split
