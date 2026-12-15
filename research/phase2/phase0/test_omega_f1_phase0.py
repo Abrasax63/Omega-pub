@@ -26,6 +26,15 @@ class Phase0Tests(unittest.TestCase):
  def test_orthogonal_rotation_is_function_preserving_control(self):
   x=(0.2,-0.7,0.4,1.1); w=(-0.3,0.8,0.2,-0.5); xr,wr=rotate_first_pair(x,w)
   self.assertAlmostEqual(sum(a*b for a,b in zip(x,w)),sum(a*b for a,b in zip(xr,wr)),places=12)
+ def test_rotation_angle_is_episode_specific_and_not_profile_fixed(self):
+  from omega_f1_phase0 import _sample_rotation_angle,_rng
+  angles=[_sample_rotation_angle(_rng(seed,'covariates')) for seed in range(9000,9100)]
+  self.assertTrue(all(-0.37 <= a <= 0.37 for a in angles))
+  self.assertGreater(max(angles)-min(angles),0.5)
+  # Profile labels alternate by seed; no class receives a fixed angle.
+  a=angles[0::2]; b=angles[1::2]
+  self.assertGreater(max(a)-min(a),0.5)
+  self.assertGreater(max(b)-min(b),0.5)
  def test_gradual_drift_is_interpolated(self):
   from omega_f1_phase0 import _drift_weight
   a=(0.,0.,0.,0.); b=(1.,1.,1.,1.)
