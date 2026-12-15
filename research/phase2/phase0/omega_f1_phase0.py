@@ -92,6 +92,11 @@ def rotate_first_pair(x: Sequence[float], w: Sequence[float]):
     return ((c*x[0]-c*x[1], c*x[0]+c*x[1], x[2], x[3]),
             (c*w[0]-c*w[1], c*w[0]+c*w[1], w[2], w[3]))
 
+def _sample_rotation_angle(rng: random.Random) -> float:
+    """Episode-specific nuisance rotation, sampled identically across all splits."""
+    return rng.uniform(-0.37, 0.37)
+
+
 def _drift_weight(w0, w1, t, steps, mode):
     if mode == "stationary": return w0
     if mode == "abrupt": return w0 if t < steps//2 else w1
@@ -116,7 +121,9 @@ def generate_episode(split: str, seed: int, steps: int = DEFAULT_STEPS) -> Episo
     rho = rx.uniform(0.15,0.65)
     condition = rx.uniform(0.85,1.35)
     prev=0.0; features=[]; targets=[]
-    angle = 0.37 if mode == "rotated_composed" else 0.0
+    # Draw the coordinate frame independently for every episode and split.
+    # A profile-specific fixed angle would expose the transfer profile in x alone.
+    angle = _sample_rotation_angle(rx)
     c,s=math.cos(angle),math.sin(angle)
     for t in range(steps):
         eps=rx.gauss(0,1); prev=rho*prev+math.sqrt(1-rho*rho)*eps
