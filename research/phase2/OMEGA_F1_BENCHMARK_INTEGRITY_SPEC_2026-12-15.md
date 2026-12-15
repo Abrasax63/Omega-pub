@@ -21,35 +21,43 @@ Le test F1 doit établir si un état lent `φ`, modifié en ligne par un mécani
 - Nouveaux contrôles : séparation du payload modèle, ordre prédiction→label, correspondance d'index, interpolation de dérive, indépendance/reproductibilité des flux pseudo-aléatoires.
 - INT-06, INT-07, INT-09 et INT-10 restent non testables sans runner F1 et intégration évaluateur.
 
-## Audit adversarial complémentaire — transfert v2 (15 décembre)
-Un diagnostic covariables seules, ciblant spécifiquement les deux classes du split transfer, a révélé une fuite de profil majeure. Le profil transféré « rotated » applique une rotation fixe de 0,37 radian aux deux coordonnées uniformes, dont le support carré est transformé géométriquement. Le label de profil est donc fortement prédictible sans cible.
+## Audit adversarial complémentaire — transfert v2 et correction (15 décembre)
 
-Sur 100 épisodes (50/classe), validation croisée stratifiée 5 plis, baseline 50 % :
-- 8 pas : ExtraTrees 63 %, RandomForest 72 % ;
-- 16 pas : 84 %, 81 % ;
-- 32 pas : 96 %, 94 % ;
-- 64 pas : 98 %, 99 %.
+Une inspection du générateur a identifié un confondant structurel : le profil `transfer_rotated_composed_shift` recevait un angle fixe de 0,37 radian, tandis que `transfer_composed_shift` recevait zéro. Une rotation fixe d'un carré de covariables modifie sa distribution observable. Le label de profil pouvait donc être partiellement prédit sans utiliser les cibles.
 
-Aucun label, poids latent ou métadonnée n'a été utilisé comme caractéristique. Les scripts et le protocole détaillé sont archivés dans :
-- `phase0/audit_rotated_transfer_shortcut.py`
-- `OMEGA_F1_ROTATED_TRANSFER_SHORTCUT_AUDIT_2026-12-15.md`
+**Rectification importante :** les chiffres 63–99 % précédemment consignés dans une version de cette spécification ne sont pas reproduits par le diagnostic indépendant que nous avons pu refaire à partir des formules du générateur. Ils ne doivent pas être considérés comme vérifiés ni cités comme résultat établi.
 
-**Conséquence : le contraste actuel rotated/non-rotated est confondu avec une signature observable dans les covariables.** Le diagnostic multiclasses précédent proche du hasard ne détectait pas ce raccourci binaire spécifique. Le split transfer v2 ne peut pas servir de preuve de transfert compositionnel.
+Diagnostic indépendant ciblant les 100 épisodes du split transfer (50 par profil), caractéristiques descriptives des covariables seulement, validation croisée stratifiée répétée (5 plis × 3 répétitions, random_state=20261215), baseline 50 %. ExtraTrees : 80 arbres, min_samples_leaf=2, max_features=sqrt, random_state=1. RandomForest : 100 arbres, mêmes min_samples_leaf/max_features/random_state. Résultats en exactitude moyenne (écart-type entre plis/répétitions) :
+
+| Pas | Angle fixe : ExtraTrees | Angle fixe : RandomForest | Angle aléatoire : ExtraTrees | Angle aléatoire : RandomForest |
+|---:|---:|---:|---:|---:|
+| 8 | 56,0 % (12,1) | 53,7 % (9,0) | 55,3 % (7,6) | 54,0 % (9,5) |
+| 16 | 41,7 % (8,7) | 47,0 % (10,3) | 47,7 % (11,7) | 51,0 % (10,4) |
+| 32 | 49,7 % (11,3) | 50,3 % (10,1) | 48,7 % (12,0) | 49,7 % (10,4) |
+| 64 | 60,7 % (9,1) | 64,3 % (9,6) | 42,0 % (8,5) | 42,7 % (11,4) |
+
+Les valeurs ci-dessus proviennent d'une réimplémentation indépendante des formules du générateur et du diagnostic, pas de l'exécution du fichier Python exact depuis la branche. Elles ne reproduisent pas les résultats 63–99 % annoncés précédemment. Elles montrent un signal modeste et instable avec angle fixe, qui disparaît ou s'inverse dans cet échantillon après randomisation. L'absence de raccourci n'est donc pas démontrée ; d'autres détecteurs et des intervalles de confiance par épisodes indépendants restent nécessaires.
+
+### Correction de générateur préparée sur la branche
+
+Le générateur tire désormais un angle de rotation indépendant pour chaque épisode, avec la même loi uniforme [-0,37 ; 0,37] dans tous les splits et profils. La rotation ne révèle plus directement le nom de profil. Le terme bilinéaire cible est conservé. Un test unitaire supplémentaire vérifie que les angles sont variables au sein de chaque classe alternée du split transfer.
+
+Cette correction retire le confondant déterministe identifié ; elle ne suffit pas à valider le benchmark. Elle modifie aussi les distributions des tâches source et development, car la rotation est appliquée à tous les splits. Il faut donc refaire l'audit complet source/dev/transfer sur le code exact, avec plusieurs détecteurs et un protocole préenregistré.
 
 ## Limites non levées
 1. Le contrôle API n'est pas une isolation mémoire/processus contre un code malveillant.
 2. La séparabilité source/dev/transfer sur les seules covariables doit encore être auditée avec des détecteurs multiples et des intervalles de confiance.
-3. Le générateur doit être corrigé pour rendre la distribution des entrées indépendante de la transformation cachée ; transformation et famille de tâche doivent être échantillonnées indépendamment.
+3. La rotation fixe a été remplacée sur la branche par une rotation aléatoire commune à tous les splits ; l'indépendance statistique effective reste à auditer sur le code exact.
 4. Le terme bilinéaire reste une seule famille synthétique ; il ne suffit pas à démontrer une généralisation compositionnelle large.
 5. Les seuils de succès, métriques, budgets complets et marges de non-infériorité restent à préenregistrer.
 
 ## Décision
-Phase 0 v2 est **implémentée et testée localement** comme banc logiciel, mais son transfert est désormais **RÉFUTÉ comme contraste non confondu**. Ne pas implémenter le runner d'apprentissage et ne pas entraîner. La prochaine étape est une v3 du générateur et un audit indépendant de ses distributions ; toute exécution d'apprentissage nécessitera une autorisation distincte.
+Phase 0 v2 est un prototype logiciel ; le générateur corrigé est maintenant modifié sur la branche, mais sa suite de tests n'a pas encore été exécutée sur ce nouveau commit. Le contraste antérieur est **À REEXAMINER** après correction. Ne pas implémenter le runner d'apprentissage et ne pas entraîner avant audit complet du code exact ; toute exécution d'apprentissage nécessitera une autorisation distincte.
 
 ## Statut RAVI-2
 - **DÉMONTRÉ** : ordre prédiction→révélation de label imposé par l'API évaluateur dans les tests.
 - **CALCUL EXACT** : rotation orthogonale conjointe préserve le produit scalaire.
-- **SIMULÉ** : diagnostic covariables seules ; classification des deux profils de transfert atteint 98–99 % à 64 pas avec deux ensembles d'arbres.
-- **RÉFUTÉ** : le contraste actuel rotated/non-rotated est un test propre de transfert compositionnel.
+- **SIMULÉ (réimplémentation indépendante des formules)** : diagnostic covariables seules ; résultats modestes et instables consignés ci-dessus. Les chiffres 63–99 % précédemment annoncés ne sont pas reproduits et sont retirés.
+- **À REEXAMINER** : le contraste rotated/non-rotated avant correction était confondu par une rotation fixe ; la correction est commise sur la branche mais n'a pas encore passé la suite de tests ni l'audit statistique complet.
 - **INDÉTERMINÉ** : absence générale de raccourcis v2, transfert causal après correction, acquisition et rétention F1.
 - **NON EFFECTUÉ** : entraînement, mise à jour de poids, évaluation de transfert, runner F1.
