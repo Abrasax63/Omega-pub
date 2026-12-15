@@ -1,0 +1,155 @@
+name: Omega bounded research cycle — phase 1
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/omega-autonomous-research.yml"
+      - "docs/OMEGA_GITHUB_AUTONOMY_PHASE1.md"
+  workflow_dispatch:
+  schedule:
+    - cron: "17 3 * * *"
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: omega-bounded-research-cycle
+  cancel-in-progress: false
+
+jobs:
+  bounded-cycle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout workflow branch
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Checkout existing finite research engine
+        uses: actions/checkout@v4
+        with:
+          ref: experiment/omega-fast-cycle-15min-2026-11-22
+          path: _pilot
+          persist-credentials: false
+
+      - name: Checkout existing provenance verifier
+        uses: actions/checkout@v4
+        with:
+          ref: work/omega-provenance-lab
+          path: _sources/provenance
+          persist-credentials: false
+
+      - name: Checkout existing mathematical verifier
+        uses: actions/checkout@v4
+        with:
+          ref: work/omega-math-brick-pilot-2026-11-14
+          path: _sources/math
+          persist-credentials: false
+
+      - name: Checkout Omega100 research journal
+        uses: actions/checkout@v4
+        with:
+          ref: experiment/omega-100-2026-11-18
+          path: _sources/omega100
+          persist-credentials: false
+
+      - name: Checkout isolated persistent state branch
+        uses: actions/checkout@v4
+        with:
+          ref: automation/omega-research-state-v1-20261215
+          path: _state
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run existing engine regression tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd _pilot/09_INFRASTRUCTURE_AGENTIQUE/prism
+          python -m unittest -v \
+            test_fast_cycle \
+            test_fast_cycle_queue \
+            test_research_reflector \
+            test_research_synthesizer \
+            test_riemann_reading_benchmark
+
+      - name: Prepare source-grounded candidate reports
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/omega-cycle"
+          python _pilot/09_INFRASTRUCTURE_AGENTIQUE/prism/research_reflector.py \
+            --proposals _pilot/09_INFRASTRUCTURE_AGENTIQUE/prism/research_theses_candidates.json \
+            --work-items _pilot/09_INFRASTRUCTURE_AGENTIQUE/prism/work_inventory.json \
+            --provenance _sources/provenance \
+            --math _sources/math \
+            --omega100 _sources/omega100 \
+            --output "$RUNNER_TEMP/omega-cycle/reflection.json"
+          timeout 150 python _pilot/09_INFRASTRUCTURE_AGENTIQUE/prism/research_synthesizer.py \
+            --math _sources/math \
+            --output "$RUNNER_TEMP/omega-cycle/synthesis.json"
+
+      - name: Restore persistent ledger and archived results
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s _state/omega-state/state.json
+          mkdir -p "$RUNNER_TEMP/omega-cycle/results"
+          if compgen -G "_state/omega-state/results/*.json" > /dev/null; then
+            cp _state/omega-state/results/*.json "$RUNNER_TEMP/omega-cycle/results/"
+          fi
+          cp _state/omega-state/state.json "$RUNNER_TEMP/omega-cycle/state.json"
+
+      - name: Execute at most one preregistered falsification probe
+        shell: bash
+        run: |
+          set -euo pipefail
+          python _pilot/09_INFRASTRUCTURE_AGENTIQUE/prism/fast_cycle_queue.py \
+            --state "$RUNNER_TEMP/omega-cycle/state.json" \
+            --output-dir "$RUNNER_TEMP/omega-cycle" \
+            --provenance-dir _sources/provenance \
+            --math-dir _sources/math \
+            --omega-dir _sources/omega100 \
+            --catalog _pilot/09_INFRASTRUCTURE_AGENTIQUE/prism/fast_cycle_catalog.json \
+            --ideas-report "$RUNNER_TEMP/omega-cycle/reflection.json" \
+            --synthesis-report "$RUNNER_TEMP/omega-cycle/synthesis.json" \
+            --max-cycles 1
+
+      - name: Persist ledger and results to the isolated state branch
+        if: success() && github.event_name != 'pull_request'
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p _state/omega-state/results _state/omega-state/reports
+          cp "$RUNNER_TEMP/omega-cycle/state.json" _state/omega-state/state.json
+          cp "$RUNNER_TEMP/omega-cycle/summary.json" _state/omega-state/summary.json
+          cp "$RUNNER_TEMP/omega-cycle/reflection.json" _state/omega-state/reports/reflection.json
+          cp "$RUNNER_TEMP/omega-cycle/synthesis.json" _state/omega-state/reports/synthesis.json
+          cp "$RUNNER_TEMP/omega-cycle/results/." _state/omega-state/results/
+          cd _state
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add omega-state/
+          if git diff --cached --quiet; then
+            echo "No state change: queue may be exhausted."
+          else
+            git commit -m "Record bounded Omega research cycle"
+            git push origin HEAD:automation/omega-research-state-v1-20261215
+          fi
+
+      - name: Archive run diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: omega-bounded-cycle-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/omega-cycle/
+          retention-days: 30
+          if-no-files-found: warn
