@@ -9,7 +9,9 @@ Phase 0 implements evaluator/model interface fixtures and deterministic syntheti
 - Random streams for task weights, covariates, and target noise are derived independently from the episode seed.
 - Covariate correlation and conditioning are drawn from overlapping ranges across splits; named profile identity is not directly provided to the learner.
 - `source_gradual_drift` interpolates continuously across the episode; `dev_abrupt_drift` changes once at the midpoint.
-- Transfer profiles introduce a target-side cross-feature interaction. The rotated variant is a separate representation transform; the exactly function-preserving joint rotation remains only a unit-test control.
+- Transfer profiles introduce a target-side cross-feature interaction. The episode-specific coordinate rotation is sampled from the same range in every split/profile; a fixed profile-specific angle was removed because it exposed profile identity in covariates.
+- This change is committed but has not yet been tested on the exact branch commit. It removes one deterministic confounder; it does not establish that all covariate-only shortcuts are absent.
+- The previous reported 63–99% transfer-profile classification figures were not reproduced by an independent reimplementation of the generator formulas and are withdrawn pending exact-code reproduction.
 
 Run:
 
