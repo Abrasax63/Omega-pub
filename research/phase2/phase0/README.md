@@ -21,3 +21,11 @@ python omega_f1_phase0.py
 ```
 
 The tests establish software/API properties only. They do not prove that F1 can acquire a learning rule, transfer it, retain prior skills, or improve Omega. INT-06, INT-07, INT-09 and INT-10 remain untestable until a runner and evaluator integration exist.
+
+## Current covariate-only diagnostic (21:30 UTC)
+
+The former binary rotated-vs-unrotated transfer contrast is obsolete: those artificial labels were collapsed into one transfer family. The 40–55% binary result is historical only and is not a validation score for the current generator.
+
+A further exploratory audit over 300 generated episodes found weak, inconclusive profile prediction (18.2–18.9% balanced accuracy for six profiles; chance 16.7%) and split prediction of 34.3–38.3% for three splits (chance 33.3%). A 100-permutation ExtraTrees test gave p=0.069 for profile and p=0.495 for split. This does not certify absence of leakage; see `../OMEGA_F1_ROTATED_TRANSFER_SHORTCUT_AUDIT_2026-12-15.md`.
+
+A reproducible diagnostic script has been added: `audit_phase0_covariates.py`. It requires NumPy and scikit-learn and is separate from the standard-library fixture tests. The numbers above came from a local reimplementation of the branch generator, not from running this new script or GitHub CI.
