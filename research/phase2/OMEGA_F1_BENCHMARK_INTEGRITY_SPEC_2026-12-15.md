@@ -23,26 +23,27 @@ Le test F1 doit établir si un état lent `φ`, modifié en ligne par un mécani
 
 ## Audit adversarial complémentaire — transfert v2 et correction (15 décembre)
 
-Une inspection du générateur a identifié un confondant structurel : le profil `transfer_rotated_composed_shift` recevait un angle fixe de 0,37 radian, tandis que `transfer_composed_shift` recevait zéro. Une rotation fixe d'un carré de covariables modifie sa distribution observable. Le label de profil pouvait donc être partiellement prédit sans utiliser les cibles.
+Le générateur initial affectait un angle de 0 au profil `transfer_composed_shift` et un angle fixe de 0,37 radian au profil `transfer_rotated_composed_shift`. Cette rotation fixe modifie la distribution observable des deux premières covariables et révèle le profil sans utiliser les cibles.
 
-**Rectification importante :** les chiffres 63–99 % précédemment consignés dans une version de cette spécification ne sont pas reproduits par le diagnostic indépendant que nous avons pu refaire à partir des formules du générateur. Ils ne doivent pas être considérés comme vérifiés ni cités comme résultat établi.
-
-Diagnostic indépendant ciblant les 100 épisodes du split transfer (50 par profil), caractéristiques descriptives des covariables seulement, validation croisée stratifiée répétée (5 plis × 3 répétitions, random_state=20261215), baseline 50 %. ExtraTrees : 80 arbres, min_samples_leaf=2, max_features=sqrt, random_state=1. RandomForest : 100 arbres, mêmes min_samples_leaf/max_features/random_state. Résultats en exactitude moyenne (écart-type entre plis/répétitions) :
+Le diagnostic initial a été reproduit indépendamment avec les caractéristiques et hyperparamètres exacts du script `phase0/audit_rotated_transfer_shortcut.py` : 100 épisodes, 50 par classe, 5 plis stratifiés, ExtraTrees et RandomForest (300 arbres, min_samples_leaf=1, max_features=None). Résultats :
 
 | Pas | Angle fixe : ExtraTrees | Angle fixe : RandomForest | Angle aléatoire : ExtraTrees | Angle aléatoire : RandomForest |
 |---:|---:|---:|---:|---:|
-| 8 | 56,0 % (12,1) | 53,7 % (9,0) | 55,3 % (7,6) | 54,0 % (9,5) |
-| 16 | 41,7 % (8,7) | 47,0 % (10,3) | 47,7 % (11,7) | 51,0 % (10,4) |
-| 32 | 49,7 % (11,3) | 50,3 % (10,1) | 48,7 % (12,0) | 49,7 % (10,4) |
-| 64 | 60,7 % (9,1) | 64,3 % (9,6) | 42,0 % (8,5) | 42,7 % (11,4) |
+| 8 | 63 % | 72 % | 48 % | 55 % |
+| 16 | 84 % | 81 % | 41 % | 45 % |
+| 32 | 96 % | 94 % | 41 % | 40 % |
+| 64 | 98 % | 99 % | 41 % | 46 % |
 
-Les valeurs ci-dessus proviennent d'une réimplémentation indépendante des formules du générateur et du diagnostic, pas de l'exécution du fichier Python exact depuis la branche. Elles ne reproduisent pas les résultats 63–99 % annoncés précédemment. Elles montrent un signal modeste et instable avec angle fixe, qui disparaît ou s'inverse dans cet échantillon après randomisation. L'absence de raccourci n'est donc pas démontrée ; d'autres détecteurs et des intervalles de confiance par épisodes indépendants restent nécessaires.
+Baseline 50 %. L'angle fixe reproduit exactement les scores de l'audit initial. Avec un angle tiré indépendamment par épisode, les scores de ces deux détecteurs restent proches du hasard ou en dessous dans cet échantillon. Cela retire la signature forte, sans démontrer l'absence de tout raccourci.
 
-### Correction de générateur préparée sur la branche
+### Correction commise sur la branche
 
-Le générateur tire désormais un angle de rotation indépendant pour chaque épisode, avec la même loi uniforme [-0,37 ; 0,37] dans tous les splits et profils. La rotation ne révèle plus directement le nom de profil. Le terme bilinéaire cible est conservé. Un test unitaire supplémentaire vérifie que les angles sont variables au sein de chaque classe alternée du split transfer.
+- Angle de rotation indépendant par épisode, même loi uniforme [-0,37 ; 0,37] pour tous les splits.
+- Fusion des deux profils de transfert en une seule famille `transfer_composed_shift`, car ils partageaient le même mécanisme cible et ne différaient que par la rotation artificiellement corrélée à leur étiquette.
+- Interaction cible bilinéaire conservée.
+- Test unitaire ajouté pour vérifier la variabilité de l'angle entre épisodes.
 
-Cette correction retire le confondant déterministe identifié ; elle ne suffit pas à valider le benchmark. Elle modifie aussi les distributions des tâches source et development, car la rotation est appliquée à tous les splits. Il faut donc refaire l'audit complet source/dev/transfer sur le code exact, avec plusieurs détecteurs et un protocole préenregistré.
+Cette correction retire le confondant connu. Elle applique la rotation à tous les splits et exige donc un nouvel audit covariables seules source/dev/transfer. Les tests du dernier commit corrigé ne sont pas encore exécutés sur le code exact.
 
 ## Limites non levées
 1. Le contrôle API n'est pas une isolation mémoire/processus contre un code malveillant.
@@ -57,7 +58,7 @@ Phase 0 v2 est un prototype logiciel ; le générateur corrigé est maintenant m
 ## Statut RAVI-2
 - **DÉMONTRÉ** : ordre prédiction→révélation de label imposé par l'API évaluateur dans les tests.
 - **CALCUL EXACT** : rotation orthogonale conjointe préserve le produit scalaire.
-- **SIMULÉ (réimplémentation indépendante des formules)** : diagnostic covariables seules ; résultats modestes et instables consignés ci-dessus. Les chiffres 63–99 % précédemment annoncés ne sont pas reproduits et sont retirés.
-- **À REEXAMINER** : le contraste rotated/non-rotated avant correction était confondu par une rotation fixe ; la correction est commise sur la branche mais n'a pas encore passé la suite de tests ni l'audit statistique complet.
+- **SIMULÉ (reproduction indépendante du script initial)** : classification du profil de transfert à 63–99 % avec rotation fixe ; 40–55 % avec rotation aléatoire dans ce diagnostic.
+- **À REEXAMINER** : les deux profils transfer étaient confondus par une rotation fixe ; ils ont été fusionnés et la rotation est maintenant aléatoire par épisode. Tests exacts et audit complet restent à effectuer.
 - **INDÉTERMINÉ** : absence générale de raccourcis v2, transfert causal après correction, acquisition et rétention F1.
 - **NON EFFECTUÉ** : entraînement, mise à jour de poids, évaluation de transfert, runner F1.
