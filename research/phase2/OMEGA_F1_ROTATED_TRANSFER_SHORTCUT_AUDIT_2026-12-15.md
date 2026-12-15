@@ -31,10 +31,23 @@ Le générateur a été modifié en deux étapes :
 
 Le terme d'interaction cible bilinéaire est conservé. La rotation est un facteur de représentation aléatoire, pas un identifiant de classe. Un test unitaire vérifie que les angles varient d'un épisode à l'autre.
 
+## Audit covariables seules après correction — trois splits
+
+Un second diagnostic a été exécuté localement sur 300 épisodes (100 source, 100 development, 100 transfer) avec le générateur corrigé reconstitué à partir du code de branche. Les étiquettes de profil transfer ont été fusionnées en une seule classe. Les caractéristiques sont calculées sur 64 pas : moyenne, écart-type, quantiles 10/50/90 % par coordonnée et moyenne des produits temporels adjacents. Validation croisée stratifiée répétée 5 plis × 3 répétitions (random_state=20261215). Classifieurs : ExtraTrees et RandomForest (100 arbres, min_samples_leaf=2, max_features=sqrt, random_state=1) et régression logistique standardisée. La mesure principale est l'exactitude équilibrée.
+
+| Cible prédite depuis les covariables | ExtraTrees | RandomForest | Régression logistique | Hasard uniforme |
+|---|---:|---:|---:|---:|
+| Profil (6 classes) | 16,5 % (ET 1,8) | 17,0 % (ET 2,4) | 16,1 % (ET 3,1) | 16,7 % |
+| Split (3 classes) | 33,0 % (ET 5,3) | 33,1 % (ET 6,4) | 32,3 % (ET 5,4) | 33,3 % |
+
+ET = écart-type des scores sur les 15 plis/répétitions, pas intervalle de confiance populationnel. Les trois détecteurs testés ne distinguent pas les profils ni les splits au-delà du hasard uniforme dans cet échantillon. C'est un résultat rassurant mais limité : un seul jeu de caractéristiques et trois classifieurs ne prouvent pas l'absence de raccourcis. Le diagnostic utilise 300 épisodes synthétiques, pas un corpus indépendant de tâches réelles.
+
+Provenance : génération et caractéristiques ont été réimplémentées localement conformément au code vérifié sur la branche ; les tests unitaires ont également été exécutés sur une reconstruction locale du module. Il ne s'agit pas encore d'une exécution CI du fichier exact téléchargé depuis GitHub.
+
 ## Limites
 
 - Les résultats avec angle aléatoire ci-dessus proviennent d'une réimplémentation indépendante de l'audit sur les 100 épisodes de transfert. La correction est cohérente avec le code commité, mais la suite de tests du dernier commit n'a pas encore été exécutée.
-- La distribution de covariables doit encore être auditée sur source, development et transfer, avec plusieurs détecteurs et des intervalles de confiance.
+- Le premier audit source/dev/transfer après correction est proche du hasard pour trois détecteurs, mais reste limité à 300 épisodes synthétiques et un jeu de caractéristiques ; il faut confirmer sur le code exact, avec d'autres représentations et des intervalles de confiance.
 - L'interaction bilinéaire constitue une famille synthétique unique ; elle ne démontre pas une généralisation compositionnelle large.
 - La séparation évaluateur/modèle demeure une discipline d'API Python, pas une sandbox de processus.
 
