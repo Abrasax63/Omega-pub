@@ -71,3 +71,17 @@ Phase 0 v2 est un prototype logiciel ; le générateur corrigé est maintenant m
 - **À REEXAMINER** : les deux profils transfer étaient confondus par une rotation fixe ; ils ont été fusionnés et la rotation est maintenant aléatoire par épisode. Tests exacts et audit complet restent à effectuer.
 - **INDÉTERMINÉ** : absence générale de raccourcis v2, transfert causal après correction, acquisition et rétention F1.
 - **NON EFFECTUÉ** : entraînement, mise à jour de poids, évaluation de transfert, runner F1.
+
+## Addendum d'audit covariables v3 (15 décembre, 21:30 UTC)
+
+Le script `phase0/audit_rotated_transfer_shortcut.py` est désormais explicitement historique : il reproduit l'ancien confondant binaire à rotation fixe et ne doit pas servir à évaluer le générateur courant. Le diagnostic actuel est `phase0/audit_phase0_covariates.py`.
+
+Sur une réimplémentation locale du générateur de branche, 300 épisodes (100 par split) et les caractéristiques descriptives par coordonnée (moyenne, écart-type, quantiles 10/50/90 %, produit temporel lag-1), la CV répétée 5×3 donne :
+- profil (6 classes) : ExtraTrees 18,88 % (ET 1,38), RandomForest 18,81 % (ET 3,83), logistique 18,23 % (ET 3,00), hasard équilibré 16,67 % ;
+- split (3 classes) : ExtraTrees 37,00 % (ET 5,45), RandomForest 34,33 % (ET 5,89), logistique 38,33 % (ET 4,83), hasard équilibré 33,33 %.
+
+Test de permutation ExtraTrees 5-fold, 15 arbres, 100 permutations : profil observé 19,53 %, nul 2,5/50/97,5 % = 13,80/16,53/20,05 %, p=0,069 ; split observé 33,67 %, nul = 27,30/33,33/40,00 %, p=0,495.
+
+Le signal profil est faible et non concluant ; le split n'est pas détecté par ce test. Les estimations dépendent du protocole CV et les résultats antérieurs 16,1–17,0 % / 32,3–33,1 % ne sont pas reproduits par l'extracteur décrit ; ils sont retirés. Ces chiffres sont issus d'une réimplémentation locale des formules du générateur récupérées depuis GitHub, pas d'une exécution du module brut ni du script nouvellement commité. Le script reproductible doit être exécuté dans un environnement du dépôt avant validation.
+
+Verdict : **INDÉTERMINÉ** pour l'absence générale de raccourcis. Le benchmark n'est pas validé ; ne pas lancer F1.
