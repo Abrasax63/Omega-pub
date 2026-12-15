@@ -30,28 +30,28 @@ jobs:
       - name: Checkout existing finite research engine
         uses: actions/checkout@v4
         with:
-          ref: experiment/omega-fast-cycle-15min-2026-11-22
+          ref: 0e1a908090fc97d491e92166d8813497844d0532
           path: _pilot
           persist-credentials: false
 
       - name: Checkout existing provenance verifier
         uses: actions/checkout@v4
         with:
-          ref: work/omega-provenance-lab
+          ref: fede758a11e8eff1b39199511d8661346b19d548
           path: _sources/provenance
           persist-credentials: false
 
       - name: Checkout existing mathematical verifier
         uses: actions/checkout@v4
         with:
-          ref: work/omega-math-brick-pilot-2026-11-14
+          ref: 2a4088eb02d3f18cb0efba8a6cf6ee283ee94e78
           path: _sources/math
           persist-credentials: false
 
       - name: Checkout Omega100 research journal
         uses: actions/checkout@v4
         with:
-          ref: experiment/omega-100-2026-11-18
+          ref: 39efb844d72f56613d7a3a82f1a34cd64936a411
           path: _sources/omega100
           persist-credentials: false
 
