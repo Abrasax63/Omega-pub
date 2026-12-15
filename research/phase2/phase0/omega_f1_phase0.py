@@ -12,12 +12,11 @@ PROFILES = {
     "dev_correlated_noisy": (0.10, "stationary"),
     "dev_abrupt_drift": (0.03, "abrupt"),
     "transfer_composed_shift": (0.08, "composed"),
-    "transfer_rotated_composed_shift": (0.08, "rotated_composed"),
 }
 SPLITS = {
     "source": (1000, 1100, ("source_clean", "source_noisy", "source_gradual_drift")),
     "development": (2000, 2100, ("dev_correlated_noisy", "dev_abrupt_drift")),
-    "transfer": (9000, 9100, ("transfer_composed_shift", "transfer_rotated_composed_shift")),
+    "transfer": (9000, 9100, ("transfer_composed_shift",)),
 }
 
 @dataclass(frozen=True)
@@ -103,7 +102,7 @@ def _drift_weight(w0, w1, t, steps, mode):
     if mode == "gradual":
         a = t / max(1, steps - 1)
         return tuple((1-a)*u+a*v for u,v in zip(w0,w1))
-    if mode in ("composed", "rotated_composed"):
+    if mode == "composed":
         a = 0.15 + 0.7*(t/max(1,steps-1))
         return tuple((1-a)*u+a*v for u,v in zip(w0,w1))
     raise ValueError(mode)
