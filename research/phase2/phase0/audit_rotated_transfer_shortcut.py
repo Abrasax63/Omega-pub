@@ -1,7 +1,8 @@
-"""Covariate-only shortcut audit for Omega F1 Phase 0 v2.
+"""Historical reproduction of the Phase 0 v2 fixed-rotation confounder.
 
-Benchmark-integrity diagnostic only. Uses transfer covariates, never targets,
-latent task weights, profile strings, seed values, or evaluator metadata.
+This script intentionally reconstructs the OLD binary rotated/unrotated setup.
+It is not an audit of the current v3 generator; use audit_phase0_covariates.py
+for the current six-profile/three-split fixtures.
 """
 import hashlib
 import json
