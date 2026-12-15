@@ -193,8 +193,11 @@ Les tests de Phase 0 peuvent être développés sans entraînement, mais ils ne 
 
 - **REFORMULATION :** banc de test centré sur une règle de mise à jour acquise, persistante et causalement réutilisée.
 - **CONJECTURÉ :** un état lent `φ` peut encoder une adaptation utile au-delà d'une règle fixe.
+- **IMPLÉMENTÉ :** générateur synthétique déterministe, splits source/développement/transfert à intervalles de graines et familles nommées disjoints, accès séquentiel au seul vecteur courant, rotation orthogonale sur une famille de transfert, contrôles d'empreintes et checkpoint.
+- **TESTÉ LOCALEMENT :** 11 tests unitaires réussis ; 8 contrôles d'intégrité exercés réussis, 0 échec. Les tests incluent la conservation de la prédiction sous rotation et la détection d'une modification imbriquée d'état.
+- **NON TESTABLE À CE STADE :** INT-06 (gel pré-transfert), INT-07 (absence de retour évaluateur→F1), INT-09 (ablation/restauration) et INT-10 (budget complet), car aucun runner F1 ni évaluateur connecté n'existe.
+- **NON EFFECTUÉ :** aucun entraînement, aucune mise à jour de poids, aucune évaluation de transfert, aucune mesure de capacité F1.
 - **INDÉTERMINÉ :** le générateur permettra-t-il de distinguer acquisition réelle, mémorisation de régime et simple réglage local.
-- **NON EFFECTUÉ :** aucun générateur implémenté, aucun test exécuté, aucun entraînement, aucune mesure.
-- **Décision :** spécification uniquement. Phase 0 autorisable après validation du protocole ; aucun entraînement n'est autorisé par ce document.
+- **Décision :** Phase 0 logicielle implémentée et testée localement ; la phase d'apprentissage reste bloquée. Aucun entraînement n'est autorisé par ce document.
 
 La preuve F1 restera locale au banc tant qu'elle n'aura pas été reproduite sur une famille computationnelle indépendante.
