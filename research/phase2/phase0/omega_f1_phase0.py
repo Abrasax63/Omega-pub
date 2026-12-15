@@ -3,7 +3,7 @@ from dataclasses import dataclass
 import hashlib, json, math, random
 from typing import Any, Mapping, Sequence
 
-SCHEMA_VERSION = "omega-f1-phase0-v2"
+SCHEMA_VERSION = "omega-f1-phase0-v3"
 FEATURE_DIM, DEFAULT_STEPS = 4, 64
 PROFILES = {
     "source_clean": (0.01, "stationary"),
@@ -122,7 +122,7 @@ def generate_episode(split: str, seed: int, steps: int = DEFAULT_STEPS) -> Episo
     prev=0.0; features=[]; targets=[]
     # Draw the coordinate frame independently for every episode and split.
     # A profile-specific fixed angle would expose the transfer profile in x alone.
-    angle = _sample_rotation_angle(rx)
+    angle = _sample_rotation_angle(_rng(seed, "rotation"))
     c,s=math.cos(angle),math.sin(angle)
     for t in range(steps):
         eps=rx.gauss(0,1); prev=rho*prev+math.sqrt(1-rho*rho)*eps
