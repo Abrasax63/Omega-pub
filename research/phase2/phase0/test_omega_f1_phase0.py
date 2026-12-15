@@ -12,9 +12,10 @@ class Phase0Tests(unittest.TestCase):
  def test_transfer_profiles_held_out(self):
   s=set(SPLITS["source"][2]); d=set(SPLITS["development"][2]); t=set(SPLITS["transfer"][2])
   self.assertTrue(t.isdisjoint(s|d)); self.assertTrue(t.issubset(PROFILES))
- def test_model_view_exposes_covariates_only(self):
-  ep=generate_episode("transfer",9000); view=ep.model_view()
-  self.assertEqual(len(view),len(ep.targets)); self.assertFalse(hasattr(view,"targets")); self.assertFalse(hasattr(view,"metadata")); self.assertEqual(len(view[0]),4)
+ def test_model_input_exposes_only_current_covariates(self):
+  ep=generate_episode("transfer",9000); current=ep.model_input(0)
+  self.assertEqual(len(current),4); self.assertIsInstance(current,tuple)
+  self.assertFalse(hasattr(current,"targets")); self.assertFalse(hasattr(current,"metadata"))
  def test_orthogonal_rotation_preserves_prediction(self):
   x=(0.2,-0.7,0.4,1.1); w=(-0.3,0.8,0.2,-0.5); xr,wr=rotate_first_pair(x,w)
   self.assertAlmostEqual(sum(a*b for a,b in zip(x,w)),sum(a*b for a,b in zip(xr,wr)),places=12)

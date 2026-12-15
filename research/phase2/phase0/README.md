@@ -4,9 +4,9 @@ This package implements deterministic synthetic task generation and Phase 0 inte
 
 - Python standard library only.
 - No model, optimizer, training loop, parameter update, F1 controller, or transfer evaluation is implemented.
-- `Episode.model_view()` exposes covariates only; labels and task metadata remain evaluator-side.
+- `Episode.model_input(index)` exposes only the current covariate vector; labels and task metadata remain evaluator-side. Do not pass the evaluator-side Episode object to the model.
 - Source, development, and transfer use disjoint seed intervals and disjoint named profile families.
-- Transfer profiles are held-out joint regimes, not sampled from source/development profile names.
+- Transfer profiles are held-out joint regimes; one includes a prediction-preserving orthogonal coordinate rotation.
 
 Run:
 

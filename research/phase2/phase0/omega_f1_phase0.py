@@ -29,14 +29,14 @@ class TaskMetadata:
 
 @dataclass(frozen=True)
 class Episode:
-    """Evaluator-side object; pass only model_view() to the F1 mechanism."""
+    """Evaluator-side object; pass only model_input(index) to the F1 mechanism."""
     metadata: TaskMetadata
     features: tuple[tuple[float, ...], ...]
     targets: tuple[float, ...]
 
-    def model_view(self):
-        """Covariates only: labels and task metadata are not in this object."""
-        return self.features
+    def model_input(self, index: int):
+        """Return only the current covariate vector, never the full future stream."""
+        return self.features[index]
 
     def reveal_target(self, index: int) -> float:
         """Evaluator-side label access, to be called only after prediction."""
@@ -115,8 +115,8 @@ def audit_split_definitions():
 def run_phase0_audit():
     checks={}
     split=audit_split_definitions(); checks["INT-05"]=split["seed_disjoint"] and split["profile_disjoint"]
-    ep=generate_episode("source",1000); view=ep.model_view()
-    checks["INT-04"]=len(view)==DEFAULT_STEPS and all(len(x)==FEATURE_DIM for x in view)
+    ep=generate_episode("source",1000); current=ep.model_input(0)
+    checks["INT-04"]=len(ep.features)==DEFAULT_STEPS and len(current)==FEATURE_DIM and isinstance(current,tuple)
     omega={"w":[0.1,-0.2],"version":1}; assert_omega_immutable(dict(omega),omega); checks["INT-01"]=True
     theta={"w":[0.2,0.4]}; before=dict(theta); phi=[0.0,0.5]
     assert_phi_bounded(phi); phi[0]=0.25; assert_theta_unchanged(before,theta)
