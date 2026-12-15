@@ -83,3 +83,44 @@ Les tests sur `theta`, `phi` et `omega` utilisent des objets synthétiques et le
 - **NON EFFECTUÉ** : entraînement, mise à jour de poids, test d'apprentissage ou consommation d'un holdout par un système F1.
 
 Aucun résultat scientifique F1 n'est revendiqué par cet audit.
+
+
+## Addendum — corrections Phase 0 v2 et nouveau diagnostic (15 décembre 2026)
+
+### Corrections effectivement implémentées
+- Remplacement du payload learner par `ModelObservation(index, covariates)`, distinct de l'objet évaluateur `Episode`.
+- Ajout de `EvaluatorSession` : une cible ne peut être révélée qu'après soumission d'une prédiction correspondant au même index ; double révélation interdite.
+- Limite explicitée : c'est une frontière d'API, pas une sandbox Python. Un runner sûr devra isoler le modèle dans un processus qui ne possède aucune référence vers l'évaluateur.
+- Flux pseudo-aléatoires séparés par dérivation SHA-256 pour poids, covariables et bruit cible.
+- Paramètres de corrélation et conditionnement tirés de plages communes aux splits, au lieu de valeurs propres à chaque profil.
+- `source_gradual_drift` interpole les poids sur l'ensemble de l'épisode ; `dev_abrupt_drift` conserve un changement à mi-épisode.
+- Le transfert comprend un terme d'interaction cible bilinéaire ; la rotation orthogonale préservant la fonction est conservée comme contrôle unitaire, pas comme preuve de transfert compositionnel.
+
+### Tests logiciels v2 exécutés localement
+- `python -m unittest -v` : **15 tests, 15 réussis**.
+- `python omega_f1_phase0.py` : **9 contrôles exercés réussis, 0 échec**, aucun apprentissage.
+- Ces tests portent sur les interfaces et le générateur ; ils ne prouvent pas la sécurité contre un code malveillant, ni la capacité F1.
+
+### Diagnostic statistique covariables seules — v2
+Protocole exploratoire reproductible : 300 épisodes (100 par split), statistiques descriptives par coordonnée sur les préfixes de 8/16/32/64 pas, ExtraTrees (80 arbres, min_samples_leaf=2, max_features=sqrt), validation croisée stratifiée répétée (5 plis × 3 répétitions, random_state=20261215). Comparateur : DummyClassifier prior. Ce diagnostic n'utilise ni cibles ni poids latents comme caractéristiques ; les étiquettes sont utilisées uniquement pour évaluer la prédiction du profil/split.
+
+Classification des 7 profils :
+- 8 pas : 17,3 % (baseline 16,7 %)
+- 16 pas : 14,9 % (baseline 16,7 %)
+- 32 pas : 15,6 % (baseline 16,7 %)
+- 64 pas : 20,2 % (baseline 16,7 %)
+
+Classification du split (3 classes) :
+- 8 pas : 31,1 % (baseline 33,3 %)
+- 16 pas : 27,3 % (baseline 33,3 %)
+- 32 pas : 31,1 % (baseline 33,3 %)
+- 64 pas : 37,4 % (baseline 33,3 %)
+
+**Interprétation limitée :** avec ce détecteur et ces caractéristiques, le fort raccourci de classification observé en v1 n'est pas reproduit en v2 ; les scores restent proches du hasard et le split n'est que faiblement détectable sur 64 pas. Cela ne démontre pas l'absence de tout raccourci : l'audit doit être complété par d'autres détecteurs, des intervalles de confiance et une analyse des distributions. Le résultat v1 (56,7–79,3 %) ne doit pas être transposé à v2.
+
+### État révisé
+- **DÉMONTRÉ (tests logiciels locaux)** : API de révélation après prédiction et contrôles déterministes couverts par les tests.
+- **SIMULÉ (diagnostic exploratoire)** : scores de détectabilité ci-dessus.
+- **INDÉTERMINÉ** : sécurité d'isolation au niveau processus, absence générale de raccourcis, difficulté effective du transfert bilinéaire, acquisition/rétention F1.
+- **NON EFFECTUÉ** : runner F1, entraînement, mise à jour de poids, évaluation de transfert.
+- **Décision maintenue :** ne pas implémenter le runner ni entraîner avant audit indépendant complémentaire et validation du benchmark.
