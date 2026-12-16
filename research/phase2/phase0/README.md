@@ -1,16 +1,26 @@
-# Omega F1 — Phase 0 fixtures (v3)
+# Omega F1 — Phase 0 fixtures and minimal kernel mechanics
 
-Phase 0 implements evaluator/model interface fixtures and deterministic synthetic episode generation only.
+Phase 0 implements evaluator/model interface fixtures and deterministic synthetic episode generation. A separate minimal F1 mechanics module now exercises the proposed fast/slow state transition contract without training on the Phase 0 benchmark.
+
+## Phase 0 benchmark fixtures
 
 - Python standard library only for the fixture generator and unit tests.
-- No model, optimizer, training loop, F1 controller, parameter update, or transfer evaluation.
+- No benchmark learner, training loop, F1 evaluation, or transfer evaluation.
 - The learner-facing payload is a `ModelObservation(index, covariates)`; the evaluator retains the `Episode` and labels.
-- `EvaluatorSession` enforces the sequence: observation → submitted prediction → matching label reveal. This is an API boundary, not a security sandbox. A future runner must keep evaluator objects outside the learner process/object graph.
+- `EvaluatorSession` enforces observation → submitted prediction → matching label reveal. This is an API boundary, not a security sandbox. A future runner must isolate the learner process from evaluator objects.
 - Random streams for task weights, covariates, and target noise are derived independently from the episode seed.
 - Covariate correlation and conditioning are drawn from overlapping ranges across splits; named profile identity is not directly provided to the learner.
-- `source_gradual_drift` interpolates continuously across the episode; `dev_abrupt_drift` changes once at the midpoint.
-- Transfer profiles introduce a target-side cross-feature interaction. The episode-specific coordinate rotation is sampled from the same range in every split/profile; a fixed profile-specific angle was removed because it exposed profile identity in covariates.
-- The transfer family currently contains one profile. Source and development profiles are assigned only within their respective splits; profile labels and split labels are therefore structurally related and must not be interpreted as independent leakage tests.
+- Transfer profiles introduce a target-side cross-feature interaction. Episode-specific coordinate rotation is sampled from the same range in every split/profile.
+- Source and development profile labels are split-specific; profile and split labels are structurally related and must not be interpreted as independent leakage tests.
+
+## Minimal F1 mechanics prototype
+
+- `omega_f1_kernel.py` implements a pure, deterministic state transition with fast task state `theta`, bounded slow rule state `phi`, and frozen modifier parameters `omega`.
+- `phi` has three explicitly documented coefficients: current-gradient gain, momentum gain, and clipping allowance. All modifier matrices, bounds and scalar constants are supplied explicitly; the fixture values in tests are not claimed to be scientifically optimal.
+- `G_omega` is a fixed tanh map over four normalized learner-visible signals and the current `phi`. No task identifier, target label, transfer score, or evaluator object is accepted by the kernel interface.
+- Checkpoints bind state to a fingerprint of frozen `omega`. Ablation and restoration helpers replace only `phi`; tests check that `theta`, momentum and step remain unchanged.
+- The module is mechanics/instrumentation only. It does not update `omega`, train a learner, compare A/C/E arms, consume Phase 0 episodes, or demonstrate that `phi` improves learning or transfers.
+- The fixed modifier and operator family are an experimental candidate, not a validated architecture. The chosen fixture coefficients are arbitrary test fixtures, not a pre-registration.
 
 ## Commands
 
@@ -18,18 +28,17 @@ From this directory:
 
 ```bash
 python -m unittest -v test_omega_f1_phase0.py
+python -m unittest -v test_omega_f1_kernel.py
 python omega_f1_phase0.py
 python audit_phase0_covariates.py
 ```
 
-The first two commands use only the Python standard library. The covariate audit requires NumPy and scikit-learn.
+The Phase 0 fixture and kernel mechanics tests use only the Python standard library. The covariate audit requires NumPy and scikit-learn.
 
-The GitHub Actions workflow `.github/workflows/omega-f1-phase0-validation.yml` runs the exact committed unit-test file and the covariate audit on pushes to the Phase 2 branch. It pins Python 3.11, NumPy 2.2.6 and scikit-learn 1.7.2, and uploads the audit JSON as an artifact.
+The GitHub Actions workflow `.github/workflows/omega-f1-phase0-validation.yml` runs both exact test files and the committed covariate audit on pushes to the Phase 2 branch. It pins Python 3.11, NumPy 2.2.6 and scikit-learn 1.7.2, and uploads the audit JSON as an artifact.
 
-## Status and limits
+## Current audit status and limits
 
-A local exploratory diagnostic over 300 generated episodes found weak, inconclusive profile prediction (18.2–18.9% balanced accuracy for six profiles; chance 16.7%) and split prediction of 34.3–38.3% for three splits (chance 33.3%). A 100-permutation ExtraTrees test gave p=0.069 for profile and p=0.495 for split. These figures came from a local reimplementation of the generator, not from running the committed audit script. They do not certify absence of leakage.
+A local exploratory diagnostic over 300 generated episodes found weak, inconclusive profile prediction (18.2–18.9% balanced accuracy for six profiles; chance 16.7%) and split prediction of 34.3–38.3% for three splits (chance 33.3%). A 100-permutation ExtraTrees test gave p=0.069 for profile and p=0.495 for split. These figures came from a local reimplementation of the generator, not from running the committed audit script. They do not certify absence of leakage. The exact committed audit is now run in GitHub Actions; its generated artifact must be inspected before updating this interpretation.
 
-The tests establish software/API properties only. They do not prove that F1 can acquire a learning rule, transfer it, retain prior skills, or improve Omega. INT-06, INT-07, INT-09 and INT-10 remain untestable until a runner and evaluator integration exist.
-
-No F1 runner, training, weight update, or transfer evaluation has been performed.
+The unit tests establish software/API and state-transition properties only. They do not prove that F1 can acquire a useful learning rule, transfer it, retain prior skills, or improve Omega. No F1 benchmark training, A/C/E comparison, transfer evaluation, or `omega` update has been performed.
