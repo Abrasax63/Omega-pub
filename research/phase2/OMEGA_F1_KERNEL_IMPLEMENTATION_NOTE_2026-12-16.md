@@ -39,3 +39,22 @@ The three `phi` coefficients are fixed by this prototype as gradient gain, momen
 - only then propose a separately authorized, preregistered A/C/E pilot.
 
 **RAVI-2:** IMPLEMENTED (software mechanics); TESTED only after exact CI succeeds; SCIENTIFIC CLAIM: INDETERMINATE; F1 acquisition/transfer: NOT EXECUTED.
+
+
+## Exact CI execution — 16 December 2026
+
+GitHub Actions run [49863536432](https://github.com/Abrasax63/Omega-pub/actions/runs/49863536432) completed successfully on code commit `fc005b31c9506380ff417ad8dc2ce9df318327fe`:
+
+- Phase 0 exact unit tests: 16/16 passed.
+- F1 mechanics tests: 6/6 passed.
+- Committed covariate audit: completed and JSON artifact uploaded.
+- Python 3.11.18, NumPy 2.2.6, scikit-learn 1.7.2.
+
+Exact audit output (300 episodes, 24 features):
+- Six-profile balanced accuracy: ExtraTrees 18.88%, RandomForest 18.81%, LogisticRegression 18.23%; chance 16.67%.
+- Three-split balanced accuracy: ExtraTrees 37.00%, RandomForest 34.33%, LogisticRegression 38.33%; chance 33.33%.
+- 100-permutation tests: profile p=0.0693; split p=0.4950.
+
+Interpretation: the exact script reproduces the earlier exploratory figures. The profile signal is weak and inconclusive; the split test does not detect a signal in this diagnostic. Neither test establishes general absence of shortcuts. The profile/split labels are structurally related by the split design.
+
+**RAVI-2 update:** software mechanics = tested; Phase 0 audit = executed reproducibly; F1 acquisition, utility of the adapted `phi`, causal transfer, retention and improvement of Omega = NOT EXECUTED / INDETERMINATE.
