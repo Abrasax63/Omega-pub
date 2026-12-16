@@ -28,9 +28,12 @@ jobs:
           python-version: "3.11"
       - name: Install pinned audit dependencies
         run: python -m pip install numpy==2.2.6 scikit-learn==1.7.2
-      - name: Run exact Phase 0 test file
+      - name: Run exact Phase 0 tests
         working-directory: research/phase2/phase0
         run: python -m unittest -v test_omega_f1_phase0
+      - name: Run F1 kernel mechanics tests
+        working-directory: research/phase2/phase0
+        run: python -m unittest -v test_omega_f1_kernel
       - name: Run committed covariate audit
         working-directory: research/phase2/phase0
         run: python audit_phase0_covariates.py > phase0_covariates_audit.json
