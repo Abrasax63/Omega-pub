@@ -1,0 +1,36 @@
+# F1 — protocole d'isolation learner/évaluateur (harness sans apprentissage)
+
+## But
+
+Établir une frontière de processus et un protocole de messages explicite avant tout essai F1. Ce harness vérifie l'ordre des messages et l'absence de transfert direct des objets évaluateur/cibles. Il ne constitue pas un sandbox système contre un programme hostile.
+
+## Architecture actuelle
+
+- Le processus parent conserve `Episode`, `EvaluatorSession` et les cibles.
+- Le learner est un interpréteur Python distinct lancé avec `-I -S` via `subprocess` ; aucun objet Python n'est sérialisé ou transmis.
+- Le canal IPC est du JSON ligne par ligne, pas du pickle.
+- Avant prédiction, le learner reçoit uniquement `{type, index, covariates}`.
+- Le parent valide la prédiction, la soumet à `EvaluatorSession`, puis révèle le label côté parent.
+- Après cette révélation, le parent transmet uniquement le résidu historique `target - prediction` sous la forme `{type, index, residual}`.
+- Le worker impose une machine d'états : observation → prédiction → feedback → observation suivante ; les champs inconnus sont rejetés.
+- Le worker fixture produit volontairement une prédiction constante. Aucun gradient, état F1, entraînement, sélection de tâche ou mise à jour de `phi` n'est exécuté.
+
+## Pourquoi le résidu est transmis
+
+Le résidu est une forme de feedback supervisé issu d'une cible déjà révélée après la prédiction correspondante. Il peut permettre de reconstruire cette cible avec la prédiction ; ce n'est pas une fuite de label futur, mais une information de supervision explicitement autorisée. Toute autre donnée de cible doit rester côté évaluateur.
+
+## Limites de sécurité
+
+Le processus distinct empêche l'introspection directe des objets Python du parent et évite l'héritage mémoire d'un fork. En revanche, `-I -S` n'interdit pas l'accès au système de fichiers, au réseau, aux variables système non filtrées ou aux ressources de la machine. Le runner utilise un environnement minimal et un répertoire de travail dédié, mais ce n'est pas une isolation OS. Avant d'exécuter du code learner non fiable, il faudra un conteneur/sandbox avec filesystem en lecture seule et réduit, réseau désactivé, limites CPU/mémoire/temps, et IPC seul autorisé.
+
+## Tests
+
+- schéma strict des messages côté worker ;
+- ordre observation/prédiction/révélation-feedback ;
+- aucun objet `Episode`, `EvaluatorSession`, cible ou métadonnée de tâche envoyé ;
+- arrêt uniquement sans feedback en attente ;
+- test de deux épisodes, sans entraînement.
+
+## Statut
+
+Harness d'isolation de processus **implémenté** ; tests CI à exécuter. Propriété limitée au canal IPC et à l'absence d'objet Python partagé. Pas de preuve de résistance à un learner hostile, pas d'entraînement F1 et pas de résultat scientifique.
