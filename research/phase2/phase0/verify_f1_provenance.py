@@ -23,6 +23,8 @@ identity = verified_experiment_identity(
         "research/phase2/phase0/omega_f1_isolated_runner.py",
         "research/phase2/phase0/omega_f1_learner_worker.py",
         "research/phase2/phase0/omega_f1_kernel.py",
+        "research/phase2/phase0/omega_f1_trainable_learner.py",
+        "research/phase2/phase0/test_omega_f1_trainable_learner.py",
         "research/phase2/phase0/verify_f1_provenance.py",
         ".github/workflows/omega-f1-phase0-validation.yml",
     ],
