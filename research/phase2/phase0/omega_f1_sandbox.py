@@ -166,7 +166,10 @@ def run_docker_sandboxed_episode(
             process.stdin.write(_json_line({"type": "stop"}))
             process.stdin.flush()
             done = _read_message(process, selector, timeout)
-            if done != {"type": "done", "observations": episode.steps, "feedbacks": episode.steps}:
+            expected_done = {"type": "done", "observations": episode.steps, "feedbacks": episode.steps}
+            if training_expected:
+                expected_done["learner_updates"] = episode.steps
+            if done != expected_done:
                 raise IsolationProtocolError("worker completion summary mismatch")
             process.stdin.close()
             exit_code = process.wait(timeout=timeout)
