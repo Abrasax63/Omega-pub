@@ -42,3 +42,18 @@ The GitHub Actions workflow `.github/workflows/omega-f1-phase0-validation.yml` r
 A local exploratory diagnostic over 300 generated episodes found weak, inconclusive profile prediction (18.2–18.9% balanced accuracy for six profiles; chance 16.7%) and split prediction of 34.3–38.3% for three splits (chance 33.3%). A 100-permutation ExtraTrees test gave p=0.069 for profile and p=0.495 for split. These figures came from a local reimplementation of the generator, not from running the committed audit script. They do not certify absence of leakage. The exact committed audit ran successfully in GitHub Actions run 49863536432 (300 episodes, 24 features, scikit-learn 1.7.2). Its measured balanced accuracies were 18.88% / 18.81% / 18.23% for six-profile prediction and 37.00% / 34.33% / 38.33% for three-split prediction (ExtraTrees / RandomForest / LogisticRegression). Permutation tests: profile p=0.0693, split p=0.4950 (100 permutations). The weak profile signal remains inconclusive; this is not proof of no leakage.
 
 The exact CI run passed 16 Phase 0 tests and 6 F1 mechanics tests. The unit tests establish software/API and state-transition properties only. They do not prove that F1 can acquire a useful learning rule, transfer it, retain prior skills, or improve Omega. No F1 benchmark training, A/C/E comparison, transfer evaluation, or `omega` update has been performed.
+
+
+## Audit contradictoire du noyau F1 — 17 décembre 2026
+
+L'audit du code a identifié deux insuffisances de conception dans la première version du prototype :
+1. Le checkpoint liait l'état aux matrices de `omega`, mais pas à tous les paramètres de l'optimiseur (taux, momentum, clipping et bornes de `phi`). Deux configurations différentes pouvaient donc relire le même état sans rejet.
+2. Le checkpoint ne liait pas l'état à l'identité du code, du benchmark, de la graine, du split et de l'épisode.
+
+Correction sur cette branche : le schéma 2 du checkpoint lie maintenant l'état à l'empreinte de toute la configuration F1 et à une provenance explicite (`code_sha`, `benchmark_sha`, `seed`, `split`, `episode_index`). Le décodage valide le schéma, la configuration, la provenance, les dimensions, les valeurs finies et les bornes de `phi`.
+
+L'audit confirme également que `LearningSignals` est une simple structure de données Python : elle ne prouve pas l'origine des signaux. `Episode` et `EvaluatorSession` ne sont pas une frontière de sécurité contre l'introspection Python. Avant toute expérience d'apprentissage, un runner devra utiliser un processus learner isolé (démarrage `spawn`, sérialisation stricte des seules observations et feedbacks autorisés, aucun objet évaluateur ni cible dans le processus learner). Cette isolation n'est pas encore implémentée.
+
+L'ablation/restauration remplace uniquement `phi` dans un objet immuable ; les tests vérifient que `theta`, momentum et compteur restent identiques. Cela établit une propriété logicielle locale, pas une preuve d'effet causal sur la performance.
+
+**Limites restantes :** les valeurs de `LearningSignals` ne sont pas attestées par une source ; l'isolation de processus n'existe pas ; la provenance du checkpoint est fournie par l'appelant et doit être reliée à des hashes vérifiés par le runner. Aucun apprentissage ni transfert n'a été exécuté.
