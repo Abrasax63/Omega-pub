@@ -5,6 +5,8 @@ import json
 import math
 import sys
 
+sys.path.insert(0, "/")
+
 from omega_f1_trainable_learner import OnlineLinearF1Learner
 
 
