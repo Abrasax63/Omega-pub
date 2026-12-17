@@ -44,6 +44,9 @@ jobs:
       - name: Run F1 kernel mechanics tests
         working-directory: research/phase2/phase0
         run: python -m unittest -v test_omega_f1_kernel
+      - name: Run trainable F1 learner tests
+        working-directory: research/phase2/phase0
+        run: python -m unittest -v test_omega_f1_trainable_learner
       - name: Run process IPC tests
         working-directory: research/phase2/phase0
         run: python -m unittest -v test_omega_f1_isolated_runner
