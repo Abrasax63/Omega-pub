@@ -45,5 +45,5 @@ manifest = {
     "training_performed": False,
 }
 output = Path(__file__).with_name("f1_provenance_manifest.json")
-output.write_text(json.dumps(manifest, sort_keys=True, indent=2) + "\\n", encoding="utf-8")
+output.write_text(json.dumps(manifest, sort_keys=True, indent=2) + "\n", encoding="utf-8")
 print(json.dumps(manifest, sort_keys=True, indent=2))
