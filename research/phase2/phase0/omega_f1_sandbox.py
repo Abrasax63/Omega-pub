@@ -93,12 +93,9 @@ def run_docker_sandboxed_episode(
     episode: Episode, worker_path: str | Path, *, image: str,
     timeout: float = 3.0, memory_limit: str = "256m",
     cpu_limit: str = "1.0", pids_limit: int = 32,
+    support_files: Iterable[str | Path] = (), training_expected: bool = False,
 ) -> dict:
-    """Run the protocol fixture in a no-network, read-only, resource-limited container.
-
-    The image must already be present locally and be pinned by digest. --pull=never
-    prevents the run from silently resolving a mutable tag or downloading at runtime.
-    """
+    """Run a worker with explicitly mounted support modules in a restricted container."""
     validate_pinned_image(image)
     if not shutil.which("docker"):
         raise RuntimeError("Docker CLI unavailable; refusing unsandboxed fallback")
@@ -180,6 +177,7 @@ def run_docker_sandboxed_episode(
                 "feedback_count": feedback_count, "worker_exit_code": exit_code,
                 "sandbox": "docker-no-network-readonly-resource-limited",
                 "training_performed": bool(training_expected),
+                "learner_updates": done.get("learner_updates", 0),
             }
         finally:
             selector.close()
