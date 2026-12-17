@@ -69,3 +69,15 @@ Le run GitHub Actions [50006109717](https://github.com/Abrasax63/Omega-pub/actio
 L'artefact a été téléchargé et inspecté. Il reproduit les chiffres de l'audit v3 : profil 18,88 % (ExtraTrees), p=0,0693 ; split 37,00 % (ExtraTrees), p=0,4950. Le digest SHA-256 de l'archive est `b3310fb210b9e964556de2403aa4ba43e5a05c165b098928eee52c47c9756a27`.
 
 La validation porte sur le commit de code `b49f7a3...`; les mises à jour documentaires ultérieures ne changent pas le code testé. Tests logiciels réussis ≠ preuve d'acquisition ou de transfert F1.
+
+
+## Process-isolation harness (no training)
+
+- `omega_f1_isolated_runner.py` keeps `Episode`, `EvaluatorSession` and targets in the parent process.
+- It starts a fresh learner interpreter with `-I -S`; communication is strict JSON over stdin/stdout, never Python pickle.
+- The worker receives only the current observation before prediction. The parent reveals the corresponding label only after the prediction, then sends a residual as explicitly permitted historical feedback.
+- `omega_f1_learner_worker.py` is a constant-prediction protocol fixture. It does not learn, update `theta`/`phi), compute gradients or run F1.
+- `test_omega_f1_isolated_runner.py` checks the message order on source and development episodes.
+- This is process separation, not an OS sandbox. The worker can still access filesystem/network resources unless a future container/sandbox restricts them. Do not execute untrusted learner code with this harness alone.
+
+The CI workflow now also runs `python -m unittest -v test_omega_f1_isolated_runner`.
