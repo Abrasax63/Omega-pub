@@ -39,3 +39,10 @@ Harness d'isolation de processus **implémenté et testé en CI (2/2 tests)**. P
 ## Exécution CI exacte
 
 Run [50006812600](https://github.com/Abrasax63/Omega-pub/actions/runs/50006812600), commit `a08a88fecd70011c82f05c665031cd83781dcdf9`, conclusion success : Phase 0 16/16, noyau F1 7/7, isolation IPC 2/2. Le test vérifie les échanges sur deux épisodes synthétiques (source et development). Aucune cible brute ni objet évaluateur n'est transmis au processus learner ; un résidu supervisé est envoyé seulement après la prédiction correspondante. Aucun apprentissage n'a été exécuté.
+
+
+## Durcissement du répertoire de travail et validation finale
+
+Le worker est désormais lancé depuis un répertoire temporaire vide, plutôt que depuis le répertoire contenant les sources du benchmark. Cela réduit l'accès accidentel par chemin relatif, sans prétendre empêcher un accès absolu au système de fichiers.
+
+GitHub Actions [run 50007139992](https://github.com/Abrasax63/Omega-pub/actions/runs/50007139992), commit de code `b4b2051cb762640e383fa5662a58fdfa1885c471`, conclusion success : Phase 0 16/16, noyau F1 7/7, IPC isolé 2/2 ; audit covariables exécuté et artefact archivé (ID 17094441027, SHA-256 archive `1728bd65bd397518e8a8f14a6794d5bf0d3c88ef6a81bf7174f395da61ed41f5`).
