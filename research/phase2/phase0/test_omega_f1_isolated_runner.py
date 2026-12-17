@@ -1,6 +1,6 @@
 import unittest
 
-# CI fixture: verifies the strict subprocess IPC boundary; no learner training.
+# CI fixture: verifies the strict subprocess IPC boundary and clean temporary working directory; no learner training.
 
 from omega_f1_isolated_runner import run_isolated_episode
 from omega_f1_phase0 import generate_episode
