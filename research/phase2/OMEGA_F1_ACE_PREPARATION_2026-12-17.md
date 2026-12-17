@@ -110,3 +110,25 @@ Image de sandbox résolue puis utilisée par digest : `python@sha256:7032841967d
 - benchmark : `65e642d1fbe7ab9eeef59d5ac4340a155551f3e079ae41f3d1cd297b9a86e8bc`.
 
 Cette CI valide le chemin de base du conteneur et le calcul des hashes. Le test adversarial complémentaire (tentatives de réseau, écriture système et lecture d'un fichier hôte non monté) a été ajouté après ce run et reste à valider dans une exécution CI ultérieure. Le worker exécuté reste une fixture constante : aucun apprentissage ni mise à jour de `theta` ou `phi`.
+
+
+## Validation finale du sandbox — 17 décembre 2026
+
+Après un premier échec de timeout du test adversarial dans le run 50010441002, la sonde a été rendue déterministe : elle vérifie que le conteneur ne présente que l'interface loopback, qu'une écriture dans la racine système échoue, que l'utilisateur n'est pas root et qu'un fichier hôte non monté est inaccessible.
+
+Le run [50010964705](https://github.com/Abrasax63/Omega-pub/actions/runs/50010964705), commit `85e31ae9b928352167fdbb6bb0c84ce814d74721`, a réussi :
+- Phase 0 : 16/16 ;
+- noyau F1 : 7/7 ;
+- IPC : 2/2 ;
+- sandbox/provenance : 6/6, dont les tests de conteneur et la sonde adversariale ;
+- audit covariables : exécuté ;
+- artefact combiné audit + manifeste de provenance : ID `17095701071`.
+
+Provenance du run :
+- image : `python@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34` ;
+- commit checkouté : `85e31ae9b928352167fdbb6bb0c84ce814d74721` ;
+- code SHA : `a0a5cf2049dc3170d4ae20cc4deb75efed5bfcc1e15531e9d68456c0e6072863` ;
+- benchmark SHA : `65e642d1fbe7ab9eeef59d5ac4340a155551f3e079ae41f3d1cd297b9a86e8bc` ;
+- Python : `3.11.18`.
+
+La sonde établit le comportement de cette configuration de conteneur sur les trois tentatives testées ; elle ne prouve pas une sécurité formelle contre les vulnérabilités du noyau, du daemon ou de l'image. Le worker demeure une fixture constante. Aucun apprentissage A/C/E ni transfert n'a été exécuté.
