@@ -6,6 +6,7 @@ import unittest
 
 from fast_cycle_queue import check_state, read_catalog, run_queue, unverified_research_inbox, generated_rule_inbox
 from fast_cycle import digest
+import fast_cycle_queue as queue_module
 
 
 def fixture(root):
@@ -138,6 +139,44 @@ class QueueTests(unittest.TestCase):
             self.assertEqual([e["id"] for e in journal["entries"]],
                              [t["id"] for t in tasks])
             check_state(journal, tasks, out / "results")
+
+    def test_interruption_after_result_write_does_not_corrupt_ledger(self):
+        with TemporaryDirectory() as td:
+            omega, math, prov = fixture(td)
+            catalog, tasks = self.create_catalog(td)
+            state, out = Path(td) / "state.json", Path(td) / "output"
+            kwargs = dict(state_file=state, output_dir=out, catalog_file=catalog,
+                          omega_dir=omega, math_dir=math, provenance_dir=prov)
+            original_write = queue_module.write_json
+            state_writes = 0
+
+            def interrupt_on_commit(path, value):
+                nonlocal state_writes
+                if Path(path) == state:
+                    state_writes += 1
+                    if state_writes == 2:
+                        raise OSError("simulated interruption before ledger commit")
+                return original_write(path, value)
+
+            queue_module.write_json = interrupt_on_commit
+            try:
+                with self.assertRaisesRegex(OSError, "simulated interruption"):
+                    run_queue(**kwargs, bootstrap=True, max_cycles=1)
+            finally:
+                queue_module.write_json = original_write
+
+            ledger = json.loads(state.read_text(encoding="utf-8"))
+            self.assertEqual(ledger["entries"], [])
+            orphan = out / "results" / "PROV-1.json"
+            self.assertTrue(orphan.is_file())
+            # A retry must safely replay the uncommitted probe and commit both
+            # the result and its ledger entry, rather than deadlocking on a
+            # ledger entry whose result is missing.
+            recovered = run_queue(**kwargs, max_cycles=1)
+            self.assertEqual(recovered["finite_probes_completed"], 1)
+            ledger = json.loads(state.read_text(encoding="utf-8"))
+            self.assertEqual([e["id"] for e in ledger["entries"]], ["PROV-1"])
+            check_state(ledger, tasks, out / "results")
 
     def test_missing_ledger_requires_explicit_bootstrap(self):
         with TemporaryDirectory() as td:
