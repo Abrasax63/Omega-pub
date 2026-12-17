@@ -78,3 +78,21 @@ Empreinte benchmark : `65e642d1fbe7ab9eeef59d5ac4340a155551f3e079ae41f3d1cd297b9
 Le test de base prouve que le worker fixture peut communiquer dans ce conteneur configuré. Il ne prouve pas encore toutes les propriétés d'isolation face à un programme hostile. Un test adversarial supplémentaire a depuis été ajouté pour tenter explicitement une connexion réseau, une écriture dans la racine système et la lecture d'un fichier hôte non monté ; ce test attend encore une exécution CI.
 
 La sandbox Docker protège le worker contre les accès ordinaires au réseau et aux montages hôte non autorisés selon cette configuration. Elle ne constitue pas une preuve formelle contre une vulnérabilité du noyau, du daemon ou de l'image de base. Le worker actuel reste une fixture constante, pas un learner F1.
+
+
+### Validation adversariale finale — run 50010964705
+
+Après un premier test adversarial en timeout (run 50010441002), la sonde a été modifiée pour éviter un appel réseau bloquant et contrôler explicitement :
+- une seule interface loopback dans le namespace réseau ;
+- échec d'une écriture sous `/etc` sur la racine en lecture seule ;
+- exécution avec UID non privilégié ;
+- impossibilité de lire un fichier créé sur l'hôte mais non monté dans le conteneur.
+
+Le run [50010964705](https://github.com/Abrasax63/Omega-pub/actions/runs/50010964705) réussit : Phase 0 16/16, noyau 7/7, IPC 2/2, sandbox/provenance 6/6, audit covariables exécuté. Artefact combiné ID `17095701071`.
+
+Commit checkouté : `85e31ae9b928352167fdbb6bb0c84ce814d74721`.
+Image : `python@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34`.
+Code SHA : `a0a5cf2049dc3170d4ae20cc4deb75efed5bfcc1e15531e9d68456c0e6072863`.
+Benchmark SHA : `65e642d1fbe7ab9eeef59d5ac4340a155551f3e079ae41f3d1cd297b9a86e8bc`.
+
+Verdict précis : propriétés OS testées et réussies pour cette configuration Docker et ces probes ; pas de garantie formelle contre les vulnérabilités du kernel/daemon/image. Le learner réel n'est pas encore implémenté : seule la fixture de protocole constante a été exécutée dans le sandbox. Aucune expérience F1 n'a été lancée.
