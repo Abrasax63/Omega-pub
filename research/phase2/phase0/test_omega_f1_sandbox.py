@@ -33,7 +33,7 @@ class SandboxProvenanceTests(unittest.TestCase):
             outside.write_text("not part of repository", encoding="utf-8")
             try:
                 with self.assertRaises(ValueError):
-                    content_manifest(root, [outside.name])
+                    content_manifest(root, ["../omega-f1-outside-test.txt"])
             finally:
                 outside.unlink(missing_ok=True)
 
