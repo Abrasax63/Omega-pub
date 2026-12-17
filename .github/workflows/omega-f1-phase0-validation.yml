@@ -26,6 +26,16 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - name: Resolve and pin sandbox image digest for this run
+        run: |
+          docker pull python:3.11-slim
+          IMAGE="$(docker image inspect --format='{{index .RepoDigests 0}}' python:3.11-slim)"
+          case "$IMAGE" in
+            *@sha256:????????????????????????????????????????????????????????????????) ;;
+            *) echo "Could not resolve immutable image digest: $IMAGE" >&2; exit 1 ;;
+          esac
+          echo "OMEGA_F1_SANDBOX_IMAGE=$IMAGE" >> "$GITHUB_ENV"
+          echo "Sandbox image pinned for this run: $IMAGE"
       - name: Install pinned audit dependencies
         run: python -m pip install numpy==2.2.6 scikit-learn==1.7.2
       - name: Run exact Phase 0 tests
@@ -34,9 +44,14 @@ jobs:
       - name: Run F1 kernel mechanics tests
         working-directory: research/phase2/phase0
         run: python -m unittest -v test_omega_f1_kernel
-      - name: Run isolated learner IPC tests
+      - name: Run process IPC tests
         working-directory: research/phase2/phase0
         run: python -m unittest -v test_omega_f1_isolated_runner
+      - name: Run sandbox and provenance tests
+        working-directory: research/phase2/phase0
+        run: |
+          python -m unittest -v test_omega_f1_sandbox
+          python verify_f1_provenance.py
       - name: Run committed covariate audit
         working-directory: research/phase2/phase0
         run: python audit_phase0_covariates.py > phase0_covariates_audit.json
