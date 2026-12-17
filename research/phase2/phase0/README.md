@@ -110,7 +110,7 @@ Définitions actuelles, toutes postérieures au feedback sauf l'activité observ
 Les constantes de normalisation et la configuration omega sont des choix de fixture explicites, non calibrés et non validés scientifiquement. Ils ne doivent pas être optimisés après consultation du développement ou du transfert. start_new_task() réinitialise theta et le momentum tout en conservant phi ; c'est la propriété logicielle minimale nécessaire pour tester la persistance d'une règle lente entre tâches.
 
 **Limites décisives :**
-- Le worker IPC existant reste le worker constant ; le nouveau learner n'est pas encore relié au runner isolé/Docker.
+- Le worker Docker omega_f1_learning_worker.py est maintenant relié au learner et au noyau via IPC JSON ; seuls le worker, omega_f1_kernel.py et omega_f1_trainable_learner.py sont montés en lecture seule. La validation CI de ce chemin d'apprentissage isolé reste en attente.
 - omega reste gelé et défini manuellement. F1 adapte phi, trois coefficients de l'opérateur, mais ne construit ni ne modifie encore omega.
 - Aucun épisode Phase 0, aucun A/C/E, aucun apprentissage sur source/dev et aucun transfert n'a été exécuté.
 - Les tests unitaires peuvent valider l'intégration mathématique et l'ordre des appels ; ils ne démontrent ni gain d'apprentissage, ni utilité causale de phi, ni méta-apprentissage autonome.
