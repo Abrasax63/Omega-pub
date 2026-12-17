@@ -1,9 +1,13 @@
+import os
 import tempfile
 import unittest
 from pathlib import Path
 
+from omega_f1_phase0 import generate_episode
+
 from omega_f1_sandbox import (
     content_manifest, manifest_digest, validate_pinned_image,
+    run_docker_sandboxed_episode,
 )
 
 
@@ -36,6 +40,17 @@ class SandboxProvenanceTests(unittest.TestCase):
                     content_manifest(root, ["../omega-f1-outside-test.txt"])
             finally:
                 outside.unlink(missing_ok=True)
+
+    @unittest.skipUnless(os.environ.get("OMEGA_F1_SANDBOX_IMAGE"), "pinned Docker image not configured")
+    def test_worker_runs_inside_restricted_container(self):
+        image = os.environ["OMEGA_F1_SANDBOX_IMAGE"]
+        worker = Path(__file__).with_name("omega_f1_learner_worker.py")
+        episode = generate_episode("source", 1000, steps=8)
+        result = run_docker_sandboxed_episode(episode, worker, image=image)
+        self.assertEqual(result["feedback_count"], 8)
+        self.assertEqual(result["predictions"], [0.0] * 8)
+        self.assertEqual(result["sandbox"], "docker-no-network-readonly-resource-limited")
+        self.assertFalse(result["training_performed"])
 
     def test_manifest_rejects_empty_file_list(self):
         with tempfile.TemporaryDirectory() as directory:
