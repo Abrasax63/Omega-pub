@@ -68,3 +68,10 @@ Run [50006109717](https://github.com/Abrasax63/Omega-pub/actions/runs/5000610971
 Le harness de processus isolé a été exécuté dans GitHub Actions [run 50006812600](https://github.com/Abrasax63/Omega-pub/actions/runs/50006812600), commit `a08a88fecd70011c82f05c665031cd83781dcdf9` : 16/16 tests Phase 0, 7/7 tests du noyau F1 et 2/2 tests IPC réussis. L'audit covariables a également été exécuté et archivé. Le worker fixture n'effectue aucune mise à jour ni aucun apprentissage.
 
 Ce résultat valide le protocole de processus et l'ordre observation → prédiction → révélation → feedback historique pour ce worker déterministe. Il ne prouve pas une sandbox OS, la sécurité face à du code hostile, ni l'absence de fuite statistique par les covariables ou feedbacks autorisés.
+
+
+## Durcissement du répertoire de travail et validation finale
+
+Le worker est désormais lancé depuis un répertoire temporaire vide, plutôt que depuis le répertoire contenant les sources du benchmark. Cela réduit l'accès accidentel par chemin relatif, sans prétendre empêcher un accès absolu au système de fichiers.
+
+GitHub Actions [run 50007139992](https://github.com/Abrasax63/Omega-pub/actions/runs/50007139992), commit de code `b4b2051cb762640e383fa5662a58fdfa1885c471`, conclusion success : Phase 0 16/16, noyau F1 7/7, IPC isolé 2/2 ; audit covariables exécuté et artefact archivé (ID 17094441027, SHA-256 archive `1728bd65bd397518e8a8f14a6794d5bf0d3c88ef6a81bf7174f395da61ed41f5`).
