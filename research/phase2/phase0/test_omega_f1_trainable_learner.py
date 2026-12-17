@@ -49,6 +49,26 @@ class TrainableF1LearnerTests(unittest.TestCase):
         self.assertIsNotNone(learner.last_signals)
         self.assertIsNotNone(learner.last_gradient)
 
+    def test_new_task_resets_fast_state_and_preserves_slow_phi(self):
+        learner = OnlineLinearF1Learner()
+        prediction = learner.predict((0.2, -0.1, 0.4, 0.3))
+        learner.reveal_feedback(1.0 - prediction)
+        acquired_phi = learner.state.phi
+        prior_step = learner.state.step
+        reset = learner.start_new_task()
+        self.assertEqual(reset.theta, (0.0, 0.0, 0.0, 0.0))
+        self.assertEqual(reset.momentum, (0.0, 0.0, 0.0, 0.0))
+        self.assertEqual(reset.phi, acquired_phi)
+        self.assertEqual(reset.step, prior_step)
+        self.assertIsNone(learner.last_gradient)
+        self.assertIsNone(learner.last_signals)
+
+    def test_task_switch_is_blocked_while_feedback_pending(self):
+        learner = OnlineLinearF1Learner()
+        learner.predict((0.2, -0.1, 0.4, 0.3))
+        with self.assertRaises(RuntimeError):
+            learner.start_new_task()
+
     def test_feedback_cannot_arrive_without_prediction(self):
         learner = OnlineLinearF1Learner()
         with self.assertRaises(RuntimeError):
