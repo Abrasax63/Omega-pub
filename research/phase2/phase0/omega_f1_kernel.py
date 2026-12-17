@@ -1,8 +1,8 @@
-"""Minimal, inspectable F1 mechanics prototype.
+"""Minimal F1 mechanics prototype with validated, provenance-bound checkpoints.
 
-This module implements the state-transition contract only. It does not train
-Omega, tune the fixed modifier, select tasks, or claim learning improvement.
-All modifier parameters and operator bounds are supplied explicitly.
+This is mechanics/instrumentation, not a trained learner. LearningSignals are
+untrusted inputs at this API boundary: only a separately isolated learner
+process may construct them from permitted observations and past feedback.
 """
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ from dataclasses import dataclass, replace
 import hashlib
 import json
 import math
-from typing import Sequence
+from typing import Mapping, Sequence
 
 
 def _finite(values: Sequence[float], name: str) -> tuple[float, ...]:
@@ -29,9 +29,17 @@ def _matrix(values: Sequence[Sequence[float]], rows: int, cols: int, name: str):
     return matrix
 
 
+def _canonical_bytes(value) -> bytes:
+    return json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+
+
+def _sha256(raw: bytes) -> str:
+    return hashlib.sha256(raw).hexdigest()
+
+
 @dataclass(frozen=True)
 class LearningSignals:
-    """Bounded learner-visible signals; deliberately contains no task ID/label."""
+    """Untrusted normalized feedback; no provenance/security is implied by this type."""
     error: float
     conflict: float
     activity: float
@@ -46,7 +54,7 @@ class LearningSignals:
 
 @dataclass(frozen=True)
 class F1Config:
-    """Explicit, frozen parameters for G_omega and the bounded update family."""
+    """Frozen G_omega and update-family configuration."""
     omega_input: tuple[tuple[float, ...], ...]
     omega_recurrent: tuple[tuple[float, ...], ...]
     omega_bias: tuple[float, ...]
@@ -59,15 +67,14 @@ class F1Config:
     phi_upper: tuple[float, ...] = (1.0, 1.0, 1.0)
 
     def __post_init__(self):
-        phi0 = _finite(self.phi_initial, "phi_initial")
-        lo = _finite(self.phi_lower, "phi_lower")
-        hi = _finite(self.phi_upper, "phi_upper")
-        if len(phi0) != 3 or len(lo) != 3 or len(hi) != 3:
+        phi0, lo, hi = (_finite(v, n) for v, n in (
+            (self.phi_initial, "phi_initial"),
+            (self.phi_lower, "phi_lower"),
+            (self.phi_upper, "phi_upper")))
+        if any(len(v) != 3 for v in (phi0, lo, hi)):
             raise ValueError("phi must have exactly three coefficients")
-        if any(not lo[i] <= phi0[i] <= hi[i] for i in range(3)):
-            raise ValueError("phi_initial must lie inside its bounds")
-        if any(lo[i] >= hi[i] for i in range(3)):
-            raise ValueError("each phi lower bound must be below its upper bound")
+        if any(not lo[i] <= phi0[i] <= hi[i] or lo[i] >= hi[i] for i in range(3)):
+            raise ValueError("invalid phi initial value or bounds")
         object.__setattr__(self, "phi_initial", phi0)
         object.__setattr__(self, "phi_lower", lo)
         object.__setattr__(self, "phi_upper", hi)
@@ -85,14 +92,27 @@ class F1Config:
         if self.clip_floor <= 0 or self.clip_span < 0:
             raise ValueError("clip_floor must be positive and clip_span non-negative")
 
-    def omega_fingerprint(self) -> str:
+    def fingerprint(self) -> str:
+        # Bind every frozen constant, not just G_omega's matrices.
         payload = {
-            "input": self.omega_input,
-            "recurrent": self.omega_recurrent,
-            "bias": self.omega_bias,
+            "schema": 2,
+            "omega_input": self.omega_input,
+            "omega_recurrent": self.omega_recurrent,
+            "omega_bias": self.omega_bias,
+            "eta": self.eta,
+            "momentum_decay": self.momentum_decay,
+            "clip_floor": self.clip_floor,
+            "clip_span": self.clip_span,
+            "phi_initial": self.phi_initial,
+            "phi_lower": self.phi_lower,
+            "phi_upper": self.phi_upper,
         }
-        raw = json.dumps(payload, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
-        return hashlib.sha256(raw).hexdigest()
+        return _sha256(_canonical_bytes(payload))
+
+    def omega_fingerprint(self) -> str:
+        """Fingerprint only frozen modifier parameters, for immutability audits."""
+        payload = {"input": self.omega_input, "recurrent": self.omega_recurrent, "bias": self.omega_bias}
+        return _sha256(_canonical_bytes(payload))
 
 
 @dataclass(frozen=True)
@@ -102,10 +122,43 @@ class KernelState:
     momentum: tuple[float, ...]
     step: int = 0
 
+    def __post_init__(self):
+        theta = _finite(self.theta, "theta")
+        phi = _finite(self.phi, "phi")
+        momentum = _finite(self.momentum, "momentum")
+        if len(phi) != 3 or len(theta) != len(momentum):
+            raise ValueError("state dimensions are inconsistent")
+        if isinstance(self.step, bool) or not isinstance(self.step, int) or self.step < 0:
+            raise ValueError("step must be a non-negative integer")
+        object.__setattr__(self, "theta", theta)
+        object.__setattr__(self, "phi", phi)
+        object.__setattr__(self, "momentum", momentum)
+
+
+@dataclass(frozen=True)
+class CheckpointProvenance:
+    """Minimum immutable experiment identity required by this kernel checkpoint."""
+    code_sha: str
+    benchmark_sha: str
+    seed: int
+    split: str
+    episode_index: int
+
+    def __post_init__(self):
+        if not self.code_sha or not self.benchmark_sha or not self.split:
+            raise ValueError("code_sha, benchmark_sha and split are required")
+        if isinstance(self.seed, bool) or not isinstance(self.seed, int) or self.seed < 0:
+            raise ValueError("seed must be a non-negative integer")
+        if isinstance(self.episode_index, bool) or not isinstance(self.episode_index, int) or self.episode_index < 0:
+            raise ValueError("episode_index must be a non-negative integer")
+
+    def as_dict(self):
+        return {"code_sha": self.code_sha, "benchmark_sha": self.benchmark_sha,
+                "seed": self.seed, "split": self.split, "episode_index": self.episode_index}
+
 
 def initial_state(config: F1Config, theta: Sequence[float]) -> KernelState:
-    theta0 = _finite(theta, "theta")
-    return KernelState(theta0, config.phi_initial, tuple(0.0 for _ in theta0), 0)
+    return KernelState(_finite(theta, "theta"), config.phi_initial, tuple(0.0 for _ in theta), 0)
 
 
 def _project_phi(values, config: F1Config):
@@ -114,12 +167,12 @@ def _project_phi(values, config: F1Config):
 
 def step(config: F1Config, state: KernelState, gradient: Sequence[float],
          signals: LearningSignals) -> KernelState:
-    """One pure state transition. omega is read-only; only theta and phi evolve."""
+    """Pure transition. Caller must ensure signals came from the permitted learner stream."""
     grad = _finite(gradient, "gradient")
     if len(grad) != len(state.theta) or len(state.momentum) != len(state.theta):
         raise ValueError("gradient, theta and momentum dimensions must match")
-    if len(state.phi) != 3:
-        raise ValueError("phi must have exactly three coefficients")
+    if any(not config.phi_lower[i] <= state.phi[i] <= config.phi_upper[i] for i in range(3)):
+        raise ValueError("state phi lies outside configured bounds")
     z = signals.vector()
     delta = []
     for i in range(3):
@@ -128,66 +181,64 @@ def step(config: F1Config, state: KernelState, gradient: Sequence[float],
         activation += sum(config.omega_recurrent[i][j] * state.phi[j] for j in range(3))
         delta.append(math.tanh(activation))
     phi_next = _project_phi(tuple(state.phi[i] + delta[i] for i in range(3)), config)
-
-    momentum_next = tuple(
-        config.momentum_decay * state.momentum[i]
-        + (1.0 - config.momentum_decay) * grad[i]
-        for i in range(len(grad))
-    )
-    # phi[0]: current-gradient gain; phi[1]: momentum gain;
-    # phi[2]: bounded clipping allowance. These semantics are fixed in this prototype.
-    update = tuple(phi_next[0] * grad[i] + phi_next[1] * momentum_next[i]
-                   for i in range(len(grad)))
+    momentum_next = tuple(config.momentum_decay * state.momentum[i]
+                          + (1.0 - config.momentum_decay) * grad[i] for i in range(len(grad)))
+    # phi[0]: current-gradient gain; phi[1]: momentum gain; phi[2]: clipping allowance.
+    update = tuple(phi_next[0] * grad[i] + phi_next[1] * momentum_next[i] for i in range(len(grad)))
     norm = math.sqrt(sum(v * v for v in update))
     clip_limit = config.clip_floor + config.clip_span * phi_next[2]
     scale = min(1.0, clip_limit / norm) if norm > 0.0 else 1.0
-    theta_next = tuple(state.theta[i] - config.eta * scale * update[i]
-                       for i in range(len(grad)))
+    theta_next = tuple(state.theta[i] - config.eta * scale * update[i] for i in range(len(grad)))
     return KernelState(theta_next, phi_next, momentum_next, state.step + 1)
 
 
-def encode_checkpoint(state: KernelState, omega_fingerprint: str) -> bytes:
+def encode_checkpoint(state: KernelState, config: F1Config,
+                      provenance: CheckpointProvenance) -> bytes:
+    if any(not config.phi_lower[i] <= state.phi[i] <= config.phi_upper[i] for i in range(3)):
+        raise ValueError("cannot checkpoint phi outside configured bounds")
     payload = {
-        "schema": 1,
-        "omega_fingerprint": omega_fingerprint,
-        "theta": state.theta,
-        "phi": state.phi,
-        "momentum": state.momentum,
-        "step": state.step,
+        "schema": 2,
+        "config_fingerprint": config.fingerprint(),
+        "omega_fingerprint": config.omega_fingerprint(),
+        "provenance": provenance.as_dict(),
+        "state": {"theta": state.theta, "phi": state.phi,
+                  "momentum": state.momentum, "step": state.step},
     }
-    return json.dumps(payload, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+    return _canonical_bytes(payload)
 
 
-def decode_checkpoint(raw: bytes, expected_omega_fingerprint: str) -> KernelState:
-    payload = json.loads(raw.decode())
-    if payload.get("schema") != 1:
-        raise ValueError("unsupported checkpoint schema")
-    if payload.get("omega_fingerprint") != expected_omega_fingerprint:
-        raise ValueError("checkpoint belongs to a different frozen omega")
-    state = KernelState(
-        _finite(payload["theta"], "checkpoint theta"),
-        tuple(_finite(payload["phi"], "checkpoint phi")),
-        _finite(payload["momentum"], "checkpoint momentum"),
-        int(payload["step"]),
-    )
-    if len(state.phi) != 3 or state.step < 0 or len(state.theta) != len(state.momentum):
-        raise ValueError("invalid checkpoint state")
-    return state
+def decode_checkpoint(raw: bytes, config: F1Config,
+                      expected_provenance: CheckpointProvenance) -> KernelState:
+    try:
+        payload = json.loads(raw.decode())
+        if payload.get("schema") != 2:
+            raise ValueError("unsupported checkpoint schema")
+        if payload.get("config_fingerprint") != config.fingerprint():
+            raise ValueError("checkpoint belongs to a different F1 configuration")
+        if payload.get("omega_fingerprint") != config.omega_fingerprint():
+            raise ValueError("checkpoint belongs to a different frozen omega")
+        if payload.get("provenance") != expected_provenance.as_dict():
+            raise ValueError("checkpoint provenance does not match expected experiment")
+        data = payload["state"]
+        state = KernelState(tuple(data["theta"]), tuple(data["phi"]),
+                            tuple(data["momentum"]), data["step"])
+        if any(not config.phi_lower[i] <= state.phi[i] <= config.phi_upper[i] for i in range(3)):
+            raise ValueError("checkpoint phi lies outside configured bounds")
+        return state
+    except (UnicodeDecodeError, json.JSONDecodeError, KeyError, TypeError, AttributeError) as exc:
+        raise ValueError("malformed checkpoint") from exc
 
 
-def ablate_phi(state: KernelState, phi_initial: Sequence[float]) -> KernelState:
-    """Replace only phi; theta, momentum and step remain byte-for-byte values."""
-    phi0 = _finite(phi_initial, "phi_initial")
-    if len(phi0) != 3:
-        raise ValueError("phi_initial must have length 3")
-    return replace(state, phi=phi0)
+def ablate_phi(state: KernelState, config: F1Config) -> KernelState:
+    """Replace only phi with configured initial value."""
+    return replace(state, phi=config.phi_initial)
 
 
-def restore_phi(state: KernelState, acquired_phi: Sequence[float]) -> KernelState:
-    """Restore only the saved phi vector, leaving all other state untouched."""
+def restore_phi(state: KernelState, acquired_phi: Sequence[float], config: F1Config) -> KernelState:
+    """Restore only the saved phi vector, leaving theta, momentum and step untouched."""
     phi = _finite(acquired_phi, "acquired_phi")
-    if len(phi) != 3:
-        raise ValueError("acquired_phi must have length 3")
+    if len(phi) != 3 or any(not config.phi_lower[i] <= phi[i] <= config.phi_upper[i] for i in range(3)):
+        raise ValueError("acquired phi must be length 3 and within configured bounds")
     return replace(state, phi=phi)
 
 
