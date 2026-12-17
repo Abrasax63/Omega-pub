@@ -7,6 +7,7 @@ import os
 import selectors
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 from typing import Any
 
@@ -52,10 +53,11 @@ def run_isolated_episode(episode: Episode, worker_path: str | Path | None = None
     if not worker.is_file():
         raise FileNotFoundError(worker)
     env = {"PATH": os.defpath}
+    workdir = tempfile.TemporaryDirectory(prefix="omega-f1-learner-")
     process = subprocess.Popen(
         [sys.executable, "-I", "-S", str(worker)],
         stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-        text=True, encoding="utf-8", bufsize=1, cwd=str(worker.parent), env=env,
+        text=True, encoding="utf-8", bufsize=1, cwd=workdir.name, env=env,
     )
     selector = selectors.DefaultSelector()
     selector.register(process.stdout, selectors.EVENT_READ)
@@ -121,3 +123,4 @@ def run_isolated_episode(episode: Episode, worker_path: str | Path | None = None
             process.stdout.close()
         if process.stderr:
             process.stderr.close()
+        workdir.cleanup()
