@@ -94,3 +94,19 @@ Aucun seuil numérique n'est inventé dans ce document. Avant l'expérience, il 
 - **NON EFFECTUÉ** : entraînement, lecture du transfert, modification de `omega`, fusion de la PR ou modification de `main`.
 
 **Décision : ne pas lancer A/C/E tant que l'intégration learner/signaux, le choix du type de transfert et la validation CI du sandbox ne sont pas terminés.**
+
+
+## Mise à jour de validation — 17 décembre 2026
+
+Le workflow [50009852574](https://github.com/Abrasax63/Omega-pub/actions/runs/50009852574) a exécuté le nouveau sandbox de base sur le commit `c206d529de9c583bbc4f9389b174fda6d2eb29de` :
+- Phase 0 : 16/16 ;
+- noyau F1 : 7/7 ;
+- IPC : 2/2 ;
+- sandbox/provenance : 5/5, dont un worker exécuté dans un conteneur Docker ;
+- audit covariables : exécuté et archivé, ID `17094762996`.
+
+Image de sandbox résolue puis utilisée par digest : `python@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34`. Le runner a utilisé `--pull=never`, réseau désactivé, racine en lecture seule, worker monté en lecture seule, utilisateur non privilégié, capacités retirées et limites CPU/mémoire/processus. La vérification de provenance a comparé `GITHUB_SHA` au checkout et calculé les empreintes des fichiers réellement présents :
+- code : `11f5c9e5705d918158d16f9d16fbf0bef96eb640e77864d4c86bd7e4f4e2afe3` ;
+- benchmark : `65e642d1fbe7ab9eeef59d5ac4340a155551f3e079ae41f3d1cd297b9a86e8bc`.
+
+Cette CI valide le chemin de base du conteneur et le calcul des hashes. Le test adversarial complémentaire (tentatives de réseau, écriture système et lecture d'un fichier hôte non monté) a été ajouté après ce run et reste à valider dans une exécution CI ultérieure. Le worker exécuté reste une fixture constante : aucun apprentissage ni mise à jour de `theta` ou `phi`.
