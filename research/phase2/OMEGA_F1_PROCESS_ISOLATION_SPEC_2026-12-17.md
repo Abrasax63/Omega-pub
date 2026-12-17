@@ -46,3 +46,35 @@ Run [50006812600](https://github.com/Abrasax63/Omega-pub/actions/runs/5000681260
 Le worker est désormais lancé depuis un répertoire temporaire vide, plutôt que depuis le répertoire contenant les sources du benchmark. Cela réduit l'accès accidentel par chemin relatif, sans prétendre empêcher un accès absolu au système de fichiers.
 
 GitHub Actions [run 50007139992](https://github.com/Abrasax63/Omega-pub/actions/runs/50007139992), commit de code `b4b2051cb762640e383fa5662a58fdfa1885c471`, conclusion success : Phase 0 16/16, noyau F1 7/7, IPC isolé 2/2 ; audit covariables exécuté et artefact archivé (ID 17094441027, SHA-256 archive `1728bd65bd397518e8a8f14a6794d5bf0d3c88ef6a81bf7174f395da61ed41f5`).
+
+
+## Addendum — sandbox OS et provenance dérivée du contenu (17 décembre 2026)
+
+Le module `phase0/omega_f1_sandbox.py` ajoute un chemin Docker fail-closed distinct du runner subprocess initial :
+- image obligatoirement désignée par digest OCI `@sha256`, tag mutable refusé ;
+- `--pull=never` ;
+- `--network=none`, `--read-only`, worker unique monté en lecture seule ;
+- UID/GID non privilégiés, `--cap-drop=ALL`, `no-new-privileges` ;
+- limites mémoire, CPU, nombre de processus et `/tmp` temporaire ;
+- aucune solution de repli vers le runner non sandboxé si Docker ou le digest manque.
+
+Le workflow résout l'image officielle Python vers un digest avant l'exécution, puis transmet ce digest au runner. Il n'est pas figé à perpétuité dans le workflow ; chaque run doit conserver le digest exact dans son manifeste de provenance.
+
+Le script `verify_f1_provenance.py` vérifie que `GITHUB_SHA` correspond au commit réellement checkouté, calcule SHA-256 de chaque fichier source listé, puis dérive les empreintes globales des manifestes code et benchmark. Le manifeste comprend aussi le digest du conteneur et la version Python. Il est archivé avec l'audit covariables.
+
+### Validation observée
+
+Run [50009852574](https://github.com/Abrasax63/Omega-pub/actions/runs/50009852574), commit `c206d529de9c583bbc4f9389b174fda6d2eb29de` :
+- Phase 0 16/16 ;
+- noyau F1 7/7 ;
+- IPC 2/2 ;
+- sandbox/provenance 5/5, avec exécution du worker fixture dans Docker ;
+- audit covariables exécuté, artefact ID `17094762996`.
+
+Digest utilisé : `python@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34`.
+Empreinte code : `11f5c9e5705d918158d16f9d16fbf0bef96eb640e77864d4c86bd7e4f4e2afe3`.
+Empreinte benchmark : `65e642d1fbe7ab9eeef59d5ac4340a155551f3e079ae41f3d1cd297b9a86e8bc`.
+
+Le test de base prouve que le worker fixture peut communiquer dans ce conteneur configuré. Il ne prouve pas encore toutes les propriétés d'isolation face à un programme hostile. Un test adversarial supplémentaire a depuis été ajouté pour tenter explicitement une connexion réseau, une écriture dans la racine système et la lecture d'un fichier hôte non monté ; ce test attend encore une exécution CI.
+
+La sandbox Docker protège le worker contre les accès ordinaires au réseau et aux montages hôte non autorisés selon cette configuration. Elle ne constitue pas une preuve formelle contre une vulnérabilité du noyau, du daemon ou de l'image de base. Le worker actuel reste une fixture constante, pas un learner F1.
