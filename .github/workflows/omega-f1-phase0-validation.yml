@@ -59,6 +59,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: omega-f1-phase0-covariate-audit
-          path: research/phase2/phase0/phase0_covariates_audit.json
+          path: |
+            research/phase2/phase0/phase0_covariates_audit.json
+            research/phase2/phase0/f1_provenance_manifest.json
           if-no-files-found: error
           retention-days: 30
