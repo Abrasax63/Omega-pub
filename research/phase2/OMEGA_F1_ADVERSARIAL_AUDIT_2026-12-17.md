@@ -48,7 +48,7 @@ Le décodeur rejette les schémas inconnus, les configurations/provenances diff�
 - **DÉMONTRÉ par inspection du code initial :** checkpoint insuffisamment lié à la configuration et à la provenance.
 - **CORRIGÉ / À TESTER :** schéma 2 et validation des checkpoints.
 - **DÉMONTRÉ par inspection :** signaux sans provenance garantie ; API évaluateur non sécurisée contre introspection.
-- **NON IMPLÉMENTÉ :** isolation learner/évaluateur par processus.
+- **IMPLÉMENTÉ ET TESTÉ :** harness de processus séparé avec IPC JSON strict ; 2/2 tests CI réussis. Ce n'est pas un sandbox OS et le worker fixture ne fait aucun apprentissage.
 - **TESTS CI : RÉUSSIS** sur commit de code `b49f7a3d2e61b121072d31674933719a6b940dab`, run [50006109717](https://github.com/Abrasax63/Omega-pub/actions/runs/50006109717) : Phase 0 16/16, noyau F1 7/7 ; audit covariables exécuté et artefact inspecté.
 - **INDÉTERMINÉ :** utilité de `phi`, acquisition d'une règle meilleure, transfert causal, rétention, amélioration d'Omega.
 - **NON EFFECTUÉ :** apprentissage F1, A/C/E, transfert, modification de `omega`.
@@ -61,3 +61,10 @@ Ne pas lancer le runner d'apprentissage maintenant. La prochaine étape techniqu
 ## Résultat de validation CI
 
 Run [50006109717](https://github.com/Abrasax63/Omega-pub/actions/runs/50006109717) : succès. 16 tests Phase 0 et 7 tests du noyau F1 réussis. L'audit covariables exact a été exécuté ; artefact ID 17094005564 téléchargé et inspecté. Archive SHA-256 : `b3310fb210b9e964556de2403aa4ba43e5a05c165b098928eee52c47c9756a27`.
+
+
+## Runner IPC — validation CI du 17 décembre 2026
+
+Le harness de processus isolé a été exécuté dans GitHub Actions [run 50006812600](https://github.com/Abrasax63/Omega-pub/actions/runs/50006812600), commit `a08a88fecd70011c82f05c665031cd83781dcdf9` : 16/16 tests Phase 0, 7/7 tests du noyau F1 et 2/2 tests IPC réussis. L'audit covariables a également été exécuté et archivé. Le worker fixture n'effectue aucune mise à jour ni aucun apprentissage.
+
+Ce résultat valide le protocole de processus et l'ordre observation → prédiction → révélation → feedback historique pour ce worker déterministe. Il ne prouve pas une sandbox OS, la sécurité face à du code hostile, ni l'absence de fuite statistique par les covariables ou feedbacks autorisés.
