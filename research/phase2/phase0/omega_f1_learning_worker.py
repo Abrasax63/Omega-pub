@@ -55,7 +55,7 @@ def main():
         elif kind == "stop":
             if set(message) != {"type"} or pending is not None:
                 return 10
-            emit({"type": "done", "observations": observations, "feedbacks": feedbacks})
+            emit({"type": "done", "observations": observations, "feedbacks": feedbacks, "learner_updates": learner.state.step})
             return 0
         else:
             return 11
