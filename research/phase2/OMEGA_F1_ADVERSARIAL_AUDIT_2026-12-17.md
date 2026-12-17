@@ -25,7 +25,7 @@ Correction requise avant F1 : processus learner séparé démarré par `multipro
 ### A3 — Checkpoint incomplet dans la version initiale
 **CONFIRMÉ.** Le checkpoint initial liait l'état à l'empreinte des seules matrices de `omega`, mais pas à `eta`, momentum, clipping, bornes ou configuration complète. Il ne contenait pas non plus l'identité du code, du benchmark, de la graine, du split ou de l'épisode.
 
-**CORRIGÉ SUR LA BRANCHE.** Le schéma 2 lie désormais le checkpoint à :
+**CORRIGÉ SUR LA BRANCHE ET TESTÉ EN CI.** Le schéma 2 lie désormais le checkpoint à :
 - empreinte de la configuration F1 complète ;
 - empreinte des paramètres gelés `omega` ;
 - code SHA et benchmark SHA ;
@@ -49,10 +49,15 @@ Le décodeur rejette les schémas inconnus, les configurations/provenances diff�
 - **CORRIGÉ / À TESTER :** schéma 2 et validation des checkpoints.
 - **DÉMONTRÉ par inspection :** signaux sans provenance garantie ; API évaluateur non sécurisée contre introspection.
 - **NON IMPLÉMENTÉ :** isolation learner/évaluateur par processus.
-- **TESTS CI :** en attente pour le commit de correction ; aucun résultat de test ne doit être revendiqué avant le run exact.
+- **TESTS CI : RÉUSSIS** sur commit de code `b49f7a3d2e61b121072d31674933719a6b940dab`, run [50006109717](https://github.com/Abrasax63/Omega-pub/actions/runs/50006109717) : Phase 0 16/16, noyau F1 7/7 ; audit covariables exécuté et artefact inspecté.
 - **INDÉTERMINÉ :** utilité de `phi`, acquisition d'une règle meilleure, transfert causal, rétention, amélioration d'Omega.
 - **NON EFFECTUÉ :** apprentissage F1, A/C/E, transfert, modification de `omega`.
 
 ## Décision
 
 Ne pas lancer le runner d'apprentissage maintenant. La prochaine étape technique est de construire et tester l'isolation de processus et la vérification effective des hashes/provenance, puis de faire un audit de fuite sur le canal IPC. Le benchmark transfer reste non consommé.
+
+
+## Résultat de validation CI
+
+Run [50006109717](https://github.com/Abrasax63/Omega-pub/actions/runs/50006109717) : succès. 16 tests Phase 0 et 7 tests du noyau F1 réussis. L'audit covariables exact a été exécuté ; artefact ID 17094005564 téléchargé et inspecté. Archive SHA-256 : `b3310fb210b9e964556de2403aa4ba43e5a05c165b098928eee52c47c9756a27`.
