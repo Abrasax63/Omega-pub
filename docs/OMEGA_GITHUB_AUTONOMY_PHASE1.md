@@ -10,10 +10,11 @@ A daily GitHub Actions runner that executes **at most one already-preregistered 
 - Runtime cap: 20 minutes per run; one queue item per run.
 - Compute: GitHub-hosted CPU runner, Python 3.11.
 - No paid inference API, no LLM inference, no model-weight updates.
-- No changes to `main` by the workflow.
+- The workflow itself does not change `main`; it writes research state only to `automation/omega-research-state-v1-20261215`.
 - No PR merge, deletion, or scientific-claim certification.
-- Persistent ledger and result JSON are committed only to `automation/omega-research-state-v1-20261215`.
-- Failed/incomplete probes do not advance the completed ledger; missing or inconsistent state fails closed.
+- Successful completed probes are recorded in the hash-chained ledger with their result JSON. The result artifact is published before the ledger advances; interrupted commits can therefore be retried without leaving a completed entry without evidence.
+- Blocked attempts are archived separately under `omega-state/blocked-attempts/`; they do not advance the completed ledger and may be retried after the cause is corrected.
+- Missing or inconsistent state fails closed.
 
 ## What it does not yet do
 
@@ -23,12 +24,12 @@ A genuine open-ended research loop still requires a capable inference model, an 
 
 ## Activation
 
-The workflow is proposed in a draft PR targeting `main`. GitHub scheduled workflows only run from the default branch, so the daily schedule remains inactive until the PR is reviewed and merged by the repository owner. The isolated state branch is created separately and does not alter `main`.
+The workflow is merged into the repository's default branch and GitHub reports it as active. Its daily schedule is configured for 03:17 UTC. The first scheduled run exposed a non-recursive result-copy command. The workflow now uses recursive archival and a crash-consistent queue revision; a successful end-to-end run must still verify the repair.
 
 ## Provenance
 
 The engine and source snapshots are pinned to immutable commit SHAs in the workflow:
-- fast-cycle engine: `0e1a908090fc97d491e92166d8813497844d0532`
+- fast-cycle engine: `c6aa6078dd5e2a27e0db59db6086cf79cc3ed6f3`
 - provenance verifier: `fede758a11e8eff1b39199511d8661346b19d548`
 - V19 mathematical verifier: `2a4088eb02d3f18cb0efba8a6cf6ee283ee94e78`
 - Omega100 journal: `39efb844d72f56613d7a3a82f1a34cd64936a411`

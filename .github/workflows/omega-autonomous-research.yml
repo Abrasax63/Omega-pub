@@ -30,7 +30,7 @@ jobs:
       - name: Checkout existing finite research engine
         uses: actions/checkout@v4
         with:
-          ref: 0e1a908090fc97d491e92166d8813497844d0532
+          ref: c6aa6078dd5e2a27e0db59db6086cf79cc3ed6f3
           path: _pilot
           persist-credentials: false
 
@@ -132,7 +132,7 @@ jobs:
           cp "$RUNNER_TEMP/omega-cycle/summary.json" _state/omega-state/summary.json
           cp "$RUNNER_TEMP/omega-cycle/reflection.json" _state/omega-state/reports/reflection.json
           cp "$RUNNER_TEMP/omega-cycle/synthesis.json" _state/omega-state/reports/synthesis.json
-          cp "$RUNNER_TEMP/omega-cycle/results/." _state/omega-state/results/
+          cp -a "$RUNNER_TEMP/omega-cycle/results/." _state/omega-state/results/
           cd _state
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -143,6 +143,26 @@ jobs:
             git commit -m "Record bounded Omega research cycle"
             git push origin HEAD:automation/omega-research-state-v1-20261215
           fi
+
+      - name: Persist blocked attempt separately (never mark it completed)
+        if: always() && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+        shell: bash
+        run: |
+          set -euo pipefail
+          diagnostic="$RUNNER_TEMP/omega-cycle/blocked.json"
+          if [[ ! -d _state/.git || ! -f "$diagnostic" ]]; then
+            echo "No persistable blocked attempt was produced."
+            exit 0
+          fi
+          mkdir -p _state/omega-state/blocked-attempts
+          attempt_file="omega-state/blocked-attempts/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT.json"
+          cp "$diagnostic" "_state/$attempt_file"
+          cd _state
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$attempt_file"
+          git commit -m "Archive blocked Omega attempt $GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          git push origin HEAD:automation/omega-research-state-v1-20261215
 
       - name: Archive run diagnostics
         if: always()
