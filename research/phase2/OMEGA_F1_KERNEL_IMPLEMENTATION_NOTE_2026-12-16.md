@@ -42,3 +42,15 @@ The GitHub Actions workflow `.github/workflows/omega-f1-phase0-validation.yml` r
 A local exploratory diagnostic over 300 generated episodes found weak, inconclusive profile prediction (18.2–18.9% balanced accuracy for six profiles; chance 16.7%) and split prediction of 34.3–38.3% for three splits (chance 33.3%). A 100-permutation ExtraTrees test gave p=0.069 for profile and p=0.495 for split. These figures came from a local reimplementation of the generator, not from running the committed audit script. They do not certify absence of leakage. The exact committed audit ran successfully in GitHub Actions run 49863536432 (300 episodes, 24 features, scikit-learn 1.7.2). Its measured balanced accuracies were 18.88% / 18.81% / 18.23% for six-profile prediction and 37.00% / 34.33% / 38.33% for three-split prediction (ExtraTrees / RandomForest / LogisticRegression). Permutation tests: profile p=0.0693, split p=0.4950 (100 permutations). The weak profile signal remains inconclusive; this is not proof of no leakage.
 
 The exact CI run passed 16 Phase 0 tests and 6 F1 mechanics tests. The unit tests establish software/API and state-transition properties only. They do not prove that F1 can acquire a useful learning rule, transfer it, retain prior skills, or improve Omega. No F1 benchmark training, A/C/E comparison, transfer evaluation, or `omega` update has been performed.
+
+
+## Validation CI du correctif — 17 décembre 2026
+
+Le run GitHub Actions [50006109717](https://github.com/Abrasax63/Omega-pub/actions/runs/50006109717), sur le commit de code `b49f7a3d2e61b121072d31674933719a6b940dab`, a réussi :
+- tests Phase 0 : 16/16 ;
+- tests du noyau F1 : 7/7 ;
+- audit covariables : exécuté et artefact archivé (ID 17094005564).
+
+L'artefact a été téléchargé et inspecté. Il reproduit les chiffres de l'audit v3 : profil 18,88 % (ExtraTrees), p=0,0693 ; split 37,00 % (ExtraTrees), p=0,4950. Le digest SHA-256 de l'archive est `b3310fb210b9e964556de2403aa4ba43e5a05c165b098928eee52c47c9756a27`.
+
+La validation porte sur le commit de code `b49f7a3...`; les mises à jour documentaires ultérieures ne changent pas le code testé. Tests logiciels réussis ≠ preuve d'acquisition ou de transfert F1.
