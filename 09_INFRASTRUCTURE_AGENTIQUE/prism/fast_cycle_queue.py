@@ -260,11 +260,14 @@ def run_queue(state_file, output_dir, *, catalog_file, omega_dir, math_dir,
             # Do not advance the ledger for an incomplete check.
             write_json(output_dir / "blocked.json", {"entry": event, "result": result})
             break
-        state["entries"].append(event)
-        # Write ledger first: an interruption produces a fail-closed missing
-        # report, never a falsely fresh retry of already completed work.
-        write_json(state_file, state)
+        # Commit the immutable result first, then advance the ledger.
+        # If the process stops between these writes, the result is an orphan
+        # (ignored by check_state) and the same probe can be safely retried.
+        # The reverse order can strand a completed ledger entry without proof.
         write_json(results_dir / f"{task['id']}.json", {"entry": event, "result": result})
+        state["entries"].append(event)
+        check_state(state, tasks, results_dir)
+        write_json(state_file, state)
     check_state(state, tasks, results_dir)
     done = {e["id"] for e in state["entries"]}
     summary = {
