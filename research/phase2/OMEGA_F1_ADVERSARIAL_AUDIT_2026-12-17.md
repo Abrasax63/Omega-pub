@@ -1,0 +1,58 @@
+# Audit contradictoire du prototype F1 — 17 décembre 2026
+
+## Périmètre
+
+Inspection statique du code versionné :
+- `phase0/omega_f1_kernel.py`
+- `phase0/test_omega_f1_kernel.py`
+- `phase0/omega_f1_phase0.py`
+- spécification d'intégrité Phase 0 et note d'implémentation.
+
+Aucun entraînement, aucune consommation du split transfer, aucun accès aux cibles cachées hors du générateur évaluateur.
+
+## Constats
+
+### A1 — Signaux sans provenance
+**CONFIRMÉ.** `LearningSignals` est instanciable directement par tout appelant. La validation de valeurs finies et de bornes [0,1] ne garantit ni l'origine ni l'absence d'information de tâche/réponse. Le type n'est pas une frontière de sécurité.
+
+Conséquence : la propriété « Gω ne reçoit que des signaux autorisés » n'est pas démontrée par le prototype. Elle dépendra d'un runner isolant le learner et de la provenance de chaque message.
+
+### A2 — Frontière évaluateur/learner
+**CONFIRMÉ.** `EvaluatorSession` discipline l'ordre observation → prédiction → révélation, mais le module Python expose des objets introspectables ; `Episode` conserve les cibles dans le même environnement d'exécution. Ce mécanisme est une discipline d'API, pas une sandbox.
+
+Correction requise avant F1 : processus learner séparé démarré par `multiprocessing` avec méthode `spawn`, protocole IPC à schéma strict, observations seulement avant prédiction, feedback historique explicitement révélé après prédiction. Aucun objet `Episode`, `EvaluatorSession`, cible, fichier de données évaluateur ou handle mémoire partagé dans le processus learner. Ce runner n'est pas encore écrit.
+
+### A3 — Checkpoint incomplet dans la version initiale
+**CONFIRMÉ.** Le checkpoint initial liait l'état à l'empreinte des seules matrices de `omega`, mais pas à `eta`, momentum, clipping, bornes ou configuration complète. Il ne contenait pas non plus l'identité du code, du benchmark, de la graine, du split ou de l'épisode.
+
+**CORRIGÉ SUR LA BRANCHE.** Le schéma 2 lie désormais le checkpoint à :
+- empreinte de la configuration F1 complète ;
+- empreinte des paramètres gelés `omega` ;
+- code SHA et benchmark SHA ;
+- graine, split et index d'épisode ;
+- état `theta`, `phi`, momentum et compteur.
+
+Le décodeur rejette les schémas inconnus, les configurations/provenances différentes, les états mal formés, les valeurs non finies, les dimensions incohérentes et les `phi` hors bornes. Les hashes de provenance restent fournis par l'appelant ; le futur runner devra les calculer/vérifier, et non les accepter aveuglément.
+
+### A4 — Ablation/restauration
+**PROPRIÉTÉ LOGICIELLE LOCALE.** Les fonctions remplacent uniquement `phi` dans un `KernelState` immuable. Les tests comparent `theta`, momentum et compteur. Cela ne démontre pas encore l'effet causal de `phi` sur une métrique d'apprentissage ; il faudra une ablation/restauration sur checkpoint expérimental complet avec tous les autres états gelés.
+
+## Modifications
+
+- Checkpoint schema 2 avec empreinte de configuration complète et provenance explicite.
+- Validation stricte du décodage et des bornes d'état.
+- Tests adversariaux pour changement de configuration, provenance incorrecte, checkpoint mal formé, état hors bornes, non-finitude, et ablation/restauration.
+
+## Portée et verdict RAVI-2
+
+- **DÉMONTRÉ par inspection du code initial :** checkpoint insuffisamment lié à la configuration et à la provenance.
+- **CORRIGÉ / À TESTER :** schéma 2 et validation des checkpoints.
+- **DÉMONTRÉ par inspection :** signaux sans provenance garantie ; API évaluateur non sécurisée contre introspection.
+- **NON IMPLÉMENTÉ :** isolation learner/évaluateur par processus.
+- **TESTS CI :** en attente pour le commit de correction ; aucun résultat de test ne doit être revendiqué avant le run exact.
+- **INDÉTERMINÉ :** utilité de `phi`, acquisition d'une règle meilleure, transfert causal, rétention, amélioration d'Omega.
+- **NON EFFECTUÉ :** apprentissage F1, A/C/E, transfert, modification de `omega`.
+
+## Décision
+
+Ne pas lancer le runner d'apprentissage maintenant. La prochaine étape technique est de construire et tester l'isolation de processus et la vérification effective des hashes/provenance, puis de faire un audit de fuite sur le canal IPC. Le benchmark transfer reste non consommé.
