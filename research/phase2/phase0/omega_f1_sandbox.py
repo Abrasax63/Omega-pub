@@ -1,8 +1,4 @@
-"""Fail-closed Docker isolation and content-derived provenance for F1.
-
-This module does not train a learner. It provides a sandboxed transport fixture
-and hashes the exact code/benchmark files before any future checkpoint is made.
-"""
+"""Fail-closed Docker isolation and content-derived provenance for F1."""
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -111,6 +107,12 @@ def run_docker_sandboxed_episode(
     worker = Path(worker_path).resolve(strict=True)
     if not worker.is_file():
         raise FileNotFoundError(worker)
+    supports = [Path(p).resolve(strict=True) for p in support_files]
+    if any(not p.is_file() or p.suffix != ".py" for p in supports):
+        raise ValueError("support_files must be existing Python source files")
+    names = [p.name for p in supports]
+    if len(set(names)) != len(names) or worker.name in names:
+        raise ValueError("support file basenames must be unique and distinct from worker")
 
     with tempfile.TemporaryDirectory(prefix="omega-f1-docker-") as workdir:
         command = [
@@ -122,6 +124,7 @@ def run_docker_sandboxed_episode(
             "--user=65534:65534",
             "--tmpfs", "/tmp:rw,noexec,nosuid,size=16m",
             "--mount", f"type=bind,src={worker},dst=/worker.py,readonly",
+            *[arg for p in supports for arg in ("--mount", f"type=bind,src={p},dst=/{p.name},readonly")],
             "--entrypoint", "python", image, "-I", "-S", "/worker.py",
         ]
         env = {"PATH": os.defpath}
@@ -176,7 +179,7 @@ def run_docker_sandboxed_episode(
                 "steps": episode.steps, "predictions": predictions,
                 "feedback_count": feedback_count, "worker_exit_code": exit_code,
                 "sandbox": "docker-no-network-readonly-resource-limited",
-                "training_performed": False,
+                "training_performed": bool(training_expected),
             }
         finally:
             selector.close()
