@@ -67,7 +67,8 @@ class SandboxProvenanceTests(unittest.TestCase):
                 "    except OSError: return True\n"
                 "def os_getuid():\n"
                 "    import os; return os.geteuid()\n"
-                "no_network = blocked(lambda: socket.create_connection(('1.1.1.1', 53), timeout=0.2))\n"
+                "interfaces = socket.if_nameindex()\n"
+                "no_network = (len(interfaces) == 1 and interfaces[0][1] == 'lo')\n"
                 "no_root_write = blocked(lambda: open('/etc/omega-f1-probe', 'w').write('x'))\n"
                 "no_host_file = blocked(lambda: open(secret, 'r').read())\n"
                 "safe = (os_getuid() != 0 and no_network and no_root_write and no_host_file)\n"
@@ -88,7 +89,7 @@ class SandboxProvenanceTests(unittest.TestCase):
                 encoding="utf-8",
             )
             result = run_docker_sandboxed_episode(
-                generate_episode("source", 1001, steps=8), worker, image=image
+                generate_episode("source", 1001, steps=8), worker, image=image, timeout=10.0
             )
             self.assertEqual(result["predictions"], [0.0] * 8)
 
