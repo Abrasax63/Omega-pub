@@ -1,60 +1,44 @@
-# F1 minimal kernel — implementation note
+# Omega F1 — Phase 0 fixtures and minimal kernel mechanics
 
-**Status: implemented as a mechanics prototype; unit execution pending. No learning experiment performed.**
+Phase 0 implements evaluator/model interface fixtures and deterministic synthetic episode generation. A separate minimal F1 mechanics module now exercises the proposed fast/slow state transition contract without training on the Phase 0 benchmark.
 
-## What was implemented
+## Phase 0 benchmark fixtures
 
-`phase0/omega_f1_kernel.py` provides:
-- immutable configuration for a frozen `G_omega` (input matrix, recurrent matrix, bias);
-- fast task state `theta`, slow rule state `phi), and momentum state;
-- four bounded learner-visible signals: normalized error, conflict, activity and gradient norm;
-- a pure transition that computes a bounded `phi'` through a fixed tanh map, then applies a three-coefficient update family to `theta`;
-- canonical checkpoint serialization bound to the exact `omega` fingerprint;
-- `phi)-only ablation/restoration helpers and an explicit equality guard for all non-`phi` state.
+- Python standard library only for the fixture generator and unit tests.
+- No benchmark learner, training loop, F1 evaluation, or transfer evaluation.
+- The learner-facing payload is a `ModelObservation(index, covariates)`; the evaluator retains the `Episode` and labels.
+- `EvaluatorSession` enforces observation → submitted prediction → matching label reveal. This is an API boundary, not a security sandbox. A future runner must isolate the learner process from evaluator objects.
+- Random streams for task weights, covariates, and target noise are derived independently from the episode seed.
+- Covariate correlation and conditioning are drawn from overlapping ranges across splits; named profile identity is not directly provided to the learner.
+- Transfer profiles introduce a target-side cross-feature interaction. Episode-specific coordinate rotation is sampled from the same range in every split/profile.
+- Source and development profile labels are split-specific; profile and split labels are structurally related and must not be interpreted as independent leakage tests.
 
-The three `phi` coefficients are fixed by this prototype as gradient gain, momentum gain and clipping allowance. This is a deliberately narrow family, not a claim of free algorithm discovery.
+## Minimal F1 mechanics prototype
 
-## What was deliberately not implemented
+- `omega_f1_kernel.py` implements a pure, deterministic state transition with fast task state `theta`, bounded slow rule state `phi`, and frozen modifier parameters `omega`.
+- `phi` has three explicitly documented coefficients: current-gradient gain, momentum gain, and clipping allowance. All modifier matrices, bounds and scalar constants are supplied explicitly; the fixture values in tests are not claimed to be scientifically optimal.
+- `G_omega` is a fixed tanh map over four normalized learner-visible signals and the current `phi`. No task identifier, target label, transfer score, or evaluator object is accepted by the kernel interface.
+- Checkpoints bind state to a fingerprint of frozen `omega`. Ablation and restoration helpers replace only `phi`; tests check that `theta`, momentum and step remain unchanged.
+- The module is mechanics/instrumentation only. It does not update `omega`, train a learner, compare A/C/E arms, consume Phase 0 episodes, or demonstrate that `phi` improves learning or transfers.
+- The fixed modifier and operator family are an experimental candidate, not a validated architecture. The chosen fixture coefficients are arbitrary test fixtures, not a pre-registration.
 
-- no optimizer or training of `omega`;
-- no task selection, task IDs, labels, hidden targets or transfer scores in the kernel interface;
-- no benchmark runner and no use of Phase 0 episodes;
-- no A/C/E/B/F experiment, no hyperparameter search, no transfer claim;
-- no modification of the 649-parameter baseline or its weights.
+## Commands
 
-## Adversarial caveats
+From this directory:
 
-1. The four signals are supplied through an API. A future learner process must compute them from permitted observations; merely omitting task IDs from this Python dataclass is not a security boundary.
-2. The modifier matrices and scalar constants are explicit frozen parameters. Their test values are arbitrary fixtures. Any scientific run must define their origin, initialization, parameter budget and selection protocol before data access.
-3. `phi) can change because the fixed map responds to signals; this is a state adaptation mechanism, not yet evidence that the system learned a better update rule.
-4. The prototype's `theta) update is a mechanics test only. No performance result can be inferred from it.
-5. The checkpoint stores the evolving state and `omega) fingerprint; a full experimental checkpoint must additionally bind task seed, data provenance, code hashes, configuration and any external optimizer state.
+```bash
+python -m unittest -v test_omega_f1_phase0.py
+python -m unittest -v test_omega_f1_kernel.py
+python omega_f1_phase0.py
+python audit_phase0_covariates.py
+```
 
-## Next validation gates
+The Phase 0 fixture and kernel mechanics tests use only the Python standard library. The covariate audit requires NumPy and scikit-learn.
 
-- exact CI execution of both test files;
-- adversarial review of signal construction and checkpoint completeness;
-- process isolation between learner and evaluator;
-- freeze the operator family and all initialization/bounds;
-- only then propose a separately authorized, preregistered A/C/E pilot.
+The GitHub Actions workflow `.github/workflows/omega-f1-phase0-validation.yml` runs both exact test files and the committed covariate audit on pushes to the Phase 2 branch. It pins Python 3.11, NumPy 2.2.6 and scikit-learn 1.7.2, and uploads the audit JSON as an artifact.
 
-**RAVI-2:** IMPLEMENTED (software mechanics); TESTED only after exact CI succeeds; SCIENTIFIC CLAIM: INDETERMINATE; F1 acquisition/transfer: NOT EXECUTED.
+## Current audit status and limits
 
+A local exploratory diagnostic over 300 generated episodes found weak, inconclusive profile prediction (18.2–18.9% balanced accuracy for six profiles; chance 16.7%) and split prediction of 34.3–38.3% for three splits (chance 33.3%). A 100-permutation ExtraTrees test gave p=0.069 for profile and p=0.495 for split. These figures came from a local reimplementation of the generator, not from running the committed audit script. They do not certify absence of leakage. The exact committed audit ran successfully in GitHub Actions run 49863536432 (300 episodes, 24 features, scikit-learn 1.7.2). Its measured balanced accuracies were 18.88% / 18.81% / 18.23% for six-profile prediction and 37.00% / 34.33% / 38.33% for three-split prediction (ExtraTrees / RandomForest / LogisticRegression). Permutation tests: profile p=0.0693, split p=0.4950 (100 permutations). The weak profile signal remains inconclusive; this is not proof of no leakage.
 
-## Exact CI execution — 16 December 2026
-
-GitHub Actions run [49863536432](https://github.com/Abrasax63/Omega-pub/actions/runs/49863536432) completed successfully on code commit `fc005b31c9506380ff417ad8dc2ce9df318327fe`:
-
-- Phase 0 exact unit tests: 16/16 passed.
-- F1 mechanics tests: 6/6 passed.
-- Committed covariate audit: completed and JSON artifact uploaded.
-- Python 3.11.18, NumPy 2.2.6, scikit-learn 1.7.2.
-
-Exact audit output (300 episodes, 24 features):
-- Six-profile balanced accuracy: ExtraTrees 18.88%, RandomForest 18.81%, LogisticRegression 18.23%; chance 16.67%.
-- Three-split balanced accuracy: ExtraTrees 37.00%, RandomForest 34.33%, LogisticRegression 38.33%; chance 33.33%.
-- 100-permutation tests: profile p=0.0693; split p=0.4950.
-
-Interpretation: the exact script reproduces the earlier exploratory figures. The profile signal is weak and inconclusive; the split test does not detect a signal in this diagnostic. Neither test establishes general absence of shortcuts. The profile/split labels are structurally related by the split design.
-
-**RAVI-2 update:** software mechanics = tested; Phase 0 audit = executed reproducibly; F1 acquisition, utility of the adapted `phi`, causal transfer, retention and improvement of Omega = NOT EXECUTED / INDETERMINATE.
+The exact CI run passed 16 Phase 0 tests and 6 F1 mechanics tests. The unit tests establish software/API and state-transition properties only. They do not prove that F1 can acquire a useful learning rule, transfer it, retain prior skills, or improve Omega. No F1 benchmark training, A/C/E comparison, transfer evaluation, or `omega` update has been performed.
