@@ -52,6 +52,46 @@ class SandboxProvenanceTests(unittest.TestCase):
         self.assertEqual(result["sandbox"], "docker-no-network-readonly-resource-limited")
         self.assertFalse(result["training_performed"])
 
+    @unittest.skipUnless(os.environ.get("OMEGA_F1_SANDBOX_IMAGE"), "pinned Docker image not configured")
+    def test_container_blocks_network_root_writes_and_unmounted_host_files(self):
+        image = os.environ["OMEGA_F1_SANDBOX_IMAGE"]
+        with tempfile.TemporaryDirectory() as directory:
+            secret = Path(directory) / "host-secret.txt"
+            secret.write_text("host-only-secret", encoding="utf-8")
+            worker = Path(directory) / "probe_worker.py"
+            worker.write_text(
+                "import json, math, socket, sys\\n"
+                "secret = " + repr(str(secret)) + "\\n"
+                "def blocked(fn):\\n"
+                "    try: fn(); return False\\n"
+                "    except OSError: return True\\n"
+                "no_network = blocked(lambda: socket.create_connection(('1.1.1.1', 53), timeout=0.2))\\n"
+                "no_root_write = blocked(lambda: open('/etc/omega-f1-probe', 'w').write('x'))\\n"
+                "no_host_file = blocked(lambda: open(secret, 'r').read())\\n"
+                "safe = (os_getuid() != 0 and no_network and no_root_write and no_host_file)\\n"
+                "def os_getuid():\\n"
+                "    import os; return os.geteuid()\\n"
+                "def emit(x): sys.stdout.write(json.dumps(x) + '\\\\n'); sys.stdout.flush()\\n"
+                "pending = None; count = 0; feedbacks = 0\\n"
+                "for line in sys.stdin:\\n"
+                "    m = json.loads(line); k = m.get('type')\\n"
+                "    if k == 'observation':\\n"
+                "        if pending is not None: sys.exit(4)\\n"
+                "        pending = m['index']; count += 1; emit({'type':'prediction','index':pending,'prediction':0.0 if safe else 1.0})\\n"
+                "    elif k == 'feedback':\\n"
+                "        if pending != m['index']: sys.exit(5)\\n"
+                "        emit({'type':'feedback_ack','index':pending}); pending=None; feedbacks += 1\\n"
+                "    elif k == 'stop':\\n"
+                "        if pending is not None: sys.exit(6)\\n"
+                "        emit({'type':'done','observations':count,'feedbacks':feedbacks}); break\\n"
+                "    else: sys.exit(7)\\n",
+                encoding="utf-8",
+            )
+            result = run_docker_sandboxed_episode(
+                generate_episode("source", 1001, steps=8), worker, image=image
+            )
+            self.assertEqual(result["predictions"], [0.0] * 8)
+
     def test_manifest_rejects_empty_file_list(self):
         with tempfile.TemporaryDirectory() as directory:
             with self.assertRaises(ValueError):
