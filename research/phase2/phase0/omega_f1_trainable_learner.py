@@ -139,6 +139,24 @@ class OnlineLinearF1Learner:
         self._pending_prediction = None
         return self.state
 
+    def start_new_task(self, theta_initial: Sequence[float] | None = None) -> KernelState:
+        """Reset task-specific predictor/momentum while retaining slow rule state phi."""
+        if self._pending is not None:
+            raise RuntimeError("cannot switch tasks while feedback is pending")
+        theta = tuple(float(v) for v in theta_initial) if theta_initial is not None else (0.0,) * self.feature_dim
+        if len(theta) != self.feature_dim or not all(math.isfinite(v) for v in theta):
+            raise ValueError("theta_initial must be finite and match feature_dim")
+        self.state = KernelState(
+            theta=theta,
+            phi=self.state.phi,
+            momentum=(0.0,) * self.feature_dim,
+            step=self.state.step,
+        )
+        self._previous_gradient = None
+        self.last_gradient = None
+        self.last_signals = None
+        return self.state
+
     @property
     def awaiting_feedback(self) -> bool:
         return self._pending is not None
