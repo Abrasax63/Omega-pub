@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from omega_f1_phase0 import generate_episode
+from omega_f1_phase0 import Episode, TaskMetadata, generate_episode
 
 from omega_f1_sandbox import (
     content_manifest, manifest_digest, validate_pinned_image,
@@ -51,6 +51,34 @@ class SandboxProvenanceTests(unittest.TestCase):
         self.assertEqual(result["predictions"], [0.0] * 8)
         self.assertEqual(result["sandbox"], "docker-no-network-readonly-resource-limited")
         self.assertFalse(result["training_performed"])
+
+    @unittest.skipUnless(os.environ.get("OMEGA_F1_SANDBOX_IMAGE"), "pinned Docker image not configured")
+    def test_trainable_f1_worker_runs_inside_sandbox_on_synthetic_fixture(self):
+        image = os.environ["OMEGA_F1_SANDBOX_IMAGE"]
+        phase0 = Path(__file__).parent
+        worker = phase0 / "omega_f1_learning_worker.py"
+        support = [
+            phase0 / "omega_f1_kernel.py",
+            phase0 / "omega_f1_trainable_learner.py",
+        ]
+        features = tuple(
+            (float(i) / 10.0, (-1.0) ** i * 0.2, 0.3, 0.1 * (i % 3))
+            for i in range(12)
+        )
+        targets = tuple(0.3*x[0] - 0.2*x[1] + 0.1*x[2] + 0.4*x[3] for x in features)
+        episode = Episode(
+            TaskMetadata("synthetic-test", "unit-test", 0, "linear-fixture"),
+            features, targets,
+        )
+        result = run_docker_sandboxed_episode(
+            episode, worker, image=image, support_files=support,
+            training_expected=True, timeout=10.0,
+        )
+        self.assertEqual(result["feedback_count"], len(features))
+        self.assertEqual(result["learner_updates"], len(features))
+        self.assertTrue(result["training_performed"])
+        self.assertEqual(result["predictions"][0], 0.0)
+        self.assertTrue(any(value != 0.0 for value in result["predictions"][1:]))
 
     @unittest.skipUnless(os.environ.get("OMEGA_F1_SANDBOX_IMAGE"), "pinned Docker image not configured")
     def test_container_blocks_network_root_writes_and_unmounted_host_files(self):
