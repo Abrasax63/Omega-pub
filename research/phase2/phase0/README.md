@@ -57,3 +57,15 @@ L'audit confirme également que `LearningSignals` est une simple structure de do
 L'ablation/restauration remplace uniquement `phi` dans un objet immuable ; les tests vérifient que `theta`, momentum et compteur restent identiques. Cela établit une propriété logicielle locale, pas une preuve d'effet causal sur la performance.
 
 **Limites restantes :** les valeurs de `LearningSignals` ne sont pas attestées par une source ; l'isolation de processus n'existe pas ; la provenance du checkpoint est fournie par l'appelant et doit être reliée à des hashes vérifiés par le runner. Aucun apprentissage ni transfert n'a été exécuté.
+
+
+## Validation CI du correctif — 17 décembre 2026
+
+Le run GitHub Actions [50006109717](https://github.com/Abrasax63/Omega-pub/actions/runs/50006109717), sur le commit de code `b49f7a3d2e61b121072d31674933719a6b940dab`, a réussi :
+- tests Phase 0 : 16/16 ;
+- tests du noyau F1 : 7/7 ;
+- audit covariables : exécuté et artefact archivé (ID 17094005564).
+
+L'artefact a été téléchargé et inspecté. Il reproduit les chiffres de l'audit v3 : profil 18,88 % (ExtraTrees), p=0,0693 ; split 37,00 % (ExtraTrees), p=0,4950. Le digest SHA-256 de l'archive est `b3310fb210b9e964556de2403aa4ba43e5a05c165b098928eee52c47c9756a27`.
+
+La validation porte sur le commit de code `b49f7a3...`; les mises à jour documentaires ultérieures ne changent pas le code testé. Tests logiciels réussis ≠ preuve d'acquisition ou de transfert F1.
