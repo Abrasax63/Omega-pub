@@ -33,4 +33,9 @@ Le processus distinct empêche l'introspection directe des objets Python du pare
 
 ## Statut
 
-Harness d'isolation de processus **implémenté** ; tests CI à exécuter. Propriété limitée au canal IPC et à l'absence d'objet Python partagé. Pas de preuve de résistance à un learner hostile, pas d'entraînement F1 et pas de résultat scientifique.
+Harness d'isolation de processus **implémenté et testé en CI (2/2 tests)**. Propriété limitée au canal IPC et à l'absence d'objet Python partagé. Pas de preuve de résistance à un learner hostile, pas d'entraînement F1 et pas de résultat scientifique.
+
+
+## Exécution CI exacte
+
+Run [50006812600](https://github.com/Abrasax63/Omega-pub/actions/runs/50006812600), commit `a08a88fecd70011c82f05c665031cd83781dcdf9`, conclusion success : Phase 0 16/16, noyau F1 7/7, isolation IPC 2/2. Le test vérifie les échanges sur deux épisodes synthétiques (source et development). Aucune cible brute ni objet évaluateur n'est transmis au processus learner ; un résidu supervisé est envoyé seulement après la prédiction correspondante. Aucun apprentissage n'a été exécuté.
