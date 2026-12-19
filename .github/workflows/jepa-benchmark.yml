@@ -1,0 +1,28 @@
+name: JEPA predictive benchmark
+on:
+  push:
+    paths:
+      - "research/jepa/**"
+      - ".github/workflows/jepa-benchmark.yml"
+  pull_request:
+    paths:
+      - "research/jepa/**"
+      - ".github/workflows/jepa-benchmark.yml"
+  workflow_dispatch:
+
+jobs:
+  predictive-prototype:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install test dependencies
+        run: python -m pip install --upgrade pip numpy pytest torch
+      - name: Run generator and JEPA prototype tests
+        working-directory: research/jepa
+        env:
+          OMP_NUM_THREADS: "1"
+          MKL_NUM_THREADS: "1"
+        run: python -m pytest -q
