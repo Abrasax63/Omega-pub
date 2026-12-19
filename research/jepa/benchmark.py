@@ -76,7 +76,8 @@ def _stable_matrix(rng: np.random.Generator, n: int, radius: float = 0.72):
 
 def generate_episode(family: str, seed: int, horizon: int = 64,
                      obs_dim: int = 4, action_dim: int = 2,
-                     noise: float = 0.01) -> Episode:
+                     noise: float = 0.01,
+                     dynamics_seed: int | None = None) -> Episode:
     """Generate one partially observed task; family label is deliberately not returned."""
     if family not in FAMILIES:
         raise ValueError(f"unknown family: {family}")
@@ -84,7 +85,14 @@ def generate_episode(family: str, seed: int, horizon: int = 64,
             or horizon < 2 or obs_dim < 2 or action_dim < 1 or not np.isfinite(noise) or noise < 0):
         raise ValueError("invalid generator arguments")
     # Separate RNG streams prevent changes in action sampling from changing dynamics.
-    dyn_rng = np.random.default_rng(np.random.SeedSequence([seed, FAMILIES.index(family), 11]))
+    # dynamics_seed lets several episodes share one fixed environment while varying
+    # initial conditions and action sequences. This is essential for a clean
+    # within-environment train/validation test; default behavior remains unchanged.
+    task_seed = seed if dynamics_seed is None else dynamics_seed
+    if isinstance(task_seed, bool) or not isinstance(task_seed, int) or task_seed < 0:
+        raise ValueError("dynamics_seed must be a non-negative integer")
+    dyn_rng = np.random.default_rng(np.random.SeedSequence([task_seed, FAMILIES.index(family), 11]))
+    init_rng = np.random.default_rng(np.random.SeedSequence([seed, FAMILIES.index(family), 17]))
     act_rng = np.random.default_rng(np.random.SeedSequence([seed, FAMILIES.index(family), 29]))
     latent_dim = obs_dim + 2  # strictly larger than observation dimension
     a0 = _stable_matrix(dyn_rng, latent_dim)
@@ -93,7 +101,7 @@ def generate_episode(family: str, seed: int, horizon: int = 64,
     projection /= np.maximum(np.linalg.norm(projection, axis=1, keepdims=True), 1e-8)
     x = np.zeros((horizon + 1, latent_dim), dtype=np.float64)
     actions = act_rng.uniform(-1.0, 1.0, size=(horizon, action_dim))
-    x[0] = dyn_rng.normal(0.0, 0.3, size=latent_dim)
+    x[0] = init_rng.normal(0.0, 0.3, size=latent_dim)
     lag = np.zeros(latent_dim)
     for t in range(horizon):
         z = x[t]
