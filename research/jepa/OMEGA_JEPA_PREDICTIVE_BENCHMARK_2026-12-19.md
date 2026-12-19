@@ -199,7 +199,7 @@ Ne pas exécuter le test confirmatoire tant que :
 - Prédicteur latent JEPA-inspiré (encodeur en ligne, encodeur cible EMA, prédicteur conditionné par action) : **implémenté** dans `research/jepa/jepa_model.py`.
 - Anti-effondrement variance/covariance de type VICReg : **implémenté**, sans prétendre reproduire SIGReg.
 - Tests locaux du générateur et du modèle : **12/12 réussis** avec Python 3.13.5, NumPy 2.3.5, PyTorch 2.10.0 CPU et pytest 9.0.0.
-- Test de généralisation contrôlée sur une dynamique linéaire fixe, 5 initialisations indépendantes : réduction relative de perte de validation comprise entre **94,3 % et 98,7 %** ; moyenne **97,0 %**. Ces chiffres sont des mesures locales sur le banc synthétique, pas une validation externe.
+- Test de généralisation contrôlée sur une dynamique linéaire fixe, 5 initialisations indépendantes : réduction relative de perte de validation comprise entre **93,9 % et 98,7 %** ; moyenne **97,0 %**. Ces chiffres sont des mesures locales sur le banc synthétique, pas une validation externe.
 - Écart de perte lorsque l'action est neutralisée : positif sur les 5 initialisations, moyenne **0,244** en MSE latente. Cela indique que le prédicteur exploite l'entrée action dans ce test, sans démontrer encore une compréhension causale générale.
 - Écart-type latent minimal par dimension : environ **0,48 à 0,55** sur ces 5 essais ; pas d'effondrement constant détecté selon ce diagnostic.
 - CI GitHub : **réussie** sur le commit `40a70571f438333c754723ab382374667cf5b21b` (workflow `JEPA predictive benchmark`, run #1, job `predictive-prototype`, conclusion `success`). Ce commit contient le générateur, le prédicteur et les 12 tests ; les commits documentaires et d'optimisation du workflow sont postérieurs.
