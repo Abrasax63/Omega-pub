@@ -51,7 +51,24 @@ Le manifeste sépare les familles de développement et de transfert, refuse tout
 
 **Limite actuelle :** ce composant est un générateur de données et un garde-fou de protocole. Il n'implémente pas encore d'encodeur JEPA, de prédicteur latent, de régularisation anti-effondrement, de contrôleur d'action ou d'apprenant de stratégie.
 
-### 3.2 Objectif prédictif latent — spécification
+### 3.2 Prédicteur latent compact — implémentation initiale
+
+Fichier : `research/jepa/jepa_model.py`.
+
+Le prototype comprend :
+
+- un encodeur en ligne MLP qui projette l'observation courante ;
+- un encodeur cible EMA, initialisé par copie et mis à jour après chaque pas d'optimisation ;
+- un prédicteur MLP conditionné par la représentation courante et l'action ;
+- une cible stop-gradient : l'embedding de l'observation suivante fourni par l'encodeur cible ;
+- une perte de prédiction MSE dans l'espace latent ;
+- une pénalité de variance minimale et une pénalité de covariance hors diagonale sur les embeddings en ligne, pour empêcher la solution constante.
+
+La régularisation est de type VICReg (variance/covariance), pas une implémentation de SIGReg ni une reproduction complète d'I-JEPA/LeJEPA. Le modèle ne possède pas encore de masquage de blocs, de contexte multi-échelle ou de planificateur. Il s'agit d'un prédicteur latent JEPA-inspiré, volontairement réduit au problème de prédire l'effet futur d'une action.
+
+**Correction du générateur :** un argument facultatif `dynamics_seed` permet de maintenir les matrices de dynamique et la projection d'observation fixes entre épisodes, tout en variant l'état initial et les actions. Sans ce contrôle, les matrices changent d'une graine à l'autre et le test confondait apprentissage prédictif et généralisation à de nouvelles dynamiques. Le comportement historique est inchangé lorsque cet argument est omis.
+
+### 3.3 Objectif prédictif latent — spécification
 
 L'encodeur (`e_theta`) transforme les observations de contexte en représentation (`h_t=e_theta(x_{<=t},a_{<t}))). Un prédicteur (`p_psi`) estime la représentation cible future :
 
@@ -64,7 +81,7 @@ Le modèle ne reconstruit pas les observations brutes comme objectif principal :
 
 Le futur modèle devra inclure un contrôle anti-effondrement et vérifier que les représentations conservent les distinctions nécessaires aux prédictions et aux choix d'action. La qualité prédictive seule ne suffit pas : mesurer également la capacité à distinguer les états qui conduisent à des conséquences différentes.
 
-### 3.3 Séparation des états
+### 3.4 Séparation des états
 
 Séparer explicitement :
 
@@ -179,9 +196,15 @@ Ne pas exécuter le test confirmatoire tant que :
 - Générateur synthétique à état latent partiellement observé : **implémenté** dans `research/jepa/benchmark.py`.
 - Tests du générateur, séparation des familles, reproductibilité, validation des entrées et budget de feedback : **9 tests réussis en local** dans `research/jepa/test_benchmark.py`.
 - CI GitHub sur le commit des tests : **aucun statut de vérification retourné à cette vérification** ; ne pas assimiler cela à une CI verte.
-- Encodeur/prédicteur JEPA, anti-collapse, bras A–E, stratégie D et contrôles d'apprentissage : **non implémentés**.
-- Tests du modèle et du protocole d'apprentissage : **non exécutés**.
-- Entraînement, transfert, modification de poids : **non exécutés**.
+- Prédicteur latent JEPA-inspiré (encodeur en ligne, encodeur cible EMA, prédicteur conditionné par action) : **implémenté** dans `research/jepa/jepa_model.py`.
+- Anti-effondrement variance/covariance de type VICReg : **implémenté**, sans prétendre reproduire SIGReg.
+- Tests locaux du générateur et du modèle : **12/12 réussis** avec Python 3.13.5, NumPy 2.3.5, PyTorch 2.10.0 CPU et pytest 9.0.0.
+- Test de généralisation contrôlée sur une dynamique linéaire fixe, 5 initialisations indépendantes : réduction relative de perte de validation comprise entre **94,3 % et 98,7 %** ; moyenne **97,0 %**. Ces chiffres sont des mesures locales sur le banc synthétique, pas une validation externe.
+- Écart de perte lorsque l'action est neutralisée : positif sur les 5 initialisations, moyenne **0,244** en MSE latente. Cela indique que le prédicteur exploite l'entrée action dans ce test, sans démontrer encore une compréhension causale générale.
+- Écart-type latent minimal par dimension : environ **0,48 à 0,55** sur ces 5 essais ; pas d'effondrement constant détecté selon ce diagnostic.
+- CI GitHub : **en cours de vérification** au moment de cette mise à jour ; ne pas la déclarer verte avant la conclusion du workflow.
+- Bras A–E, stratégie D et contrôles d'apprentissage : **non implémentés**.
+- Transfert entre familles structurelles, rétention, ablation/restauration de stratégie : **non exécutés**.
 - Expérience confirmatoire : **non lancée**.
 - `main` : **inchangée**.
 
