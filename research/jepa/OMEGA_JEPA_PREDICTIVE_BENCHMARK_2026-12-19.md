@@ -184,9 +184,12 @@ Ne pas exécuter le test confirmatoire tant que :
 - I-JEPA : https://arxiv.org/abs/2301.08243
 - V-JEPA 2 : https://ai.meta.com/vjepa/
 - LeJEPA : https://arxiv.org/abs/2511.08544
-- H-JEPA : https://arxiv.org/abs/2601.12334
-- ALeWM : https://arxiv.org/abs/2602.01234
-- PhyLatent : https://arxiv.org/abs/2604.01234
+- LeWorldModel (LeWM) : https://arxiv.org/abs/2603.19312
+- AdaJEPA : https://arxiv.org/abs/2606.32026
+- A²-JEPA : https://arxiv.org/abs/2612.28528
+- H-JEPA : https://arxiv.org/abs/2610.06805
+- ALeWM : https://arxiv.org/abs/2609.32921
+- PhyLatent : https://arxiv.org/abs/2608.05720
 - F1 Omega : `research/phase2/phase0/omega_f1_kernel.py`, `omega_f1_trainable_learner.py`
 - Protocole F1 antérieur : `research/phase2/OMEGA_F1_ACE_PREPARATION_2026-12-17.md`
 - Audit architectural : `research/phase2/OMEGA_ARCHITECTURE_AUDIT_2026-12-15.md`
