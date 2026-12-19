@@ -1,7 +1,7 @@
 # Omega × JEPA — banc prédictif compact et protocole discriminant
 
 **Date : 19 décembre 2026**  
-**Statut : protocole et spécification de banc ; aucune expérience ni aucun entraînement exécuté.**  
+**Statut : générateur synthétique et tests d'intégrité implémentés ; aucun modèle JEPA ni expérience d'apprentissage exécuté.**  
 **Branche isolée : `research/jepa-omega-benchmark-20261219`, créée depuis le head de la PR #255.**  
 **Aucun changement de `main`, aucun poids Omega modifié.**
 
@@ -34,42 +34,40 @@ Le test porte sur l'acquisition et le transfert d'une **stratégie d'apprentissa
 
 ## 3. Banc prédictif minimal de type JEPA
 
-### 3.1 Environnement
+### 3.1 Générateur synthétique implémenté
 
-Utiliser des systèmes dynamiques synthétiques à état latent (z_t), action (a_t), observation partielle (x_t) et transition :
+Fichier : `research/jepa/benchmark.py`.
 
-[
-z_{t+1}=F_f(z_t,a_t)+epsilon_t,qquad x_t=G_f(z_t)+eta_t.
-]
+Le générateur produit un état latent de dimension `obs_dim + 2`, projeté vers une observation de dimension `obs_dim` : les observations sont donc réellement partielles. Les quatre familles de dynamique sont :
 
-L'indice (f) désigne une famille structurelle de dynamique. Les familles doivent différer par la structure de transition ou d'observation, et pas seulement par la graine ou les coefficients d'une même tâche.
+- `linear` : transition linéaire stable ;
+- `switching` : transition dont le régime dépend de l'état ;
+- `delayed` : transition avec dépendance à l'état latent précédent ;
+- `state_action` : effet de l'action modulé par l'état.
 
-Exemples de familles possibles :
-- dynamique linéaire stable avec couplages latents ;
-- dynamique à changement de régime ;
-- dynamique avec variables latentes retardées ;
-- dynamique composée où l'effet d'une action dépend de l'état ;
-- observation partielle avec changement de projection.
+Les flux aléatoires de la dynamique et des actions sont séparés. Les épisodes exposent observations, actions, cibles futures et identifiant opaque ; ils n'exposent ni famille, ni matrices de transition, ni état latent. Les clés de tâche qui portent le nom de famille restent des métadonnées d'orchestration et ne doivent jamais être transmises à un apprenant.
 
-Les familles précises, les plages de paramètres et les graines doivent être figées avant tout essai confirmatoire. Le transfert doit réserver au moins une famille structurelle entière, jamais utilisée pour le développement ou l'acquisition de la stratégie.
+Le manifeste sépare les familles de développement et de transfert, refuse tout chevauchement et possède une empreinte SHA-256. Le contrôle `enforce_feedback_budget` refuse les demandes dépassant le budget autorisé.
 
-### 3.2 Objectif prédictif latent
+**Limite actuelle :** ce composant est un générateur de données et un garde-fou de protocole. Il n'implémente pas encore d'encodeur JEPA, de prédicteur latent, de régularisation anti-effondrement, de contrôleur d'action ou d'apprenant de stratégie.
 
-L'encodeur (e_	heta) transforme les observations de contexte en représentation (h_t=e_	heta(x_{leq t},a_{<t})). Un prédicteur (p_psi) estime la représentation cible future :
+### 3.2 Objectif prédictif latent — spécification
 
-[
-hat h_{t+k}=p_psi(h_t,a_{t:t+k-1},k),
-qquad
-mathcal L_{mathrm{pred}}=d(hat h_{t+k},operatorname{sg}(e_{ar	heta}(x_{t+k}))),
-]
+L'encodeur (`e_theta`) transforme les observations de contexte en représentation (`h_t=e_theta(x_{<=t},a_{<t}))). Un prédicteur (`p_psi`) estime la représentation cible future :
 
-où (operatorname{sg}) désigne l'arrêt du gradient sur la cible et (d) une distance latente définie à l'avance. Le modèle ne reconstruit pas les observations brutes comme objectif principal : il prédit une représentation de l'état futur, dans l'esprit JEPA.
+```text
+h_hat_(t+k) = p_psi(h_t, a_(t:t+k-1), k)
+L_pred = d(h_hat_(t+k), stop_gradient(e_target(x_(t+k))))
+```
 
-Le banc doit inclure un contrôle anti-effondrement et vérifier que les représentations conservent les distinctions nécessaires aux prédictions et aux choix d'action. La qualité prédictive seule ne suffit pas : mesurer également la capacité à distinguer les états qui conduisent à des conséquences différentes.
+Le modèle ne reconstruit pas les observations brutes comme objectif principal : il prédit une représentation de l'état futur, dans l'esprit JEPA.
+
+Le futur modèle devra inclure un contrôle anti-effondrement et vérifier que les représentations conservent les distinctions nécessaires aux prédictions et aux choix d'action. La qualité prédictive seule ne suffit pas : mesurer également la capacité à distinguer les états qui conduisent à des conséquences différentes.
 
 ### 3.3 Séparation des états
 
 Séparer explicitement :
+
 - état rapide : paramètres nécessaires à l'adaptation à la tâche courante ;
 - état prédictif : encodeur et prédicteur ;
 - état de stratégie : procédure ou opérateur qui transforme expérience et erreurs en mises à jour ;
@@ -108,6 +106,7 @@ Un transfert zéro-shot sans aucune révélation de cible peut être ajouté, ma
 ## 6. Mesures et contrôles
 
 Critères principaux :
+
 - aire sous la courbe de perte prédictive en fonction du nombre de feedbacks ;
 - nombre de feedbacks nécessaire pour atteindre un seuil de prédiction fixé sur développement ;
 - transfert agrégé par famille structurelle et par graine ;
@@ -116,6 +115,7 @@ Critères principaux :
 - coût total : paramètres, état persistant, données, mises à jour, opérations, mémoire et temps.
 
 Contrôles obligatoires :
+
 - split par famille structurelle, pas simple split aléatoire ;
 - même budget d'observations et de feedbacks ;
 - mêmes dimensions et budget de calcul autant que possible ;
@@ -130,6 +130,7 @@ L'amélioration de la perte source n'est pas un critère suffisant. Un gain sans
 ## 7. Critère de succès pré-enregistré
 
 Ne pas fixer un seuil arbitraire avant d'avoir validé le banc sur les seules tâches de développement. Avant l'ouverture du transfert confirmatoire, publier :
+
 - marge minimale d'amélioration de l'AUC ;
 - marge de non-infériorité de rétention ;
 - nombre de graines et familles ;
@@ -138,6 +139,7 @@ Ne pas fixer un seuil arbitraire avant d'avoir validé le banc sur les seules t�
 - budgets exacts et règle de calcul du coût.
 
 Succès du bras D uniquement si :
+
 1. il dépasse A, B et C sur le transfert structurel à coût total comparable ;
 2. l'effet apparaît sur plusieurs familles réservées ;
 3. l'ablation supprime le gain et la restauration le rétablit ;
@@ -160,6 +162,7 @@ Sinon : réfuté pour le candidat testé, ou indéterminé si la validité du ba
 ## 9. Conditions de non-lancement
 
 Ne pas exécuter le test confirmatoire tant que :
+
 - le code du bras D ne distingue pas modification acquise et contrôleur prédéfini ;
 - les familles de transfert ne sont pas gelées et hachées ;
 - le contrôle C n'est pas opérationnel ou son absence explicitement justifiée ;
@@ -173,10 +176,13 @@ Ne pas exécuter le test confirmatoire tant que :
 - Constat que `G_omega` est fixe et que F1 ne démontre pas l'acquisition autonome d'une stratégie : **établi par inspection du code**.
 - Récupération des rapports d'antériorité et du protocole A/C/E : **effectuée pour les fichiers identifiés dans la PR #255**.
 - Spécification du banc JEPA compact et du protocole comparatif : **rédigée**.
-- Code du banc : **non implémenté**.
-- Tests du banc : **non exécutés**.
+- Générateur synthétique à état latent partiellement observé : **implémenté** dans `research/jepa/benchmark.py`.
+- Tests du générateur, séparation des familles, reproductibilité, validation des entrées et budget de feedback : **9 tests réussis en local** dans `research/jepa/test_benchmark.py`.
+- CI GitHub sur le commit des tests : **aucun statut de vérification retourné à cette vérification** ; ne pas assimiler cela à une CI verte.
+- Encodeur/prédicteur JEPA, anti-collapse, bras A–E, stratégie D et contrôles d'apprentissage : **non implémentés**.
+- Tests du modèle et du protocole d'apprentissage : **non exécutés**.
 - Entraînement, transfert, modification de poids : **non exécutés**.
-- Expérience confirmatoire : **non autorisée par ce document**.
+- Expérience confirmatoire : **non lancée**.
 - `main` : **inchangée**.
 
 ## 11. Sources et antériorités
@@ -194,4 +200,4 @@ Ne pas exécuter le test confirmatoire tant que :
 - Protocole F1 antérieur : `research/phase2/OMEGA_F1_ACE_PREPARATION_2026-12-17.md`
 - Audit architectural : `research/phase2/OMEGA_ARCHITECTURE_AUDIT_2026-12-15.md`
 
-**Verdict RAVI-2 provisoire :** REFORMULATION du verrou ; inspection F1 EMPIRIQUE/STATIQUE ; banc PROPOSÉ ; résultats JEPA/Omega combinés INDÉTERMINÉS ; aucune capacité nouvelle démontrée.
+**Verdict RAVI-2 provisoire :** REFORMULATION du verrou ; inspection F1 EMPIRIQUE/STATIQUE ; générateur SIMULÉ/TESTÉ au niveau logiciel ; aucun résultat d'apprentissage JEPA/Omega ; aucune capacité nouvelle démontrée.
