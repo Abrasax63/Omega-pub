@@ -202,7 +202,7 @@ Ne pas exécuter le test confirmatoire tant que :
 - Test de généralisation contrôlée sur une dynamique linéaire fixe, 5 initialisations indépendantes : réduction relative de perte de validation comprise entre **94,3 % et 98,7 %** ; moyenne **97,0 %**. Ces chiffres sont des mesures locales sur le banc synthétique, pas une validation externe.
 - Écart de perte lorsque l'action est neutralisée : positif sur les 5 initialisations, moyenne **0,244** en MSE latente. Cela indique que le prédicteur exploite l'entrée action dans ce test, sans démontrer encore une compréhension causale générale.
 - Écart-type latent minimal par dimension : environ **0,48 à 0,55** sur ces 5 essais ; pas d'effondrement constant détecté selon ce diagnostic.
-- CI GitHub : **en cours de vérification** au moment de cette mise à jour ; ne pas la déclarer verte avant la conclusion du workflow.
+- CI GitHub : **réussie** sur le commit `40a70571f438333c754723ab382374667cf5b21b` (workflow `JEPA predictive benchmark`, run #1, job `predictive-prototype`, conclusion `success`). Ce commit contient le générateur, le prédicteur et les 12 tests ; les commits documentaires et d'optimisation du workflow sont postérieurs.
 - Bras A–E, stratégie D et contrôles d'apprentissage : **non implémentés**.
 - Transfert entre familles structurelles, rétention, ablation/restauration de stratégie : **non exécutés**.
 - Expérience confirmatoire : **non lancée**.
