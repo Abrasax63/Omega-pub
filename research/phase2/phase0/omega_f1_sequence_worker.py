@@ -6,6 +6,7 @@ counter are retained. This is a mechanics harness, not a transfer benchmark.
 """
 from __future__ import annotations
 import json, math, sys
+sys.path.insert(0, "/")
 from omega_f1_trainable_learner import OnlineLinearF1Learner
 
 def emit(value):
