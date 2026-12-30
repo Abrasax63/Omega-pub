@@ -101,13 +101,19 @@ class OnlineWorldModel:
         else:
             self.device = torch.device(config.device)
 
-        torch.manual_seed(config.seed)
+        # Isolate initialization RNG so constructing WM0 does not reset the
+        # caller's global random stream or alter environment/data generation.
+        cuda_devices = []
         if self.device.type == "cuda":
-            torch.cuda.manual_seed_all(config.seed)
-
-        self.model = _DeltaPredictor(
-            config.state_dim, config.action_dim, config.hidden_dim
-        ).to(self.device)
+            cuda_devices = [self.device.index if self.device.index is not None
+                            else torch.cuda.current_device()]
+        with torch.random.fork_rng(devices=cuda_devices):
+            torch.manual_seed(config.seed)
+            if self.device.type == "cuda":
+                torch.cuda.manual_seed_all(config.seed)
+            self.model = _DeltaPredictor(
+                config.state_dim, config.action_dim, config.hidden_dim
+            ).to(self.device)
         self.optimizer = torch.optim.Adam(
             self.model.parameters(), lr=config.learning_rate
         )
@@ -170,9 +176,14 @@ class OnlineWorldModel:
         """Mark a boundary without resetting learned weights, optimizer, or replay."""
         self.episodes += 1
 
+    @property
+    def parameter_count(self) -> int:
+        return sum(parameter.numel() for parameter in self.model.parameters())
+
     def status(self) -> dict:
         return {
             "device": str(self.device),
+            "parameter_count": self.parameter_count,
             "observations": self.observations,
             "updates": self.updates,
             "episodes": self.episodes,
