@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - research/phase2-recovery-recombination-20261215
+      - research/f1-ace-causal-placebo-20261230
     paths:
       - "research/phase2/phase0/**"
       - ".github/workflows/omega-f1-phase0-validation.yml"
@@ -47,6 +48,9 @@ jobs:
       - name: Run trainable F1 learner tests
         working-directory: research/phase2/phase0
         run: python -m unittest -v test_omega_f1_trainable_learner
+      - name: Run paired F1 A/C/E fixture tests
+        working-directory: research/phase2/phase0
+        run: python -m unittest -v test_omega_f1_ace_experiment
       - name: Run process IPC tests
         working-directory: research/phase2/phase0
         run: python -m unittest -v test_omega_f1_isolated_runner
