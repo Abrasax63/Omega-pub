@@ -8,6 +8,7 @@ from __future__ import annotations
 import json, math, sys
 sys.path.insert(0, "/")
 from omega_f1_trainable_learner import OnlineLinearF1Learner
+from omega_f1_kernel import ablate_phi, restore_phi, same_except_phi
 
 def emit(value):
     sys.stdout.write(json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False) + "\n")
@@ -18,6 +19,7 @@ def main():
     task = None
     pending = None
     task_observations = 0
+    saved_phi = None
     total_observations = 0
     total_feedbacks = 0
     while True:
@@ -68,6 +70,28 @@ def main():
             emit({"type":"feedback_ack","task_index":task,"index":pending})
             pending=None
             total_feedbacks+=1
+        elif kind == "ablate_phi":
+            if set(message)!={"type"} or pending is not None or saved_phi is not None:
+                return 14
+            before=learner.state
+            saved_phi=before.phi
+            learner.state=ablate_phi(before,learner.config)
+            if not same_except_phi(before,learner.state):
+                return 15
+            emit({"type":"phi_ablated","theta":list(learner.state.theta),
+                  "phi":list(learner.state.phi),"momentum":list(learner.state.momentum),
+                  "step":learner.state.step})
+        elif kind == "restore_phi":
+            if set(message)!={"type"} or pending is not None or saved_phi is None:
+                return 16
+            before=learner.state
+            learner.state=restore_phi(before,saved_phi,learner.config)
+            if not same_except_phi(before,learner.state):
+                return 17
+            emit({"type":"phi_restored","theta":list(learner.state.theta),
+                  "phi":list(learner.state.phi),"momentum":list(learner.state.momentum),
+                  "step":learner.state.step})
+            saved_phi=None
         elif kind == "task_end":
             if set(message)!={"type","task_index"} or pending is not None or task is None or message["task_index"]!=task:
                 return 11
