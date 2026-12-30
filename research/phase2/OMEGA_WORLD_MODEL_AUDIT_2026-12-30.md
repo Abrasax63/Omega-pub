@@ -97,7 +97,14 @@ Sources:
 - https://proceedings.mlr.press/v267/liu25p.html
 - https://arxiv.org/abs/2401.13034
 
-### 2.6 Meta-learning of dynamics
+### 2.6 Lifelong visual world models
+
+Pan et al. (ECML 2025) introduce a lifelong world model for non-stationary visual control. It uses task-specific latent dynamics represented with a mixture of Gaussians and generative experience replay to mitigate forgetting, then learns behavior with an exploratory-conservative mechanism. This is another direct prior-art warning against treating persistent dynamics and generative replay as a novel Omega contribution.
+
+Source:
+- https://arxiv.org/abs/2303.06572
+
+### 2.7 Meta-learning of dynamics
 
 Model-based meta-reinforcement learning has also studied learning a dynamics prior that adapts rapidly to new environments using recent data. Nagabandi et al. (ICLR 2019) is a relevant predecessor: meta-training learns a prior over dynamics, and online adaptation uses recent experience to handle new terrains, perturbations, or robot damage.
 
@@ -255,4 +262,5 @@ Do not merge the two mechanisms merely to create a larger architecture. First co
 3. Hansen et al., *TD-MPC2: Scalable, Robust World Models for Continuous Control* (ICLR 2024): https://arxiv.org/abs/2310.16828
 4. Zhang et al., *JEPA-TTT: Persistent Test-Time Training of Latent World Models for Planning under Dynamics Shifts* (arXiv:2610.00722, v2 2026-12-15): https://arxiv.org/abs/2610.00722
 5. Liu et al., *Continual Reinforcement Learning by Planning with Online World Models* (ICML 2025): https://proceedings.mlr.press/v267/liu25p.html
-6. Nagabandi et al., *Learning to Adapt in Dynamic, Real-World Environments Through Meta-Reinforcement Learning* (ICLR 2019): https://arxiv.org/abs/1803.11347
+6. Pan et al., *Continual Visual Reinforcement Learning with A Life-Long World Model* (ECML 2025): https://arxiv.org/abs/2303.06572
+7. Nagabandi et al., *Learning to Adapt in Dynamic, Real-World Environments Through Meta-Reinforcement Learning* (ICLR 2019): https://arxiv.org/abs/1803.11347
