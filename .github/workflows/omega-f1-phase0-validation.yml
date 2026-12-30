@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - research/phase2-recovery-recombination-20261215
+      - research/f1-cross-task-state-20261230
     paths:
       - "research/phase2/phase0/**"
       - ".github/workflows/omega-f1-phase0-validation.yml"
