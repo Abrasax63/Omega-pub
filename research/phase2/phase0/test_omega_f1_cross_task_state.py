@@ -70,6 +70,8 @@ class CrossTaskStateTests(unittest.TestCase):
             self.assertEqual(process.wait(timeout=5),0)
         finally:
             if process.poll() is None: process.kill(); process.wait()
+            for pipe in (process.stdin,process.stdout,process.stderr):
+                if pipe and not pipe.closed: pipe.close()
 
 if __name__=="__main__":
     unittest.main(verbosity=2)
