@@ -46,7 +46,11 @@ def run_docker_sandboxed_sequence(
         try:
             for task_index,episode in enumerate(episodes):
                 process.stdin.write(_json_line({"type":"task_start","task_index":task_index})); process.stdin.flush()
-                started=_read_message(process,selector,timeout)
+                try:
+                    started=_read_message(process,selector,timeout)
+                except IsolationProtocolError as exc:
+                    detail=process.stderr.read() if process.poll() is not None else ""
+                    raise IsolationProtocolError(f"{exc}; worker stderr: {detail[-4000:]}") from exc
                 required={"type","task_index","theta","phi","momentum","step"}
                 if set(started)!=required or started["type"]!="task_started" or started["task_index"]!=task_index:
                     raise IsolationProtocolError("invalid task-start acknowledgement")
