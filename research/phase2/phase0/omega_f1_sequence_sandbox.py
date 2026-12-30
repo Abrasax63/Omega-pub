@@ -89,10 +89,22 @@ def run_docker_sandboxed_sequence(
                 ended_phi=tuple(float(x) for x in ended["phi"])
                 if len(ended_phi)!=3 or not all(math.isfinite(x) for x in ended_phi) or ended["step"]!=total_updates+episode.steps:
                     raise IsolationProtocolError("invalid task-end state")
+                process.stdin.write(_json_line({"type":"ablate_phi"})); process.stdin.flush()
+                ablated=_read_message(process,selector,timeout)
+                if set(ablated)!={"type","theta","phi","momentum","step"} or ablated["type"]!="phi_ablated":
+                    raise IsolationProtocolError("invalid phi-ablation acknowledgement")
+                if ablated["theta"]!=ended["theta"] or ablated["momentum"]!=ended["momentum"] or ablated["step"]!=ended["step"]:
+                    raise IsolationProtocolError("phi ablation modified task state or update counter")
+                process.stdin.write(_json_line({"type":"restore_phi"})); process.stdin.flush()
+                restored=_read_message(process,selector,timeout)
+                if set(restored)!={"type","theta","phi","momentum","step"} or restored["type"]!="phi_restored":
+                    raise IsolationProtocolError("invalid phi-restoration acknowledgement")
+                if restored!=ended:
+                    raise IsolationProtocolError("phi restoration did not exactly restore the pre-ablation state")
                 total_updates+=episode.steps
                 task_results.append({"task_index":task_index,"steps":episode.steps,"predictions":predictions,
                     "phi_at_start":list(phi),"phi_at_end":list(ended_phi),"step_at_start":started["step"],
-                    "step_at_end":ended["step"]})
+                    "step_at_end":ended["step"],"phi_ablation_restoration_exact":True})
                 previous_phi=ended_phi
             process.stdin.write(_json_line({"type":"stop"})); process.stdin.flush()
             done=_read_message(process,selector,timeout)
