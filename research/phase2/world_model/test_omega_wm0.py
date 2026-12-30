@@ -26,6 +26,16 @@ class WM0Tests(unittest.TestCase):
         prediction = model.predict((0.1, -0.2, 0.3), (0.0, 1.0))
         self.assertEqual(len(prediction), 3)
         self.assertTrue(all(math.isfinite(value) for value in prediction))
+        self.assertGreater(model.parameter_count, 0)
+        self.assertEqual(model.status()["parameter_count"], model.parameter_count)
+
+    def test_initialization_does_not_reset_callers_global_rng(self):
+        torch.manual_seed(1234)
+        expected = torch.rand(4)
+        torch.manual_seed(1234)
+        self.make_model()
+        actual = torch.rand(4)
+        self.assertTrue(torch.equal(expected, actual))
 
     def test_observed_transitions_update_model_after_warmup(self):
         model = self.make_model()
