@@ -99,8 +99,13 @@ def run_docker_sandboxed_sequence(
                 restored=_read_message(process,selector,timeout)
                 if set(restored)!={"type","theta","phi","momentum","step"} or restored["type"]!="phi_restored":
                     raise IsolationProtocolError("invalid phi-restoration acknowledgement")
-                if any(restored[key] != ended[key] for key in ("theta", "phi", "momentum", "step")):
-                    raise IsolationProtocolError("phi restoration did not exactly restore the pre-ablation state")
+                mismatches={key:{"before":ended[key],"after":restored[key]}
+                            for key in ("theta","phi","momentum","step") if restored[key] != ended[key]}
+                if mismatches:
+                    raise IsolationProtocolError(
+                        "phi restoration did not exactly restore the pre-ablation state; "
+                        + _json_line({"mismatches":mismatches})
+                    )
                 total_updates+=episode.steps
                 task_results.append({"task_index":task_index,"steps":episode.steps,"predictions":predictions,
                     "phi_at_start":list(phi),"phi_at_end":list(ended_phi),"step_at_start":started["step"],
