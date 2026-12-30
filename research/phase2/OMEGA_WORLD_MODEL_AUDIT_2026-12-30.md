@@ -179,7 +179,7 @@ Mechanics:
 - Device selection: CUDA automatically when available; CPU otherwise.
 - Finite-value and dimension validation.
 
-Default size: state dimension 8, action dimension 2, hidden width 64, replay capacity 4096, batch size 32. This is a deliberately small model; actual parameter count should be computed from the implemented dimensions rather than inferred from the defaults in prose.
+Default size: state dimension 8, action dimension 2, hidden width 64, replay capacity 4096, batch size 32. The MLP has exactly 5,384 trainable parameters at these defaults: (10×64+64) + (64×64+64) + (64×8+8). This is deliberately small; the RTX 3070 is not expected to be a limiting factor for this state-vector prototype, although actual throughput has not yet been measured.
 
 ## 6. Proposed discriminating benchmark — NOT RUN
 
@@ -248,7 +248,8 @@ Do not merge the two mechanisms merely to create a larger architecture. First co
 - Prior-art risk for persistent world-model adaptation: **HIGH / DIRECT COMPARATOR FOUND**.
 - WM0 source file: **IMPLEMENTED**.
 - WM0 mechanics tests: **IMPLEMENTED, NOT YET EXECUTED**.
-- CI workflow for WM0: **NOT YET ADDED**.
+- CI workflow for WM0: **ADDED**.
+- WM0 mechanics CI: **SUCCESS**, run 52846959739, commit 05c3376039929b4a62ba547846a1c5a1c44b9d7b; all six unittest cases passed on GitHub Actions CPU runner.
 - Local CUDA execution: **NOT YET RUN**.
 - Multi-seed benchmark: **NOT RUN**.
 - Planning/agent loop: **NOT IMPLEMENTED**.
