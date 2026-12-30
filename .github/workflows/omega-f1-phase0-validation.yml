@@ -55,6 +55,9 @@ jobs:
         run: |
           python -m unittest -v test_omega_f1_sandbox
           python verify_f1_provenance.py
+      - name: Run cross-task state persistence tests
+        working-directory: research/phase2/phase0
+        run: python -m unittest -v test_omega_f1_cross_task_state
       - name: Run committed covariate audit
         working-directory: research/phase2/phase0
         run: python audit_phase0_covariates.py > phase0_covariates_audit.json
