@@ -78,10 +78,18 @@ def run_docker_sandboxed_sequence(
                     if ack!={"type":"feedback_ack","task_index":task_index,"index":index}:
                         raise IsolationProtocolError("invalid feedback acknowledgement")
                     predictions.append(prediction)
+                process.stdin.write(_json_line({"type":"task_end","task_index":task_index})); process.stdin.flush()
+                ended=_read_message(process,selector,timeout)
+                if set(ended)!={"type","task_index","theta","phi","momentum","step"} or ended["type"]!="task_ended" or ended["task_index"]!=task_index:
+                    raise IsolationProtocolError("invalid task-end snapshot")
+                ended_phi=tuple(float(x) for x in ended["phi"])
+                if len(ended_phi)!=3 or not all(math.isfinite(x) for x in ended_phi) or ended["step"]!=total_updates+episode.steps:
+                    raise IsolationProtocolError("invalid task-end state")
                 total_updates+=episode.steps
                 task_results.append({"task_index":task_index,"steps":episode.steps,"predictions":predictions,
-                    "phi_at_start":list(phi),"step_at_start":started["step"]})
-                previous_phi=phi
+                    "phi_at_start":list(phi),"phi_at_end":list(ended_phi),"step_at_start":started["step"],
+                    "step_at_end":ended["step"]})
+                previous_phi=ended_phi
             process.stdin.write(_json_line({"type":"stop"})); process.stdin.flush()
             done=_read_message(process,selector,timeout)
             if set(done)!={"type","tasks","observations","feedbacks","learner_updates","final_phi"} or done["type"]!="done":
