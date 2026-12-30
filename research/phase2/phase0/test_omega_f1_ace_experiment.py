@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch
 
-from omega_f1_kernel import KernelState, LearningSignals, step as real_step
+from omega_f1_kernel import LearningSignals, step as real_step
 from omega_f1_phase0 import generate_episode
 import omega_f1_ace_experiment as ace
 
@@ -51,13 +51,7 @@ class AceExperimentTests(unittest.TestCase):
             c_signals.append(c)
         applied_e = []
 
-        def capture(config, state, gradient, signals):
-            if len(applied_e) < episode.steps and state is states.get("E"):
-                applied_e.append(signals)
-            return real_step(config, state, gradient, signals)
-
         # Track E explicitly by the configured E state object before each update.
-        original_step = ace.step
         def tracked_step(config, state, gradient, signals):
             if config == ace.f1_config() and state is states["E"]:
                 applied_e.append(signals)
