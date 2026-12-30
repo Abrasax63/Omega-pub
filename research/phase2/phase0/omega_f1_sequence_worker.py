@@ -67,9 +67,15 @@ def main():
             emit({"type":"feedback_ack","task_index":task,"index":pending})
             pending=None
             total_feedbacks+=1
+        elif kind == "task_end":
+            if set(message)!={"type","task_index"} or pending is not None or task is None or message["task_index"]!=task:
+                return 11
+            emit({"type":"task_ended","task_index":task,"theta":list(learner.state.theta),
+                  "phi":list(learner.state.phi),"momentum":list(learner.state.momentum),
+                  "step":learner.state.step})
         elif kind == "stop":
             if set(message)!={"type"} or pending is not None or task is None:
-                return 11
+                return 12
             emit({"type":"done","tasks":task+1,"observations":total_observations,
                   "feedbacks":total_feedbacks,"learner_updates":learner.state.step,
                   "final_phi":list(learner.state.phi)})
