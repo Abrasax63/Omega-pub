@@ -40,6 +40,8 @@ class CrossTaskStateTests(unittest.TestCase):
         self.assertTrue(result["single_container"])
         first,second=result["tasks"]
         self.assertEqual(first["phi_at_end"],second["phi_at_start"])
+        self.assertTrue(first["phi_ablation_restoration_exact"])
+        self.assertTrue(second["phi_ablation_restoration_exact"])
         self.assertEqual(second["step_at_start"],first["step_at_end"])
         self.assertEqual(result["total_updates"],12)
 
