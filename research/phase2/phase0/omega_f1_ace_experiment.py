@@ -7,6 +7,7 @@ from __future__ import annotations
 
 from dataclasses import replace
 import math
+import random
 from typing import Iterable, Sequence
 
 from omega_f1_kernel import KernelState, LearningSignals, step
@@ -40,6 +41,26 @@ def _initial_state(config, prior: KernelState | None, feature_dim: int = 4) -> K
 
 def _mse(values: Sequence[float]) -> float:
     return sum(values) / len(values) if values else math.nan
+
+
+def _paired_bootstrap(records: Sequence[dict], left: str, right: str) -> dict:
+    differences = [row["mse"][left] - row["mse"][right] for row in records]
+    if not differences:
+        raise ValueError("paired bootstrap requires records")
+    rng = random.Random(20261230)
+    boot_means = []
+    for _ in range(10_000):
+        sample = [differences[rng.randrange(len(differences))]
+                  for _ in range(len(differences))]
+        boot_means.append(_mse(sample))
+    boot_means.sort()
+    return {
+        "n": len(differences),
+        "mean_mse_difference_left_minus_right": _mse(differences),
+        "ci95_percentile": [boot_means[249], boot_means[9749]],
+        "bootstrap_replicates": 10_000,
+        "bootstrap_seed": 20261230,
+    }
 
 
 def run_episode(episode: Episode, states: dict[str, KernelState]) -> tuple[dict[str, KernelState], dict]:
@@ -151,6 +172,24 @@ def run_ace(
     states, development = _run_split("development", development_seeds, steps, states)
     states, transfer = _run_split("transfer", transfer_seeds, steps, states)
 
+    ca = _paired_bootstrap(transfer, "A", "C")
+    ec = _paired_bootstrap(transfer, "E", "C")
+    mse_a = _mse([row["mse"]["A"] for row in transfer])
+    mse_c = _mse([row["mse"]["C"] for row in transfer])
+    relative_gain_c_vs_a = (mse_a - mse_c) / mse_a if mse_a else 0.0
+    full_preregistered_run = (
+        tuple(source_seeds) == DEFAULT_SOURCE_SEEDS
+        and tuple(development_seeds) == DEFAULT_DEVELOPMENT_SEEDS
+        and tuple(transfer_seeds) == DEFAULT_TRANSFER_SEEDS
+        and steps == DEFAULT_STEPS
+    )
+    criteria_met = (
+        full_preregistered_run
+        and relative_gain_c_vs_a >= 0.05
+        and ca["ci95_percentile"][0] > 0.0
+        and ec["ci95_percentile"][0] > 0.0
+    )
+
     result = {
         "protocol_id": PROTOCOL_ID,
         "synthetic_fixture_only": True,
@@ -162,6 +201,17 @@ def run_ace(
             "transfer": list(transfer_seeds),
         },
         "records": {"source": source, "development": development, "transfer": transfer},
+        "transfer_analysis": {
+            "primary_metric": "paired per-episode prequential MSE",
+            "C_vs_A": ca,
+            "C_vs_E": ec,
+            "relative_gain_C_vs_A": relative_gain_c_vs_a,
+            "full_preregistered_run": full_preregistered_run,
+            "criteria_met": criteria_met if full_preregistered_run else None,
+            "status": ("CRITERIA_MET_ON_SYNTHETIC_FIXTURE" if criteria_met
+                       else "NOT_DEMONSTRATED_ON_SYNTHETIC_FIXTURE")
+                     if full_preregistered_run else "PARTIAL_TEST_RUN_NO_CONFIRMATORY_DECISION",
+        },
         "final_phi": {arm: list(state.phi) for arm, state in states.items()},
         "training_performed": True,
         "scientific_claims_certified": 0,
